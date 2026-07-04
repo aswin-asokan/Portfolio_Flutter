@@ -187,6 +187,7 @@ class _AppPageState extends State<AppPage> {
                   "About App",
                   "About Project",
                 ],
+                showLetsTalk: false,
               ),
             ),
           ),

@@ -622,6 +622,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                 sectionKeys: _sectionKeys,
                 scrollController: _scrollController,
                 sections: const ["Projects"],
+                showLetsTalk: false,
               ),
             ),
           ),

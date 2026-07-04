@@ -119,7 +119,7 @@ class _AppIconWithShadow extends StatelessWidget {
             color: Colors.black.withValues(alpha: 0.12),
             blurRadius: 12,
             spreadRadius: 1,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
