@@ -13,9 +13,11 @@ import 'package:portfolio/features/shared/project_list/snackfit.dart';
 import 'package:portfolio/features/shared/project_list/steel_defect.dart';
 import 'package:portfolio/features/shared/project_list/system_monitor.dart';
 import 'package:portfolio/features/shared/project_list/taskevo.dart';
+import 'package:portfolio/features/shared/project_list/xp_lore.dart';
 
 final List<AppModel> projects = [
   steelDefectDetection,
+  xpLore,
   snackfit,
   peekpub,
   nyaytra,

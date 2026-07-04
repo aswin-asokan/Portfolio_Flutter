@@ -98,6 +98,7 @@ AppModel steelDefectDetection = AppModel(
       Skills.fullStackDevelopment,
       Skills.realTimeSystems,
       Skills.teamCollaboration,
+      Skills.research,
     ],
   ),
 );

@@ -878,7 +878,6 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                             fontSize: 14,
                             color: context.colorScheme.onSurface,
                           ),
-                          maxLines: 2, // Allow wrapping
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 4),
@@ -890,7 +889,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                             fontSize: 11.5,
                             height: 1.25,
                           ),
-                          maxLines: 4, // Allow wrapping up to 2 lines
+                          maxLines: 5, // Allow wrapping up to 2 lines
                           overflow: TextOverflow.ellipsis,
                         ),
 

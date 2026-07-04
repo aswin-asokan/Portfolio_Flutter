@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/app_page/models/app_button_type.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:portfolio/features/app_page/models/app_info.dart';
@@ -124,7 +125,7 @@ class _AppPageState extends State<AppPage> {
               padding: EdgeInsets.symmetric(horizontal: padding, vertical: 15),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 30,
+
                 children: [
                   SizedBox(
                     height:
@@ -132,8 +133,8 @@ class _AppPageState extends State<AppPage> {
                                 Responsive.isSmallTablet(context)
                             ? 85
                             : 70,
-                    key: sectionKeys[0],
                   ),
+                  SizedBox(height: AppConstants.spaceXL, key: sectionKeys[0]),
                   RepaintBoundary(
                     child: AppPageHeader(
                       title: widget.title,
@@ -146,30 +147,27 @@ class _AppPageState extends State<AppPage> {
                       imgPath: widget.iconPath,
                     ),
                   ),
-                  RepaintBoundary(
-                    child: AppSsList(
-                      key: sectionKeys[1],
-                      images: widget.screenshots,
-                    ),
-                  ),
+                  SizedBox(height: AppConstants.spaceXL, key: sectionKeys[1]),
+                  RepaintBoundary(child: AppSsList(images: widget.screenshots)),
+                  SizedBox(height: AppConstants.spaceXL, key: sectionKeys[2]),
                   RepaintBoundary(
                     child: AboutAppSection(
-                      key: sectionKeys[2],
                       about: widget.aboutApp,
                       features: widget.features,
                       futurePlans: widget.futurePlan,
                       infoItems: appInfoItems,
                     ),
                   ),
+                  SizedBox(height: AppConstants.spaceXL, key: sectionKeys[3]),
                   RepaintBoundary(
                     child: AboutProjectSection(
-                      key: sectionKeys[3],
                       about: widget.aboutProject,
                       challenges: widget.challeges,
                       outcomes: widget.outcomes,
                       infoItems: pjtinfoItems,
                     ),
                   ),
+                  const SizedBox(height: AppConstants.spaceXL),
                   const RepaintBoundary(child: Footer()),
                 ],
               ),
@@ -184,7 +182,7 @@ class _AppPageState extends State<AppPage> {
                 sectionKeys: sectionKeys,
                 scrollController: scrollController,
                 sections: [
-                  "Header",
+                  "Overview",
                   "Screenshots",
                   "About App",
                   "About Project",

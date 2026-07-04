@@ -176,6 +176,7 @@ enum Tools {
     icon: SimpleIcons.overleaf,
     color: SimpleIconColors.overleaf,
   ),
+  figma(label: "Figma", icon: SimpleIcons.figma, color: SimpleIconColors.figma),
   vsCode(
     label: "VS Code",
     icon: SimpleIcons.vscodium,
@@ -202,6 +203,7 @@ enum Skills {
     label: "Deep Learning Fine-Tuning",
     icon: Symbols.robot_2,
   ),
+  research(label: "Research", icon: Symbols.lab_research),
   presentationAndPitching(
     label: "Presentation & Pitching",
     icon: Symbols.co_present,
