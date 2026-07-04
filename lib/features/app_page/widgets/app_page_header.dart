@@ -30,6 +30,7 @@ class AppPageHeader extends StatelessWidget {
 
   final AppAvailability device;
   final String imgPath;
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -37,7 +38,7 @@ class AppPageHeader extends StatelessWidget {
       spacing: 15,
       children: [
         if (!Responsive.isMobile(context))
-          AppIcon(path: imgPath, radius: 15, height: 140),
+          _AppIconWithShadow(path: imgPath, size: 140, radius: 20),
         Column(
           spacing: 12,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,14 +48,14 @@ class AppPageHeader extends StatelessWidget {
               spacing: 16,
               children: [
                 if (Responsive.isMobile(context))
-                  AppIcon(path: imgPath, radius: 8, height: 50),
+                  _AppIconWithShadow(path: imgPath, size: 50, radius: 12),
                 ConstrainedBox(
                   constraints: BoxConstraints(
                     maxWidth:
                         Responsive.isMobile(context) ||
                                 Responsive.isSmallTablet(context)
                             ? MediaQuery.sizeOf(context).width - 150
-                            : 500, // fallback width for larger screens
+                            : 500,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,6 +94,39 @@ class AppPageHeader extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _AppIconWithShadow extends StatelessWidget {
+  const _AppIconWithShadow({
+    required this.path,
+    required this.size,
+    required this.radius,
+  });
+
+  final String path;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 12,
+            spreadRadius: 1,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: AppIcon(path: path, radius: radius, height: size),
+      ),
     );
   }
 }

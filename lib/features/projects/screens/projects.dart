@@ -112,7 +112,7 @@ class _ProjectsState extends State<Projects> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    "Projects",
+                    "Featured",
                     style: context.textTheme.labelLarge!.copyWith(
                       fontSize: AppConstants.sectionTitleFontSize,
                       fontWeight: FontWeight.bold,

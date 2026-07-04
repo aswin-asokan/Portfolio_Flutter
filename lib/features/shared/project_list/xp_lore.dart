@@ -22,7 +22,7 @@ AppModel xpLore = AppModel(
   subtitle: "Explore India. Earn XP. Unlock Adventures.",
   homeSummary:
       "XP Lore blends AI trip planning with RPG-inspired progression, making cultural exploration more engaging through quests, levels, badges, and adventure mechanics.",
-  buttonType: AppButtonType.github,
+  buttonType: AppButtonType.download,
   liveUrl:
       "https://github.com/Najiya-Nazrin/Travel-and-Toursim/releases/tag/0.0.1",
   devices: AppAvailability.android,
@@ -60,7 +60,7 @@ AppModel xpLore = AppModel(
     version: "0.0.1",
     updatedOn: "30 September 2025",
     productType: "Travel & Tourism",
-    size: "53",
+    size: "53 MB",
     languages: "English",
     links: [
       AppInfoIconModel(

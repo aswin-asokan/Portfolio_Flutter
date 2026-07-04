@@ -9,6 +9,11 @@ enum TechStack {
     icon: SimpleIcons.arduino,
     color: SimpleIconColors.arduino,
   ),
+  graphql(
+    label: "Graphql",
+    icon: SimpleIcons.graphql,
+    color: SimpleIconColors.graphql,
+  ),
   bert(label: "BERT", icon: SimpleIcons.google, color: SimpleIconColors.google),
   cCppForArduino(
     label: "C/C++ for Arduino",
@@ -109,6 +114,27 @@ enum TechStack {
 }
 
 enum Tools {
+  androidStudio(
+    label: "Anaconda",
+    icon: SimpleIcons.androidstudio,
+    color: SimpleIconColors.androidstudio,
+  ),
+  docker(
+    label: "Docker",
+    icon: SimpleIcons.docker,
+    color: SimpleIconColors.docker,
+  ),
+  npm(label: "NPM", icon: SimpleIcons.npm, color: SimpleIconColors.npm),
+  dbeaver(
+    label: "Anaconda",
+    icon: SimpleIcons.dbeaver,
+    color: SimpleIconColors.dbeaver,
+  ),
+  xcode(
+    label: "Anaconda",
+    icon: SimpleIcons.xcode,
+    color: SimpleIconColors.xcode,
+  ),
   anaconda(
     label: "Anaconda",
     icon: SimpleIcons.anaconda,
@@ -192,6 +218,7 @@ enum Tools {
 
 enum Skills {
   aiModelIntegration(label: "AIML", icon: Symbols.robot),
+  crossPlatForm(label: "Cross Platform development", icon: Symbols.devices),
   cleanCodeAndRefactoring(
     label: "Clean Code & Refactoring",
     icon: Symbols.code_xml,
@@ -238,6 +265,16 @@ enum Skills {
 }
 
 enum AppInfoLink {
+  appStore(
+    label: "Link",
+    icon: SimpleIcons.appstore,
+    color: SimpleIconColors.appstore,
+  ),
+  playStore(
+    label: "Link",
+    icon: SimpleIcons.googleplay,
+    color: SimpleIconColors.googlechat,
+  ),
   github(
     label: "Link",
     icon: SimpleIcons.github,

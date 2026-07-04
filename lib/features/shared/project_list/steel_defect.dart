@@ -43,7 +43,7 @@ AppModel steelDefectDetection = AppModel(
     "Project has reached end-of-life (EOL), no additional development is planned.",
   ],
   appInfo: AppInfo(
-    version: "Prototype",
+    version: "-",
     updatedOn: "May 17, 2026",
     productType: "Industrial AI / Computer Vision",
     size: "NIL",
