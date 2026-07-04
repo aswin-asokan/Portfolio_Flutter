@@ -18,6 +18,7 @@ class Navbar extends StatefulWidget {
     required this.sections,
     this.isBackEnabled = false,
     this.backUrl,
+    this.showLetsTalk = true,
   });
 
   final List<GlobalKey> sectionKeys;
@@ -25,6 +26,7 @@ class Navbar extends StatefulWidget {
   final ScrollController scrollController;
   final bool isBackEnabled;
   final String? backUrl;
+  final bool showLetsTalk;
   @override
   State<Navbar> createState() => _NavbarState();
 }
@@ -237,38 +239,41 @@ class _NavbarState extends State<Navbar> {
 
                     // Expanding actions / hamburger
                     if (isExpanded)
-                      CornerHighlight(
-                        lengthFactor: 0.5,
-                        strokeWidth: 2.4,
-                        corner: SparkleCorner.topRight,
-                        child: CustomButton.filled(
-                          label: "Let's Talk!",
-                          onPress: () {
-                            final int contactIndex = widget.sections.indexWhere(
-                              (s) => s.toLowerCase() == "contact",
-                            );
-                            if (contactIndex != -1) {
-                              _scrollToSection(
-                                contactIndex,
-                                updateSelection: false,
+                      if (widget.showLetsTalk)
+                        CornerHighlight(
+                          lengthFactor: 0.5,
+                          strokeWidth: 2.4,
+                          corner: SparkleCorner.topRight,
+                          child: CustomButton.filled(
+                            label: "Let's Talk!",
+                            onPress: () {
+                              final int contactIndex = widget.sections.indexWhere(
+                                (s) => s.toLowerCase() == "contact",
                               );
-                            }
-                          },
-                          color:
-                              Theme.of(context).brightness == Brightness.dark
-                                  ? AppColors.lightButton
-                                  : AppColors.darkButton,
-                          suffixIcon: Icon(
-                            Symbols.chat_bubble,
-                            fill: 1,
-                            size: AppConstants.iconSizeS,
+                              if (contactIndex != -1) {
+                                _scrollToSection(
+                                  contactIndex,
+                                  updateSelection: false,
+                                );
+                              }
+                            },
                             color:
                                 Theme.of(context).brightness == Brightness.dark
-                                    ? AppColors.darkButton
-                                    : AppColors.lightButton,
+                                    ? AppColors.lightButton
+                                    : AppColors.darkButton,
+                            suffixIcon: Icon(
+                              Symbols.chat_bubble,
+                              fill: 1,
+                              size: AppConstants.iconSizeS,
+                              color:
+                                  Theme.of(context).brightness == Brightness.dark
+                                      ? AppColors.darkButton
+                                      : AppColors.lightButton,
+                            ),
                           ),
-                        ),
-                      )
+                        )
+                      else
+                        const SizedBox.shrink()
                     else
                       IconButton(
                         onPressed: _openBottomNavMenu,

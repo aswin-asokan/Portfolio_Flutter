@@ -4,7 +4,8 @@ import 'package:portfolio/features/shared/extension/theme_extension.dart';
 
 enum AppAvailability {
   android(icon: Symbols.phone_android, text: "Available for Android"),
-  ios(icon: Symbols.phone_android, text: "Available for iOS"),
+  ios(icon: Symbols.ios_rounded, text: "Available for iOS"),
+  phone(icon: Symbols.phone_android, text: "Available for Mobile devices"),
   mac(icon: Symbols.laptop_chromebook, text: "Available for macOS"),
   linux(icon: Symbols.laptop_chromebook, text: "Available for Linux"),
   androidWeb(icon: Symbols.devices, text: "Available for Android and Web"),

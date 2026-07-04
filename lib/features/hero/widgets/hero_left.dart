@@ -11,14 +11,11 @@ import 'package:url_launcher/url_launcher.dart';
 class HeroLeft extends StatelessWidget {
   final VoidCallback? onViewWorkPressed;
 
-  const HeroLeft({
-    super.key,
-    this.onViewWorkPressed,
-  });
+  const HeroLeft({super.key, this.onViewWorkPressed});
 
   void _downloadCV() async {
     final Uri url = Uri.parse(
-      "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2Fresume.pdf?alt=media",
+      "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2FAswin_Asokan_FlowCV_Resume_2026-07-05.pdf?alt=media",
     );
     try {
       await launchUrl(url);
@@ -81,7 +78,7 @@ class HeroLeft extends StatelessWidget {
                     ],
                   ),
                   style: TextStyle(
-                  fontFamily: 'ComicRelief',
+                    fontFamily: 'ComicRelief',
                     fontSize: nameFontSize,
                     height: 1.1,
                     fontWeight: FontWeight.w600,
@@ -177,9 +174,10 @@ class HeroLeft extends StatelessWidget {
               CustomButton.filled(
                 label: "View My Work",
                 onPress: onViewWorkPressed ?? () {},
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Theme.of(context).colorScheme.primary
-                    : AppColors.darkButton,
+                color:
+                    Theme.of(context).brightness == Brightness.dark
+                        ? Theme.of(context).colorScheme.primary
+                        : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.arrow_downward,
                   size: AppConstants.iconSizeS,
@@ -188,9 +186,10 @@ class HeroLeft extends StatelessWidget {
               CustomButton.text(
                 label: "Download CV",
                 onPress: _downloadCV,
-                textColor: Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.lightButton
-                    : AppColors.darkButton,
+                textColor:
+                    Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.lightButton
+                        : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.download,
                   size: AppConstants.iconSizeS,

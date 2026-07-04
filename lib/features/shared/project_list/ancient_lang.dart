@@ -72,16 +72,13 @@ AppModel ancientLang = AppModel(
       TechStack.fineTunedIndicBERT,
       TechStack.deepTranslator,
     ],
-    tools: [
-      Tools.git,
-      Tools.github,
-      Tools.notion,
-    ],
+    tools: [Tools.git, Tools.github, Tools.notion],
     skills: [
       Skills.problemSolving,
       Skills.projectManagement,
       Skills.teamCollaboration,
       Skills.presentationAndPitching,
+      Skills.research,
     ],
   ),
 );
