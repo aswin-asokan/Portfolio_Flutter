@@ -56,7 +56,7 @@ AppModel evenLoopsBusiness = AppModel(
 
   appInfo: AppInfo(
     version: "1.0.0",
-    updatedOn: "8 Junw 2026",
+    updatedOn: "8 June 2026",
     productType: "Business Management",
     size: "26 MB",
     languages: "English",

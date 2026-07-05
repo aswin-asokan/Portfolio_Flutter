@@ -126,7 +126,7 @@ enum Tools {
   ),
   npm(label: "NPM", icon: SimpleIcons.npm, color: SimpleIconColors.npm),
   dbeaver(
-    label: "Anaconda",
+    label: "DBeaver",
     icon: SimpleIcons.dbeaver,
     color: SimpleIconColors.dbeaver,
   ),
@@ -218,7 +218,7 @@ enum Tools {
 
 enum Skills {
   aiModelIntegration(label: "AIML", icon: Symbols.robot),
-  crossPlatForm(label: "Cross Platform development", icon: Symbols.devices),
+  crossPlatForm(label: "Cross Platform", icon: Symbols.devices),
   cleanCodeAndRefactoring(
     label: "Clean Code & Refactoring",
     icon: Symbols.code_xml,
