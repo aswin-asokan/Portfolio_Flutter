@@ -5,7 +5,7 @@ import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 import 'package:portfolio/features/shared/widgets/corner_star.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
-import 'package:portfolio/features/pinterest/widgets/anime_easter_egg.dart';
+
 import 'package:simple_icons/simple_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:dio/dio.dart';
@@ -35,8 +35,7 @@ class PinterestPin {
 }
 
 class PinterestSection extends StatefulWidget {
-  final VoidCallback? onEasterEggPressed;
-  const PinterestSection({super.key, this.onEasterEggPressed});
+  const PinterestSection({super.key});
 
   @override
   State<PinterestSection> createState() => _PinterestSectionState();
@@ -183,26 +182,16 @@ class _PinterestSectionState extends State<PinterestSection> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    spacing: AppConstants.spaceS,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      AnimeEasterEgg(
-                        onTap: widget.onEasterEggPressed,
-                        height: AppConstants.iconSize68,
+                  CornerStars(
+                    position: StarPosition.topRight,
+                    child: Text(
+                      "My Art & Crafts",
+                      style: context.textTheme.labelLarge!.copyWith(
+                        fontSize: titleFontSize,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.getTitleText(context),
                       ),
-                      CornerStars(
-                        position: StarPosition.topRight,
-                        child: Text(
-                          "My Art & Crafts",
-                          style: context.textTheme.labelLarge!.copyWith(
-                            fontSize: titleFontSize,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.getTitleText(context),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                   const SizedBox(height: AppConstants.spaceM),
                   Text(
@@ -323,26 +312,16 @@ class _PinterestSectionState extends State<PinterestSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            spacing: AppConstants.spaceS,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              AnimeEasterEgg(
-                onTap: widget.onEasterEggPressed,
-                height: AppConstants.iconSize68,
+          CornerStars(
+            position: StarPosition.topRight,
+            child: Text(
+              "My Art & Crafts",
+              style: context.textTheme.labelLarge!.copyWith(
+                fontSize: AppConstants.pinterestTitleFontSizeMobile,
+                fontWeight: FontWeight.bold,
+                color: AppColors.getTitleText(context),
               ),
-              CornerStars(
-                position: StarPosition.topRight,
-                child: Text(
-                  "My Art & Crafts",
-                  style: context.textTheme.labelLarge!.copyWith(
-                    fontSize: AppConstants.pinterestTitleFontSizeMobile,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.getTitleText(context),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: AppConstants.spaceM),
           Text(

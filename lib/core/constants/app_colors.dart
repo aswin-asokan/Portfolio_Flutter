@@ -193,34 +193,6 @@ class AppColors {
   static const Color brandlinkedIn = Color(0xFF0A66C2);
   static const Color brandpinterest = Color(0xFFE60023);
 
-  // AniList Section Colors
-  static const Color anilistBgLight = Color(0xFF2B2D42);
-  static const Color anilistBgDark = Color(0xFF152232);
-  static const Color anilistBorderLight = Color(0x403F4E75);
-  static const Color anilistBorderDark = Color(0x4D2E354F);
-  static const Color anilistBtnText = Color(0xFF0F172A);
-  static const Color anilistDeviceBgDark = Color(0xFF101018);
-  static const Color anilistDeviceBgLight = Color(0xFF0F172A);
-  static const Color anilistDeviceBorderDark = Color(0x3DFFFFFF);
-  static const Color anilistDeviceBorderLight = Color(0x7FFFFFFF);
-
-  static Color getAnilistBg(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark
-          ? anilistBgDark
-          : anilistBgLight;
-  static Color getAnilistBorder(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark
-          ? anilistBorderDark
-          : anilistBorderLight;
-  static Color getAnilistDeviceBg(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark
-          ? anilistDeviceBgDark
-          : anilistDeviceBgLight;
-  static Color getAnilistDeviceBorder(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark
-          ? anilistDeviceBorderDark
-          : anilistDeviceBorderLight;
-
   // Shimmer & Loading Bar Colors
   static const Color shimmerBaseLight = Color(0xFFE0E0E0);
   static const Color shimmerBaseDark = Color(0xFF2E2E2E);

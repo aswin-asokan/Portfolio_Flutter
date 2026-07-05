@@ -7,7 +7,7 @@ import 'package:portfolio/features/education/screens/education.dart';
 import 'package:portfolio/features/experience/screens/experience.dart';
 import 'package:portfolio/features/footer/screens/footer.dart';
 import 'package:portfolio/features/hero/screens/hero_container.dart';
-import 'package:portfolio/features/anilist/screens/anilist_section.dart';
+
 import 'package:portfolio/features/navbar/navbar.dart';
 import 'package:portfolio/features/pinterest/screens/pinterest_section.dart';
 import 'package:portfolio/features/projects/screens/projects.dart';
@@ -22,7 +22,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   final List<GlobalKey> sectionKeys = List.generate(5, (_) => GlobalKey());
   final ScrollController scrollController = ScrollController();
-  bool _isAnilistVisible = false;
+
   bool _isExperienceExpanded = false;
   double? _experienceExpandedHeight;
 
@@ -232,36 +232,8 @@ class _HomeState extends State<Home> {
                     RepaintBoundary(child: Projects(key: sectionKeys[3])),
                     const RepaintBoundary(child: Education()),
                   ],
-                  RepaintBoundary(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: _isAnilistVisible ? 20 : 0,
-                      children: [
-                        PinterestSection(
-                          onEasterEggPressed: () {
-                            setState(() {
-                              _isAnilistVisible = !_isAnilistVisible;
-                            });
-                          },
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.easeInOut,
-                          alignment: Alignment.topCenter,
-                          child:
-                              _isAnilistVisible
-                                  ? AnilistSection(
-                                    onClosePressed: () {
-                                      setState(() {
-                                        _isAnilistVisible = false;
-                                      });
-                                    },
-                                  )
-                                  : const SizedBox.shrink(),
-                        ),
-                      ],
-                    ),
+                  const RepaintBoundary(
+                    child: PinterestSection(),
                   ),
                   RepaintBoundary(child: ContactMe(key: sectionKeys[4])),
                   const RepaintBoundary(child: Footer()),
