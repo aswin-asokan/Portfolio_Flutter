@@ -27,7 +27,6 @@ AppModel taskevo = AppModel(
   buttonType: AppButtonType.download,
   devices: AppAvailability.androidWeb,
   screenshots: [
-    "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/taskevo%2Ftaskevo1_logo.webp?alt=media",
     "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/taskevo%2Ftaskevo2.webp?alt=media",
     "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/taskevo%2Ftaskevo3.webp?alt=media",
     "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/taskevo%2Ftaskevo4.webp?alt=media",
@@ -46,7 +45,7 @@ AppModel taskevo = AppModel(
     "Offline-first experience; all data is saved securely on the device",
   ],
   futurePlan: [
-    "TasksEVO is evolving:\n\t- Firebase integration for cloud sync\n\t- New UI revamp\n\t- More platform support\n\t- More features in future iterations",
+    "TasksEVO is evolving:\n\t- Local/ Google Drive Backups\n\t- New UI revamp\n\t- More platform support\n\t- More features in future iterations",
   ],
   appInfo: AppInfo(
     version: "1.1.7",
