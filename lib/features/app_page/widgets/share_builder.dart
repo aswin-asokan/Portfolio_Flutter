@@ -17,11 +17,7 @@ Future<void> dialogBuilder(
         backgroundColor: context.colorScheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         contentPadding: const EdgeInsets.all(20),
-        content: _ShareDialogContent(
-          title: title,
-          path: path,
-          link: link,
-        ),
+        content: _ShareDialogContent(title: title, path: path, link: link),
       );
     },
   );

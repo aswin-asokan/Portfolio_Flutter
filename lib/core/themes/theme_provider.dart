@@ -13,7 +13,7 @@ class ThemeProvider extends ChangeNotifier {
   Future<void> _loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
     final savedTheme = prefs.getString(_themePrefKey);
-    
+
     if (savedTheme != null) {
       _themeMode = savedTheme == 'dark' ? ThemeMode.dark : ThemeMode.light;
       notifyListeners();
@@ -36,10 +36,13 @@ class ThemeProvider extends ChangeNotifier {
     await Future.delayed(const Duration(milliseconds: 300));
 
     _themeMode = currentIsDark ? ThemeMode.light : ThemeMode.dark;
-    
+
     // Save to SharedPreferences
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_themePrefKey, _themeMode == ThemeMode.dark ? 'dark' : 'light');
+    await prefs.setString(
+      _themePrefKey,
+      _themeMode == ThemeMode.dark ? 'dark' : 'light',
+    );
 
     notifyListeners();
 

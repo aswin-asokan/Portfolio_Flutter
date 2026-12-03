@@ -44,10 +44,7 @@ class SliverSectionScroller {
     }
   }
 
-  Future<void> scrollToKey(
-    GlobalKey key, {
-    bool Function()? isMounted,
-  }) async {
+  Future<void> scrollToKey(GlobalKey key, {bool Function()? isMounted}) async {
     if (!scrollController.hasClients) return;
     final int requestId = ++_requestId;
 
@@ -89,10 +86,11 @@ class SliverSectionScroller {
 
       final position = scrollController.position;
       final double step = position.viewportDimension * 0.8;
-      final double nextOffset = (scrollDown
-              ? position.pixels + step
-              : position.pixels - step)
-          .clamp(0.0, position.maxScrollExtent);
+      final double nextOffset =
+          (scrollDown ? position.pixels + step : position.pixels - step).clamp(
+            0.0,
+            position.maxScrollExtent,
+          );
 
       if ((nextOffset - position.pixels).abs() < 1.0) {
         return;

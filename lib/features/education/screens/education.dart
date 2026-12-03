@@ -33,7 +33,10 @@ class Education extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppConstants.radius15),
         color: context.colorScheme.surface,
-        border: Border.all(color: AppColors.getBorder(context), width: AppConstants.borderWidth),
+        border: Border.all(
+          color: AppColors.getBorder(context),
+          width: AppConstants.borderWidth,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +72,8 @@ class Education extends StatelessWidget {
           LayoutBuilder(
             builder: (context, constraints) {
               const double spacing = AppConstants.spaceM;
-              const double minWidthPerItem = AppConstants.educationMinWidthPerItem;
+              const double minWidthPerItem =
+                  AppConstants.educationMinWidthPerItem;
               final int itemCount = educationItems.length;
 
               // Check if all items fit in a single row

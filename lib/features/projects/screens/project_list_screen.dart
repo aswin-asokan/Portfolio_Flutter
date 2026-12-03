@@ -161,9 +161,8 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
             color: AppColors.getOhHeyBg(context),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.getOhHeyText(
-                context,
-              ).withAlpha((0.3 * 255).round()),
+              color: AppColors.getOhHeyText(context)
+                  .withAlpha((0.3 * 255).round()),
               width: 1,
             ),
           ),
@@ -240,30 +239,29 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
     final double screenWidth = MediaQuery.sizeOf(context).width;
 
     // Font size scaling matching home page exactly
-    final double baseFontSize =
-        isMobile
-            ? 36
-            : (Responsive.isDesktopLarge(context)
-                ? 70
-                : Responsive.isDesktop(context)
-                ? 60
-                : Responsive.isTablet(context)
-                ? 50
-                : 40);
+    final double baseFontSize = isMobile
+        ? 36
+        : (Responsive.isDesktopLarge(context)
+              ? 70
+              : Responsive.isDesktop(context)
+              ? 60
+              : Responsive.isTablet(context)
+              ? 50
+              : 40);
 
     // Filter projects list
-    final filteredProjects =
-        projects.where((p) => _matchesCategory(p, _selectedCategory)).toList();
+    final filteredProjects = projects
+        .where((p) => _matchesCategory(p, _selectedCategory))
+        .toList();
 
     // Determine grid columns dynamically based on screen width (Minimum 2 columns)
-    final int crossAxisCount =
-        screenWidth < 600
-            ? 2 // Min number of items per row is 2!
-            : screenWidth < 900
-            ? 3
-            : screenWidth < 1200
-            ? 4
-            : 5;
+    final int crossAxisCount = screenWidth < 600
+        ? 2 // Min number of items per row is 2!
+        : screenWidth < 900
+        ? 3
+        : screenWidth < 1200
+        ? 4
+        : 5;
 
     // Calculate aspect ratio dynamically for highly performant, fixed-height grids
     final double gridWidth = screenWidth - (padding * 2);
@@ -274,19 +272,17 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
     final double childAspectRatio = cardWidth / cardHeight;
 
     // Determine filter bar columns based on screen width (for full row stretching)
-    final int filterCols =
-        screenWidth < 500
-            ? 2 // 3 rows of 2
-            : screenWidth < 800
-            ? 3 // 2 rows of 3
-            : 6; // 1 row of 6
+    final int filterCols = screenWidth < 500
+        ? 2 // 3 rows of 2
+        : screenWidth < 800
+        ? 3 // 2 rows of 3
+        : 6; // 1 row of 6
 
     final List<List<FilterCategory>> chunkedCats = [];
     for (int i = 0; i < _categories.length; i += filterCols) {
-      final end =
-          (i + filterCols < _categories.length)
-              ? i + filterCols
-              : _categories.length;
+      final end = (i + filterCols < _categories.length)
+          ? i + filterCols
+          : _categories.length;
       chunkedCats.add(_categories.sublist(i, end));
     }
 
@@ -395,97 +391,97 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                             return IntrinsicHeight(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: List.generate(rowChunk.length * 2 - 1, (
-                                  colIndex,
-                                ) {
-                                  if (colIndex.isOdd) {
-                                    // Vertical separator line (has vertical margins, does not touch top/bottom edges)
-                                    return Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 8,
-                                      ),
-                                      child: Container(
-                                        width: 1.5,
-                                        color: AppColors.getBorder(context),
-                                      ),
-                                    );
-                                  }
+                                children: List.generate(
+                                  rowChunk.length * 2 - 1,
+                                  (colIndex) {
+                                    if (colIndex.isOdd) {
+                                      // Vertical separator line (has vertical margins, does not touch top/bottom edges)
+                                      return Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 8,
+                                        ),
+                                        child: Container(
+                                          width: 1.5,
+                                          color: AppColors.getBorder(context),
+                                        ),
+                                      );
+                                    }
 
-                                  final itemIndex = colIndex ~/ 2;
-                                  final cat = rowChunk[itemIndex];
-                                  final isSelected =
-                                      _selectedCategory == cat.name;
+                                    final itemIndex = colIndex ~/ 2;
+                                    final cat = rowChunk[itemIndex];
+                                    final isSelected =
+                                        _selectedCategory == cat.name;
 
-                                  return Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(
-                                        4,
-                                      ), // Floating pill effect padding
-                                      child: MouseRegion(
-                                        cursor: SystemMouseCursors.click,
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              _selectedCategory = cat.name;
-                                            });
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 10,
-                                            ),
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              color: _getBgColor(
-                                                context,
-                                                cat,
-                                                isSelected,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  cat.iconData,
-                                                  size: 22,
-                                                  color: _getTextColor(
-                                                    context,
-                                                    cat,
-                                                    isSelected,
+                                    return Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(
+                                          4,
+                                        ), // Floating pill effect padding
+                                        child: MouseRegion(
+                                          cursor: SystemMouseCursors.click,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              setState(() {
+                                                _selectedCategory = cat.name;
+                                              });
+                                            },
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 10,
                                                   ),
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                color: _getBgColor(
+                                                  context,
+                                                  cat,
+                                                  isSelected,
                                                 ),
-                                                const SizedBox(width: 8),
-                                                Text(
-                                                  cat.name,
-                                                  style: context
-                                                      .textTheme
-                                                      .bodySmall
-                                                      ?.copyWith(
-                                                        fontWeight:
-                                                            isSelected
-                                                                ? FontWeight
-                                                                    .bold
-                                                                : FontWeight
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(
+                                                    cat.iconData,
+                                                    size: 22,
+                                                    color: _getTextColor(
+                                                      context,
+                                                      cat,
+                                                      isSelected,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  Text(
+                                                    cat.name,
+                                                    style: context
+                                                        .textTheme
+                                                        .bodySmall
+                                                        ?.copyWith(
+                                                          fontWeight: isSelected
+                                                              ? FontWeight.bold
+                                                              : FontWeight
                                                                     .normal,
-                                                        color: _getTextColor(
-                                                          context,
-                                                          cat,
-                                                          isSelected,
+                                                          color: _getTextColor(
+                                                            context,
+                                                            cat,
+                                                            isSelected,
+                                                          ),
+                                                          fontSize: 15,
                                                         ),
-                                                        fontSize: 15,
-                                                      ),
-                                                ),
-                                              ],
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                }),
+                                    );
+                                  },
+                                ),
                               ),
                             );
                           }),
@@ -610,59 +606,65 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
       // Lavender
       return CardThemeColor(
         bgColor: isDark ? AppColors.lavenderBgDark : AppColors.lavenderBgLight,
-        borderColor:
-            isDark
-                ? AppColors.lavenderBorderDark
-                : AppColors.lavenderBorderLight,
-        textColor:
-            isDark ? AppColors.lavenderTextDark : AppColors.lavenderTextLight,
-        badgeBg:
-            isDark
-                ? AppColors.lavenderBadgeBgDark
-                : AppColors.lavenderBadgeBgLight,
-        badgeText:
-            isDark
-                ? AppColors.lavenderBadgeTextDark
-                : AppColors.lavenderBadgeTextLight,
+        borderColor: isDark
+            ? AppColors.lavenderBorderDark
+            : AppColors.lavenderBorderLight,
+        textColor: isDark
+            ? AppColors.lavenderTextDark
+            : AppColors.lavenderTextLight,
+        badgeBg: isDark
+            ? AppColors.lavenderBadgeBgDark
+            : AppColors.lavenderBadgeBgLight,
+        badgeText: isDark
+            ? AppColors.lavenderBadgeTextDark
+            : AppColors.lavenderBadgeTextLight,
       );
     } else if (colorIndex == 1) {
       // Mint/Green
       return CardThemeColor(
         bgColor: isDark ? AppColors.mintBgDark : AppColors.mintBgLight,
-        borderColor:
-            isDark ? AppColors.mintBorderDark : AppColors.mintBorderLight,
+        borderColor: isDark
+            ? AppColors.mintBorderDark
+            : AppColors.mintBorderLight,
         textColor: isDark ? AppColors.mintTextDark : AppColors.mintTextLight,
-        badgeBg:
-            isDark ? AppColors.mintBadgeBgDark : AppColors.mintBadgeBgLight,
-        badgeText:
-            isDark ? AppColors.mintBadgeTextDark : AppColors.mintBadgeTextLight,
+        badgeBg: isDark
+            ? AppColors.mintBadgeBgDark
+            : AppColors.mintBadgeBgLight,
+        badgeText: isDark
+            ? AppColors.mintBadgeTextDark
+            : AppColors.mintBadgeTextLight,
       );
     } else if (colorIndex == 2) {
       // Orange/Yellow
       return CardThemeColor(
         bgColor: isDark ? AppColors.orangeBgDark : AppColors.orangeBgLight,
-        borderColor:
-            isDark ? AppColors.orangeBorderDark : AppColors.orangeBorderLight,
-        textColor:
-            isDark ? AppColors.orangeTextDark : AppColors.orangeTextLight,
-        badgeBg:
-            isDark ? AppColors.orangeBadgeBgDark : AppColors.orangeBadgeBgLight,
-        badgeText:
-            isDark
-                ? AppColors.orangeBadgeTextDark
-                : AppColors.orangeBadgeTextLight,
+        borderColor: isDark
+            ? AppColors.orangeBorderDark
+            : AppColors.orangeBorderLight,
+        textColor: isDark
+            ? AppColors.orangeTextDark
+            : AppColors.orangeTextLight,
+        badgeBg: isDark
+            ? AppColors.orangeBadgeBgDark
+            : AppColors.orangeBadgeBgLight,
+        badgeText: isDark
+            ? AppColors.orangeBadgeTextDark
+            : AppColors.orangeBadgeTextLight,
       );
     } else {
       // Pink/Red
       return CardThemeColor(
         bgColor: isDark ? AppColors.pinkBgDark : AppColors.pinkBgLight,
-        borderColor:
-            isDark ? AppColors.pinkBorderDark : AppColors.pinkBorderLight,
+        borderColor: isDark
+            ? AppColors.pinkBorderDark
+            : AppColors.pinkBorderLight,
         textColor: isDark ? AppColors.pinkTextDark : AppColors.pinkTextLight,
-        badgeBg:
-            isDark ? AppColors.pinkBadgeBgDark : AppColors.pinkBadgeBgLight,
-        badgeText:
-            isDark ? AppColors.pinkBadgeTextDark : AppColors.pinkBadgeTextLight,
+        badgeBg: isDark
+            ? AppColors.pinkBadgeBgDark
+            : AppColors.pinkBadgeBgLight,
+        badgeText: isDark
+            ? AppColors.pinkBadgeTextDark
+            : AppColors.pinkBadgeTextLight,
       );
     }
   }
@@ -687,221 +689,209 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
       color: theme.bgColor,
       borderRadius: BorderRadius.circular(16),
       border: Border.all(
-        color:
-            showHover
-                ? theme.textColor.withValues(alpha: 0.8)
-                : theme.borderColor,
+        color: showHover
+            ? theme.textColor.withValues(alpha: 0.8)
+            : theme.borderColor,
         width: 1.5,
       ),
-      boxShadow:
-          showHover
-              ? [
-                BoxShadow(
-                  color: theme.textColor.withValues(alpha: 0.15),
-                  blurRadius: 16,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-              : const [],
+      boxShadow: showHover
+          ? [
+              BoxShadow(
+                color: theme.textColor.withValues(alpha: 0.15),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ]
+          : const [],
     );
 
     final Widget cardBody = Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Banner Image not meeting edges and having rounded corners
+        Padding(
+          padding: const EdgeInsets.only(left: 10, top: 10, right: 10),
+          child: AspectRatio(
+            aspectRatio: 2.1, // Aspect ratio of image remains fixed
+            child: Stack(
               children: [
-                // Banner Image not meeting edges and having rounded corners
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, top: 10, right: 10),
-                  child: AspectRatio(
-                    aspectRatio: 2.1, // Aspect ratio of image remains fixed
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child:
-                                kIsWeb
-                                    ? Image.network(
-                                      widget.app.bannerPath,
-                                      cacheWidth: 500,
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.topCenter,
-                                      frameBuilder: (
-                                        context,
-                                        child,
-                                        frame,
-                                        wasSynchronouslyLoaded,
-                                      ) {
-                                        if (wasSynchronouslyLoaded) {
-                                          return child;
-                                        }
-                                        return frame != null
-                                            ? child
-                                            : const ShimmerPlaceholder();
-                                      },
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              Container(
-                                                color: Colors.grey.shade200,
-                                                alignment: Alignment.center,
-                                                child: const Icon(
-                                                  Symbols.broken_image,
-                                                  color: Colors.grey,
-                                                ),
-                                              ),
-                                    )
-                                    : CachedNetworkImage(
-                                      imageUrl: widget.app.bannerPath,
-                                      memCacheWidth: 500,
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.topCenter,
-                                      placeholder:
-                                          (context, url) =>
-                                              const ShimmerPlaceholder(),
-                                      errorWidget:
-                                          (context, url, error) => Container(
-                                            color: Colors.grey.shade200,
-                                            alignment: Alignment.center,
-                                            child: const Icon(
-                                              Symbols.broken_image,
-                                              color: Colors.grey,
-                                            ),
-                                          ),
-                                    ),
-                          ),
-                        ),
-                        Positioned(
-                          top: 8,
-                          left: 8,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.bgColor, // same color as card!
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: theme.borderColor,
-                                width: 1,
-                              ),
-                            ),
-                            child: Text(
-                              primaryTech,
-                              style: context.textTheme.bodySmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 10,
-                                color: theme.textColor,
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: kIsWeb
+                        ? Image.network(
+                            widget.app.bannerPath,
+                            cacheWidth: 500,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                            frameBuilder:
+                                (
+                                  context,
+                                  child,
+                                  frame,
+                                  wasSynchronouslyLoaded,
+                                ) {
+                                  if (wasSynchronouslyLoaded) {
+                                    return child;
+                                  }
+                                  return frame != null
+                                      ? child
+                                      : const ShimmerPlaceholder();
+                                },
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  color: Colors.grey.shade200,
+                                  alignment: Alignment.center,
+                                  child: const Icon(
+                                    Symbols.broken_image,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                          )
+                        : CachedNetworkImage(
+                            imageUrl: widget.app.bannerPath,
+                            memCacheWidth: 500,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                            placeholder: (context, url) =>
+                                const ShimmerPlaceholder(),
+                            errorWidget: (context, url, error) => Container(
+                              color: Colors.grey.shade200,
+                              alignment: Alignment.center,
+                              child: const Icon(
+                                Symbols.broken_image,
+                                color: Colors.grey,
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
                   ),
                 ),
-                // Card Details: Fixed height based on screen width to prevent ugly layout
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-                  child: SizedBox(
-                    height:
-                        MediaQuery.sizeOf(context).width < 600 ? 145.0 : 155.0,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Title
-                        Text(
-                          cleanTitle,
-                          style: context.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: context.colorScheme.onSurface,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 4),
-                        // Description
-                        Text(
-                          widget.app.homeSummary,
-                          style: context.textTheme.bodySmall?.copyWith(
-                            color: AppColors.getDescriptionText(context),
-                            fontSize: 11.5,
-                            height: 1.25,
-                          ),
-                          maxLines: 5, // Allow wrapping up to 2 lines
-                          overflow: TextOverflow.ellipsis,
-                        ),
-
-                        const Spacer(),
-
-                        // Tech Tags
-                        Row(
-                          spacing: 4,
-                          children:
-                              tags.take(3).map((tag) {
-                                return Flexible(
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 6,
-                                      vertical: 3,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: chipBg,
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: theme.borderColor,
-                                        width: 0.8,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      tag.trim(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: context.textTheme.bodySmall
-                                          ?.copyWith(
-                                            fontSize: 9.5,
-                                            color: theme.textColor,
-                                          ),
-                                    ),
-                                  ),
-                                );
-                              }).toList(),
-                        ),
-                        const SizedBox(height: 8),
-                        // View link
-                        Row(
-                          children: [
-                            Text(
-                              "View Project",
-                              style: context.textTheme.bodySmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 11,
-                                color: context.colorScheme.onSurface,
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Icon(
-                              Symbols.arrow_forward,
-                              size: 12,
-                              color: context.colorScheme.onSurface,
-                            ),
-                          ],
-                        ),
-                      ],
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.bgColor, // same color as card!
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: theme.borderColor, width: 1),
+                    ),
+                    child: Text(
+                      primaryTech,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 10,
+                        color: theme.textColor,
+                      ),
                     ),
                   ),
                 ),
               ],
-            );
+            ),
+          ),
+        ),
+        // Card Details: Fixed height based on screen width to prevent ugly layout
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+          child: SizedBox(
+            height: MediaQuery.sizeOf(context).width < 600 ? 145.0 : 155.0,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Title
+                Text(
+                  cleanTitle,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                    color: context.colorScheme.onSurface,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                // Description
+                Text(
+                  widget.app.homeSummary,
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: AppColors.getDescriptionText(context),
+                    fontSize: 11.5,
+                    height: 1.25,
+                  ),
+                  maxLines: 5, // Allow wrapping up to 2 lines
+                  overflow: TextOverflow.ellipsis,
+                ),
 
-    final Widget decoratedCard =
-        isTouchDevice
-            ? Container(decoration: cardDecoration, child: cardBody)
-            : AnimatedContainer(
-              duration: const Duration(milliseconds: 255),
-              curve: Curves.easeOutCubic,
-              decoration: cardDecoration,
-              child: cardBody,
-            );
+                const Spacer(),
+
+                // Tech Tags
+                Row(
+                  spacing: 4,
+                  children: tags.take(3).map((tag) {
+                    return Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: chipBg,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: theme.borderColor,
+                            width: 0.8,
+                          ),
+                        ),
+                        child: Text(
+                          tag.trim(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.textTheme.bodySmall?.copyWith(
+                            fontSize: 9.5,
+                            color: theme.textColor,
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 8),
+                // View link
+                Row(
+                  children: [
+                    Text(
+                      "View Project",
+                      style: context.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 11,
+                        color: context.colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Symbols.arrow_forward,
+                      size: 12,
+                      color: context.colorScheme.onSurface,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+
+    final Widget decoratedCard = isTouchDevice
+        ? Container(decoration: cardDecoration, child: cardBody)
+        : AnimatedContainer(
+            duration: const Duration(milliseconds: 255),
+            curve: Curves.easeOutCubic,
+            decoration: cardDecoration,
+            child: cardBody,
+          );
 
     final Widget interactiveCard = GestureDetector(
       onTap: () {

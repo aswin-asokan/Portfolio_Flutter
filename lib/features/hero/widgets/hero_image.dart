@@ -5,11 +5,7 @@ class HeroImage extends StatelessWidget {
   final String? lightImagePath;
   final String? darkImagePath;
 
-  const HeroImage({
-    super.key,
-    this.lightImagePath,
-    this.darkImagePath,
-  });
+  const HeroImage({super.key, this.lightImagePath, this.darkImagePath});
 
   @override
   Widget build(BuildContext context) {

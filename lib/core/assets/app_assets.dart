@@ -7,7 +7,7 @@ class AssetPreload {
 class AppAssets {
   static const String loadingImage = 'assets/images/others/loading_image.webp';
   static const String logoLight = 'assets/images/logo/light_logo.png';
-  
+
   // These images are required for the initial screen, about section, and theme transition
   // We block the initial loading screen until these are ready.
   static const List<AssetPreload> criticalImages = [
@@ -20,8 +20,14 @@ class AppAssets {
     AssetPreload('assets/images/about/fuel.webp'),
     AssetPreload('assets/images/about/hobbies.webp'),
     AssetPreload('assets/images/about/personality.webp'),
-    AssetPreload('assets/images/others/theme_loading_light.webp', cacheWidth: 800),
-    AssetPreload('assets/images/others/theme_loading_dark.webp', cacheWidth: 800),
+    AssetPreload(
+      'assets/images/others/theme_loading_light.webp',
+      cacheWidth: 800,
+    ),
+    AssetPreload(
+      'assets/images/others/theme_loading_dark.webp',
+      cacheWidth: 800,
+    ),
     AssetPreload('assets/images/logo/dark_logo.png', cacheWidth: 200),
   ];
 

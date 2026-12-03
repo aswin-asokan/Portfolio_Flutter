@@ -6,12 +6,7 @@ class IconLabelModel {
   final String? link;
   final Color? color;
 
-  const IconLabelModel({
-    this.icon,
-    required this.label,
-    this.link,
-    this.color,
-  });
+  const IconLabelModel({this.icon, required this.label, this.link, this.color});
 }
 
 class InfoModel {

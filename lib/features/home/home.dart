@@ -60,8 +60,9 @@ class _HomeState extends State<Home> {
 
     const double expLeft = 0;
     const double expTop = 0;
-    final double expWidth =
-        _isExperienceExpanded ? contentWidth : (contentWidth - 20) / 2;
+    final double expWidth = _isExperienceExpanded
+        ? contentWidth
+        : (contentWidth - 20) / 2;
 
     final double expHeight;
     if (!_isExperienceExpanded) {
@@ -76,15 +77,18 @@ class _HomeState extends State<Home> {
               : 460.0);
     }
 
-    final double projLeft =
-        _isExperienceExpanded ? 0 : (contentWidth - 20) / 2 + 20;
+    final double projLeft = _isExperienceExpanded
+        ? 0
+        : (contentWidth - 20) / 2 + 20;
     final double projTop = _isExperienceExpanded ? expHeight + 20 : 0;
-    final double projWidth =
-        _isExperienceExpanded ? contentWidth : (contentWidth - 20) / 2;
+    final double projWidth = _isExperienceExpanded
+        ? contentWidth
+        : (contentWidth - 20) / 2;
     const double projHeight = 520.0;
 
-    final double totalHeight =
-        _isExperienceExpanded ? expHeight + projHeight + 20 : 520.0;
+    final double totalHeight = _isExperienceExpanded
+        ? expHeight + projHeight + 20
+        : 520.0;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 500),
@@ -136,10 +140,9 @@ class _HomeState extends State<Home> {
               child: RepaintBoundary(
                 child: Projects(
                   key: sectionKeys[3],
-                  forcedWidth:
-                      _isExperienceExpanded
-                          ? expandedProjectsWidth
-                          : normalProjectsWidth,
+                  forcedWidth: _isExperienceExpanded
+                      ? expandedProjectsWidth
+                      : normalProjectsWidth,
                 ),
               ),
             ),
@@ -221,7 +224,10 @@ class _HomeState extends State<Home> {
             scrollCacheExtent: const ScrollCacheExtent.pixels(300.0),
             slivers: [
               SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: padding, vertical: 20),
+                padding: EdgeInsets.symmetric(
+                  horizontal: padding,
+                  vertical: 20,
+                ),
                 sliver: SliverList.builder(
                   addAutomaticKeepAlives: false,
                   addRepaintBoundaries: false,

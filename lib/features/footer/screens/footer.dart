@@ -2,28 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
 import 'package:simple_icons/simple_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class Footer extends StatelessWidget {
   const Footer({super.key});
 
-  Future<void> _launch(String urlString) async {
-    try {
-      final url = Uri.parse(urlString);
-      if (await canLaunchUrl(url)) {
-        await launchUrl(url);
-      }
-    } catch (e) {
-      debugPrint('Could not launch $urlString: $e');
-    }
-  }
-
   Widget _buildBuyMeACoffeeButton(BuildContext context) {
     return CustomButton.filled(
       label: "Buy me a coffee",
-      onPress: () => _launch("https://buymeacoffee.com/aswin_asokan"),
+      onPress: () =>
+          launchExternalUrl(context, "https://buymeacoffee.com/aswin_asokan"),
       color: AppColors.coffeeBg,
       suffixIcon: Icon(SimpleIcons.buymeacoffee, color: AppColors.coffeeText),
     );
@@ -31,8 +21,9 @@ class Footer extends StatelessWidget {
 
   Widget _buildCopyrightBlock(BuildContext context, {required bool isMobile}) {
     return Column(
-      crossAxisAlignment:
-          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.end,
+      crossAxisAlignment: isMobile
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
@@ -102,14 +93,8 @@ class Footer extends StatelessWidget {
                   WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 2,
-                      ),
-                      child: Icon(
-                        Icons.favorite,
-                        size: 16,
-                        color: Colors.blue,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Icon(Icons.favorite, size: 16, color: Colors.blue),
                     ),
                   ),
                   const TextSpan(text: " Flutter"),
@@ -147,8 +132,9 @@ class Footer extends StatelessWidget {
                     children: [
                       Text(
                         "Thanks for making it this far!",
-                        style: context.textTheme.displayMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                        style: context.textTheme.displayMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       Text(
                         "Best enjoyed on desktop. Mobile misses some fun stuff!",
@@ -175,9 +161,7 @@ class Footer extends StatelessWidget {
                         WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 2,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
                             child: Icon(
                               Icons.favorite,
                               size: 16,
@@ -221,17 +205,15 @@ class Footer extends StatelessWidget {
                       children: [
                         Text(
                           "Thanks for making it this far!",
-                          style: context.textTheme.displayMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          style: context.textTheme.displayMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Text(
                           "Best enjoyed on desktop. Mobile misses some fun stuff!",
-                          style: context.textTheme.displaySmall
-                              ?.copyWith(
-                                color: AppColors.getDescriptionText(
-                                  context,
-                                ),
-                              ),
+                          style: context.textTheme.displaySmall?.copyWith(
+                            color: AppColors.getDescriptionText(context),
+                          ),
                         ),
                       ],
                     ),
@@ -248,14 +230,8 @@ class Footer extends StatelessWidget {
                   WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 2,
-                      ),
-                      child: Icon(
-                        Icons.favorite,
-                        size: 16,
-                        color: Colors.blue,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Icon(Icons.favorite, size: 16, color: Colors.blue),
                     ),
                   ),
                   const TextSpan(text: " Flutter"),
@@ -284,10 +260,9 @@ class Footer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 24),
       width: double.infinity,
       decoration: BoxDecoration(
-        color:
-            isDark
-                ? Colors.black26.withAlpha(50)
-                : Colors.white10.withAlpha(50),
+        color: isDark
+            ? Colors.black26.withAlpha(50)
+            : Colors.white10.withAlpha(50),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.getBorder(context), width: 1.5),
       ),

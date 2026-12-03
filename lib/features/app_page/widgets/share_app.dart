@@ -1,7 +1,13 @@
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-void shareLink(String platform, String link) async {
+Future<void> shareLink(
+  BuildContext context,
+  String platform,
+  String link,
+) async {
   final encodedLink = Uri.encodeComponent(link);
 
   String url;
@@ -29,7 +35,10 @@ void shareLink(String platform, String link) async {
       return;
   }
 
-  if (await canLaunchUrl(Uri.parse(url))) {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
+  await launchExternalUrl(
+    context,
+    url,
+    mode: LaunchMode.externalApplication,
+    allowMailto: platform == 'email',
+  );
 }

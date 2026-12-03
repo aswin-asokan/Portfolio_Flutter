@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/corner_star.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
 
@@ -74,13 +75,8 @@ class _PinterestSectionState extends State<PinterestSection> {
   bool _isLoading = true;
   String? _errorMessage;
 
-  static Uri? _parseHttpUri(String urlString) {
-    if (urlString.isEmpty) return null;
-    final uri = Uri.tryParse(urlString.trim());
-    if (uri == null || uri.host.isEmpty) return null;
-    if (uri.scheme != 'https' && uri.scheme != 'http') return null;
-    return uri;
-  }
+  static Uri? _parseHttpUri(String urlString) =>
+      parseSafeExternalUri(urlString);
 
   static ImageProvider? _pinImageProvider(String imageUrl) {
     final validUri = _parseHttpUri(imageUrl);
@@ -127,14 +123,13 @@ class _PinterestSectionState extends State<PinterestSection> {
         );
         if (response.statusCode == 200 && response.data is List) {
           final List<dynamic> data = response.data as List<dynamic>;
-          pins =
-              data
-                  .whereType<Map>()
-                  .map(
-                    (json) =>
-                        PinterestPin.fromJson(Map<String, dynamic>.from(json)),
-                  )
-                  .toList();
+          pins = data
+              .whereType<Map>()
+              .map(
+                (json) =>
+                    PinterestPin.fromJson(Map<String, dynamic>.from(json)),
+              )
+              .toList();
           _cachedPins = pins;
         } else {
           throw Exception('Failed to load pins');
@@ -145,18 +140,18 @@ class _PinterestSectionState extends State<PinterestSection> {
     }
 
     if (!_imagesPreloaded && context.mounted) {
-      final providers =
-          pins
-              .take(10)
-              .map((pin) => _pinImageProvider(pin.imageUrl))
-              .whereType<ImageProvider>()
-              .toList();
+      final providers = pins
+          .take(10)
+          .map((pin) => _pinImageProvider(pin.imageUrl))
+          .whereType<ImageProvider>()
+          .toList();
 
       const int batchSize = 2;
       for (int i = 0; i < providers.length; i += batchSize) {
         if (!context.mounted) return;
-        final int end =
-            (i + batchSize < providers.length) ? i + batchSize : providers.length;
+        final int end = (i + batchSize < providers.length)
+            ? i + batchSize
+            : providers.length;
         final batch = providers.sublist(i, end);
         await Future.wait(
           batch.map((provider) async {
@@ -219,20 +214,13 @@ class _PinterestSectionState extends State<PinterestSection> {
     }
   }
 
-  Future<void> _launchPinterest() async {
-    final url = Uri.parse(_pinterestUrl);
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url);
-    }
-  }
+  Future<void> _launchPinterest() => launchExternalUrl(context, _pinterestUrl);
 
-  Future<void> _launchPin(String urlString) async {
-    final url = _parseHttpUri(urlString);
-    if (url == null) return;
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    }
-  }
+  Future<void> _launchPin(String urlString) => launchExternalUrl(
+    context,
+    urlString,
+    mode: LaunchMode.externalApplication,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -248,10 +236,9 @@ class _PinterestSectionState extends State<PinterestSection> {
         color: AppColors.getLavenderBg(context),
         borderRadius: BorderRadius.circular(AppConstants.radiusXL),
         border: Border.all(
-          color:
-              isDark
-                  ? AppColors.primaryPurpleDark.withValues(alpha: 0.2)
-                  : AppColors.primaryPurple.withValues(alpha: 0.15),
+          color: isDark
+              ? AppColors.primaryPurpleDark.withValues(alpha: 0.2)
+              : AppColors.primaryPurple.withValues(alpha: 0.15),
           width: 1.5,
         ),
       ),
@@ -290,20 +277,20 @@ class _PinterestSectionState extends State<PinterestSection> {
     final double screenWidth = MediaQuery.sizeOf(context).width;
     final double leftPadding =
         screenWidth < AppConstants.pinterestResponsiveTitleBreakpoint
-            ? AppConstants.pinterestPaddingLeftSmall
-            : AppConstants.pinterestPaddingLeftLarge;
+        ? AppConstants.pinterestPaddingLeftSmall
+        : AppConstants.pinterestPaddingLeftLarge;
     final double rightPadding =
         screenWidth < AppConstants.pinterestResponsiveTitleBreakpoint
-            ? AppConstants.pinterestPaddingRightSmall
-            : AppConstants.pinterestPaddingRightLarge;
+        ? AppConstants.pinterestPaddingRightSmall
+        : AppConstants.pinterestPaddingRightLarge;
     final double titleFontSize =
         screenWidth < AppConstants.pinterestResponsiveTitleBreakpoint
-            ? AppConstants.pinterestTitleFontSizeTablet
-            : AppConstants.pinterestTitleFontSizeDesktop;
+        ? AppConstants.pinterestTitleFontSizeTablet
+        : AppConstants.pinterestTitleFontSizeDesktop;
     final double descFontSize =
         screenWidth < AppConstants.pinterestResponsiveTitleBreakpoint
-            ? AppConstants.pinterestDescFontSizeTablet
-            : AppConstants.pinterestDescFontSizeDesktop;
+        ? AppConstants.pinterestDescFontSizeTablet
+        : AppConstants.pinterestDescFontSizeDesktop;
 
     return SizedBox(
       height: AppConstants.pinterestMockupHeightHorizontal,
@@ -428,14 +415,12 @@ class _PinterestSectionState extends State<PinterestSection> {
   }
 
   Widget _buildStackedLayout(BuildContext context, bool isDark, bool isMobile) {
-    final double deviceWidth =
-        isMobile
-            ? AppConstants.pinterestDeviceWidthMobile
-            : AppConstants.pinterestDeviceWidthTablet;
-    final double deviceHeight =
-        isMobile
-            ? AppConstants.pinterestDeviceHeightMobile
-            : AppConstants.pinterestDeviceHeightTablet;
+    final double deviceWidth = isMobile
+        ? AppConstants.pinterestDeviceWidthMobile
+        : AppConstants.pinterestDeviceWidthTablet;
+    final double deviceHeight = isMobile
+        ? AppConstants.pinterestDeviceHeightMobile
+        : AppConstants.pinterestDeviceHeightTablet;
     final double hiddenBottom = isMobile ? deviceHeight * 0.25 : 0.0;
 
     return Padding(
@@ -557,7 +542,8 @@ class _PinterestSectionState extends State<PinterestSection> {
               width: AppConstants.pinterestMockupBorderWidth,
             ),
             boxShadow: [
-              if (MediaQuery.sizeOf(context).width >= AppConstants.pinterestMobileBreakpoint)
+              if (MediaQuery.sizeOf(context).width >=
+                  AppConstants.pinterestMobileBreakpoint)
                 BoxShadow(
                   color: AppColors.black.withValues(alpha: 0.15),
                   blurRadius: 20,
@@ -576,29 +562,28 @@ class _PinterestSectionState extends State<PinterestSection> {
                   Positioned.fill(
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 250),
-                      child:
-                          _isLoading
-                              ? KeyedSubtree(
-                                key: const ValueKey('pinterest-placeholder'),
-                                child: _buildPinterestPlaceholder(
-                                  context,
-                                  isDark,
-                                ),
-                              )
-                              : _errorMessage != null
-                              ? KeyedSubtree(
-                                key: const ValueKey('pinterest-error'),
-                                child: _buildErrorWidget(
-                                  context,
-                                  isDark,
-                                  _errorMessage!,
-                                  () => _ensureLoaded(forceRefresh: true),
-                                ),
-                              )
-                              : KeyedSubtree(
-                                key: const ValueKey('pinterest-feed'),
-                                child: _buildPinterestFeed(context, isDark),
+                      child: _isLoading
+                          ? KeyedSubtree(
+                              key: const ValueKey('pinterest-placeholder'),
+                              child: _buildPinterestPlaceholder(
+                                context,
+                                isDark,
                               ),
+                            )
+                          : _errorMessage != null
+                          ? KeyedSubtree(
+                              key: const ValueKey('pinterest-error'),
+                              child: _buildErrorWidget(
+                                context,
+                                isDark,
+                                _errorMessage!,
+                                () => _ensureLoaded(forceRefresh: true),
+                              ),
+                            )
+                          : KeyedSubtree(
+                              key: const ValueKey('pinterest-feed'),
+                              child: _buildPinterestFeed(context, isDark),
+                            ),
                     ),
                   ),
                   Positioned(
@@ -611,12 +596,10 @@ class _PinterestSectionState extends State<PinterestSection> {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            AppColors.getMockupDeviceBg(
-                              context,
-                            ).withValues(alpha: 0.0),
-                            AppColors.getMockupDeviceBg(
-                              context,
-                            ).withValues(alpha: 0.85),
+                            AppColors.getMockupDeviceBg(context)
+                                .withValues(alpha: 0.0),
+                            AppColors.getMockupDeviceBg(context)
+                                .withValues(alpha: 0.85),
                             AppColors.getMockupDeviceBg(context),
                           ],
                           stops: const [0.0, 0.35, 1.0],
@@ -741,16 +724,15 @@ class _PinterestSectionState extends State<PinterestSection> {
                       ? Colors.white.withValues(alpha: 0.08)
                       : Colors.black.withValues(alpha: 0.05),
                 ),
-                boxShadow:
-                    showShadow
-                        ? [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ]
-                        : null,
+                boxShadow: showShadow
+                    ? [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : null,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -781,7 +763,8 @@ class _PinterestSectionState extends State<PinterestSection> {
                     "Feed Loading",
                     style: context.textTheme.bodySmall!.copyWith(
                       fontSize: 9,
-                      color: AppColors.getDescriptionText(context).withValues(alpha: 0.8),
+                      color: AppColors.getDescriptionText(context)
+                          .withValues(alpha: 0.8),
                     ),
                   ),
                 ],
@@ -862,25 +845,36 @@ class _PinterestSectionState extends State<PinterestSection> {
           Expanded(
             child: SingleChildScrollView(
               physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 80.0), // Padding-bottom to avoid overlap with bottom overlay
+              padding: const EdgeInsets.fromLTRB(
+                8.0,
+                0.0,
+                8.0,
+                80.0,
+              ), // Padding-bottom to avoid overlap with bottom overlay
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Column(
-                      children: leftColumn.map((pin) => _buildPinCard(context, pin, isDark)).toList(),
+                      children: leftColumn
+                          .map((pin) => _buildPinCard(context, pin, isDark))
+                          .toList(),
                     ),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Column(
-                      children: middleColumn.map((pin) => _buildPinCard(context, pin, isDark)).toList(),
+                      children: middleColumn
+                          .map((pin) => _buildPinCard(context, pin, isDark))
+                          .toList(),
                     ),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Column(
-                      children: rightColumn.map((pin) => _buildPinCard(context, pin, isDark)).toList(),
+                      children: rightColumn
+                          .map((pin) => _buildPinCard(context, pin, isDark))
+                          .toList(),
                     ),
                   ),
                 ],
@@ -908,33 +902,30 @@ class _PinterestSectionState extends State<PinterestSection> {
           padding: const EdgeInsets.only(bottom: 6.0),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child:
-                validImageUri == null
-                    ? brokenImageFallback
-                    : kIsWeb
-                    ? Image.network(
-                      "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(validImageUri.toString())}",
-                      cacheWidth: 300,
-                      fit: BoxFit.cover,
-                      frameBuilder: (
-                        context,
-                        child,
-                        frame,
-                        wasSynchronouslyLoaded,
-                      ) {
-                        if (wasSynchronouslyLoaded) return child;
-                        return frame != null ? child : _skeletonCard(height: 80);
-                      },
-                      errorBuilder:
-                          (context, error, stackTrace) => brokenImageFallback,
-                    )
-                    : CachedNetworkImage(
-                      imageUrl: validImageUri.toString(),
-                      memCacheWidth: 300,
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) => _skeletonCard(height: 80),
-                      errorWidget: (context, url, error) => brokenImageFallback,
-                    ),
+            child: validImageUri == null
+                ? brokenImageFallback
+                : kIsWeb
+                ? Image.network(
+                    "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(validImageUri.toString())}",
+                    cacheWidth: 300,
+                    fit: BoxFit.cover,
+                    frameBuilder:
+                        (context, child, frame, wasSynchronouslyLoaded) {
+                          if (wasSynchronouslyLoaded) return child;
+                          return frame != null
+                              ? child
+                              : _skeletonCard(height: 80);
+                        },
+                    errorBuilder: (context, error, stackTrace) =>
+                        brokenImageFallback,
+                  )
+                : CachedNetworkImage(
+                    imageUrl: validImageUri.toString(),
+                    memCacheWidth: 300,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => _skeletonCard(height: 80),
+                    errorWidget: (context, url, error) => brokenImageFallback,
+                  ),
           ),
         ),
       ),
@@ -976,14 +967,20 @@ class _PinterestSectionState extends State<PinterestSection> {
                 backgroundColor: const Color(0xFFE60023),
                 foregroundColor: Colors.white,
                 elevation: 0,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              child: const Text("Retry", style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.bold)),
+              child: const Text(
+                "Retry",
+                style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
@@ -1001,4 +998,3 @@ class _PinterestSectionState extends State<PinterestSection> {
     );
   }
 }
-

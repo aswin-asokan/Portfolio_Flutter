@@ -36,7 +36,9 @@ void main() {
       await HttpOverrides.runWithHttpOverrides(() async {
         await pumpTestWidget(
           tester,
-          const Scaffold(body: SingleChildScrollView(child: PinterestSection())),
+          const Scaffold(
+            body: SingleChildScrollView(child: PinterestSection()),
+          ),
           viewport: TestViewports.mobile,
         );
 
@@ -90,7 +92,9 @@ void main() {
       await HttpOverrides.runWithHttpOverrides(() async {
         await pumpTestWidget(
           tester,
-          const Scaffold(body: SingleChildScrollView(child: PinterestSection())),
+          const Scaffold(
+            body: SingleChildScrollView(child: PinterestSection()),
+          ),
           viewport: TestViewports.mobile,
         );
 

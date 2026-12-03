@@ -132,7 +132,10 @@ class _AboutProjectSectionState extends State<AboutProjectSection> {
                         child: _buildToolsCard(context, _toolsItem.iconLabels),
                       ),
                       Expanded(
-                        child: _buildSkillsCard(context, _skillsItem.iconLabels),
+                        child: _buildSkillsCard(
+                          context,
+                          _skillsItem.iconLabels,
+                        ),
                       ),
                     ],
                   ),
@@ -156,9 +159,7 @@ class _AboutProjectSectionState extends State<AboutProjectSection> {
                           spacing: 20,
                           children: [
                             _buildChallengesCard(context),
-                            Expanded(
-                              child: _buildLearningCard(context),
-                            ), // Expanded to fill remaining intrinsic height if needed
+                            Expanded(child: _buildLearningCard(context)), // Expanded to fill remaining intrinsic height if needed
                           ],
                         ),
                       ),
@@ -341,34 +342,33 @@ class _BulletList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children:
-          items.map((item) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "• ",
-                    style: context.textTheme.displaySmall!.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: context.colorScheme.primary,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: context.textTheme.displaySmall!.copyWith(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ),
-                ],
+      children: items.map((item) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "• ",
+                style: context.textTheme.displaySmall!.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: context.colorScheme.primary,
+                ),
               ),
-            );
-          }).toList(),
+              Expanded(
+                child: Text(
+                  item,
+                  style: context.textTheme.displaySmall!.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }
@@ -387,37 +387,36 @@ class _TechIconGrid extends StatelessWidget {
       spacing: 16,
       runSpacing: 16,
       alignment: WrapAlignment.start,
-      children:
-          iconLabels!.map((item) {
-            final icon = item.icon ?? getTechIcon(item.label);
-            final color =
-                item.color ??
-                getTechColor(item.label) ??
-                context.colorScheme.primary;
-            return SizedBox(
-              width: 70,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null)
-                    Icon(icon, size: 24, color: color)
-                  else
-                    Icon(Symbols.code, size: 24, color: color),
-                  const SizedBox(height: 6),
-                  Text(
-                    item.label,
-                    style: context.textTheme.displaySmall!.copyWith(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+      children: iconLabels!.map((item) {
+        final icon = item.icon ?? getTechIcon(item.label);
+        final color =
+            item.color ??
+            getTechColor(item.label) ??
+            context.colorScheme.primary;
+        return SizedBox(
+          width: 70,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null)
+                Icon(icon, size: 24, color: color)
+              else
+                Icon(Symbols.code, size: 24, color: color),
+              const SizedBox(height: 6),
+              Text(
+                item.label,
+                style: context.textTheme.displaySmall!.copyWith(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-            );
-          }).toList(),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }

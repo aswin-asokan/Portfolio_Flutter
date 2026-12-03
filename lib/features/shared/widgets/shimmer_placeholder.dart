@@ -57,17 +57,11 @@ class _ShimmerPlaceholderState extends State<ShimmerPlaceholder>
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                baseColor,
-                highlightColor,
-                baseColor,
-              ],
-              stops: const [
-                0.1,
-                0.5,
-                0.9,
-              ],
-              transform: _SlidingGradientTransform(slidePercent: _animation.value),
+              colors: [baseColor, highlightColor, baseColor],
+              stops: const [0.1, 0.5, 0.9],
+              transform: _SlidingGradientTransform(
+                slidePercent: _animation.value,
+              ),
             ),
           ),
         );

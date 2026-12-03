@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class EduCard extends StatefulWidget {
@@ -25,18 +26,19 @@ class EduCard extends StatefulWidget {
 }
 
 class _EduCardState extends State<EduCard> {
-
-  void _launchUrl() async {
-    final Uri uri = Uri.parse(widget.url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+  void _launchUrl() {
+    launchExternalUrl(
+      context,
+      widget.url,
+      mode: LaunchMode.externalApplication,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
-    final bool isSmallScreen = screenWidth <= AppConstants.educationCardMobileBreakpoint;
+    final bool isSmallScreen =
+        screenWidth <= AppConstants.educationCardMobileBreakpoint;
 
     Widget buildImageWidget({required bool fullWidth}) {
       return MouseRegion(
@@ -73,55 +75,51 @@ class _EduCardState extends State<EduCard> {
         color: context.colorScheme.surface,
         border: Border.all(color: AppColors.getBorder(context)),
       ),
-      child:
-          isSmallScreen
-              ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppConstants.spaceS,
-                children: [
-                  Text(
-                    widget.title,
-                    style: context.textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+      child: isSmallScreen
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppConstants.spaceS,
+              children: [
+                Text(
+                  widget.title,
+                  style: context.textTheme.bodyMedium!.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  Text(widget.institution, style: context.textTheme.bodySmall),
-                  Text(widget.year, style: context.textTheme.displaySmall),
-                  buildImageWidget(fullWidth: true),
-                ],
-              )
-              : Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppConstants.radiusM,
-                children: [
-                  buildImageWidget(fullWidth: false),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          widget.title,
-                          style: context.textTheme.bodyMedium!.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                ),
+                Text(widget.institution, style: context.textTheme.bodySmall),
+                Text(widget.year, style: context.textTheme.displaySmall),
+                buildImageWidget(fullWidth: true),
+              ],
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppConstants.radiusM,
+              children: [
+                buildImageWidget(fullWidth: false),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        widget.title,
+                        style: context.textTheme.bodyMedium!.copyWith(
+                          fontWeight: FontWeight.bold,
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          widget.institution,
-                          style: context.textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          widget.year,
-                          style: context.textTheme.displaySmall,
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        widget.institution,
+                        style: context.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(widget.year, style: context.textTheme.displaySmall),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
     );
   }
 }

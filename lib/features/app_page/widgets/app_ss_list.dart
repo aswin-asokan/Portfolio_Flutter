@@ -40,15 +40,14 @@ class _AppSsListState extends State<AppSsList> {
     super.initState();
     // Default aspect ratio set to portrait (9:16), or restore cached aspect ratios.
     int cachedCount = 0;
-    _aspectRatios =
-        widget.images.map((url) {
-          final cached = _aspectRatioCache[url];
-          if (cached != null) {
-            cachedCount++;
-            return cached;
-          }
-          return 9.0 / 16.0;
-        }).toList();
+    _aspectRatios = widget.images.map((url) {
+      final cached = _aspectRatioCache[url];
+      if (cached != null) {
+        cachedCount++;
+        return cached;
+      }
+      return 9.0 / 16.0;
+    }).toList();
     _itemOffsets = List.filled(widget.images.length, 0.0);
 
     if (widget.images.isEmpty ||
@@ -124,10 +123,9 @@ class _AppSsListState extends State<AppSsList> {
       if (!mounted) return;
       final url = widget.images[i];
       try {
-        final ImageProvider provider =
-            kIsWeb
-                ? ResizeImage(NetworkImage(url), width: 800)
-                : CachedNetworkImageProvider(url, maxWidth: 800);
+        final ImageProvider provider = kIsWeb
+            ? ResizeImage(NetworkImage(url), width: 800)
+            : CachedNetworkImageProvider(url, maxWidth: 800);
         if (!kIsWeb) {
           await precacheImage(provider, context);
           if (!mounted) return;
@@ -177,7 +175,11 @@ class _AppSsListState extends State<AppSsList> {
   }
 
   void _scrollToIndex(int index) {
-    if (index < 0 || index >= widget.images.length) return;
+    if (!_scrollController.hasClients ||
+        index < 0 ||
+        index >= widget.images.length) {
+      return;
+    }
     _ensureOffsetsCurrent();
     _scrollController.animateTo(
       _itemOffsets[index],
@@ -209,10 +211,9 @@ class _AppSsListState extends State<AppSsList> {
           width: isActive ? 8 : 6,
           height: isActive ? 8 : 6,
           decoration: BoxDecoration(
-            color:
-                isActive
-                    ? context.colorScheme.primary
-                    : context.colorScheme.primary.withAlpha(80),
+            color: isActive
+                ? context.colorScheme.primary
+                : context.colorScheme.primary.withAlpha(80),
             shape: BoxShape.circle,
           ),
         );
@@ -241,10 +242,9 @@ class _AppSsListState extends State<AppSsList> {
             corner: SparkleCorner.topLeft,
             lengthFactor: 0.6,
             strokeWidth: 3,
-            color:
-                Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.white
-                    : AppColors.black,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? AppColors.white
+                : AppColors.black,
             child: Text(
               "Screenshots",
               style: context.textTheme.titleMedium!.copyWith(
@@ -340,10 +340,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color:
-              _isHovered
-                  ? context.colorScheme.primaryContainer
-                  : context.colorScheme.surface.withValues(alpha: 0.8),
+          color: _isHovered
+              ? context.colorScheme.primaryContainer
+              : context.colorScheme.surface.withValues(alpha: 0.8),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -357,10 +356,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
           onPressed: widget.onPressed,
           icon: Icon(
             widget.icon,
-            color:
-                _isHovered
-                    ? context.colorScheme.onPrimaryContainer
-                    : context.colorScheme.onSurface,
+            color: _isHovered
+                ? context.colorScheme.onPrimaryContainer
+                : context.colorScheme.onSurface,
           ),
           iconSize: 20,
           constraints: const BoxConstraints(),

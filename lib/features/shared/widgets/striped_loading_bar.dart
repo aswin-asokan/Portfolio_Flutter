@@ -88,10 +88,9 @@ class _StripedProgressPainter extends CustomPainter {
     canvas.clipRRect(rrect);
 
     // Diagonal stripes
-    final stripePaint =
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.30)
-          ..strokeWidth = 4;
+    final stripePaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.30)
+      ..strokeWidth = 4;
 
     const spacing = 10.0;
 

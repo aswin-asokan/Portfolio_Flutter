@@ -10,33 +10,34 @@ void main() {
   });
 
   group('showToast', () {
-    testWidgets('displays message and removes overlay after dismiss animation', (
-      WidgetTester tester,
-    ) async {
-      await pumpTestWidget(
-        tester,
-        Scaffold(
-          body: Builder(
-            builder: (context) {
-              return ElevatedButton(
-                onPressed: () => showToast(context, 'Link copied'),
-                child: const Text('Trigger'),
-              );
-            },
+    testWidgets(
+      'displays message and removes overlay after dismiss animation',
+      (WidgetTester tester) async {
+        await pumpTestWidget(
+          tester,
+          Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () => showToast(context, 'Link copied'),
+                  child: const Text('Trigger'),
+                );
+              },
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Trigger'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Link copied'), findsOneWidget);
+        await tester.tap(find.text('Trigger'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Link copied'), findsOneWidget);
 
-      // 2s display timer + 500ms reverse fade.
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pump(const Duration(milliseconds: 600));
-      expect(find.text('Link copied'), findsNothing);
-    });
+        // 2s display timer + 500ms reverse fade.
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.text('Link copied'), findsNothing);
+      },
+    );
 
     testWidgets('safely handles unmount before 2s dismiss timer fires', (
       WidgetTester tester,

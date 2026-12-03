@@ -94,23 +94,19 @@ class _ThemeTransitionOverlayState extends State<ThemeTransitionOverlay>
 
   @override
   Widget build(BuildContext context) {
-    final bgColor =
-        _isDarkToLight
-            ? AppColors.scaffoldLightColor
-            : AppColors.scaffoldDarkColor;
-    final fontColor =
-        _isDarkToLight
-            ? AppColors.scaffoldDarkColor
-            : AppColors.scaffoldLightColor;
-    final themeImage =
-        _isDarkToLight
-            ? 'assets/images/others/theme_loading_light.webp'
-            : 'assets/images/others/theme_loading_dark.webp';
+    final bgColor = _isDarkToLight
+        ? AppColors.scaffoldLightColor
+        : AppColors.scaffoldDarkColor;
+    final fontColor = _isDarkToLight
+        ? AppColors.scaffoldDarkColor
+        : AppColors.scaffoldLightColor;
+    final themeImage = _isDarkToLight
+        ? 'assets/images/others/theme_loading_light.webp'
+        : 'assets/images/others/theme_loading_dark.webp';
 
-    final switchMode =
-        _isDarkToLight
-            ? ThemeSwitchMode.darkToLight
-            : ThemeSwitchMode.lightToDark;
+    final switchMode = _isDarkToLight
+        ? ThemeSwitchMode.darkToLight
+        : ThemeSwitchMode.lightToDark;
 
     return Stack(
       children: [
@@ -146,9 +142,8 @@ class _ThemeTransitionOverlayState extends State<ThemeTransitionOverlay>
                           const SizedBox(height: AppConstants.spaceM),
                           Image.asset(
                             themeImage,
-                            width: MediaQuery.sizeOf(
-                              context,
-                            ).width.clamp(240.0, 750.0),
+                            width: MediaQuery.sizeOf(context).width
+                                .clamp(240.0, 750.0),
                             cacheWidth: 800,
                             fit: BoxFit.contain,
                             gaplessPlayback: true,

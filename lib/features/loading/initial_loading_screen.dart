@@ -56,8 +56,9 @@ class _InitialLoadingScreenState extends State<InitialLoadingScreen> {
     const int batchSize = 4;
     for (int i = 0; i < assets.length; i += batchSize) {
       if (!mounted) return;
-      final int end =
-          (i + batchSize < assets.length) ? i + batchSize : assets.length;
+      final int end = (i + batchSize < assets.length)
+          ? i + batchSize
+          : assets.length;
       final batch = assets.sublist(i, end);
       await Future.wait(
         batch.map((asset) async {
@@ -151,15 +152,14 @@ class _InitialLoadingScreenState extends State<InitialLoadingScreen> {
       duration: const Duration(milliseconds: 350),
       switchInCurve: Curves.easeOut,
       switchOutCurve: Curves.easeIn,
-      child:
-          _isLoaded
-              ? widget.child
-              : _LoadingView(
-                key: const ValueKey('initial-loading-screen'),
-                progress: _progress,
-                error: _loadError,
-                onRetry: _retry,
-              ),
+      child: _isLoaded
+          ? widget.child
+          : _LoadingView(
+              key: const ValueKey('initial-loading-screen'),
+              progress: _progress,
+              error: _loadError,
+              onRetry: _retry,
+            ),
     );
   }
 }

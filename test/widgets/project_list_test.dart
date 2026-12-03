@@ -55,10 +55,9 @@ void main() {
         await tester.tap(find.text('AI / ML'));
         await tester.pump();
 
-        final aiProjects =
-            projects
-                .where((p) => p.projectTypes.contains(ProjectType.aiMl))
-                .toList();
+        final aiProjects = projects
+            .where((p) => p.projectTypes.contains(ProjectType.aiMl))
+            .toList();
         expect(aiProjects, isNotEmpty);
 
         final firstAiTitle = aiProjects.first.title.replaceAll('Trelza ', '');

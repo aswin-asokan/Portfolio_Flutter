@@ -16,8 +16,7 @@ class AboutMe extends StatelessWidget {
   Widget build(BuildContext context) {
     return AboutSplashCard(
       title: "About Me",
-      description:
-          "I'm a Flutter developer who loves turning ideas into apps people enjoy using. When I'm not arguing with pixels or chasing the perfect animation, you'll probably find me drawing, crafting, or vibing to a good playlist.",
+      description: "I'm a Flutter developer who loves turning ideas into apps people enjoy using. When I'm not arguing with pixels or chasing the perfect animation, you'll probably find me drawing, crafting, or vibing to a good playlist.",
       image: Image.asset(
         "assets/images/about/about_image.webp",
         cacheWidth: 400,

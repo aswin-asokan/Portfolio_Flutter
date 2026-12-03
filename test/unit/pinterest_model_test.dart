@@ -33,9 +33,18 @@ void main() {
       );
 
       expect(PinterestSection.parseHttpUriForTest(''), isNull);
-      expect(PinterestSection.parseHttpUriForTest('javascript:alert(1)'), isNull);
-      expect(PinterestSection.parseHttpUriForTest('data:text/html,<svg/>'), isNull);
-      expect(PinterestSection.parseHttpUriForTest('file:///etc/passwd'), isNull);
+      expect(
+        PinterestSection.parseHttpUriForTest('javascript:alert(1)'),
+        isNull,
+      );
+      expect(
+        PinterestSection.parseHttpUriForTest('data:text/html,<svg/>'),
+        isNull,
+      );
+      expect(
+        PinterestSection.parseHttpUriForTest('file:///etc/passwd'),
+        isNull,
+      );
       expect(PinterestSection.parseHttpUriForTest('https://'), isNull);
       expect(PinterestSection.parseHttpUriForTest('/relative/path'), isNull);
     });

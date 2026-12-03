@@ -6,10 +6,7 @@ import 'package:portfolio/responsive/responsive.dart';
 class HeroSection extends StatelessWidget {
   final VoidCallback? onViewWorkPressed;
 
-  const HeroSection({
-    super.key,
-    this.onViewWorkPressed,
-  });
+  const HeroSection({super.key, this.onViewWorkPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +21,7 @@ class HeroSection extends StatelessWidget {
                   Expanded(
                     child: HeroLeft(onViewWorkPressed: onViewWorkPressed),
                   ),
-                  const Expanded(
-                    child: HeroRight(),
-                  ),
+                  const Expanded(child: HeroRight()),
                 ],
               ),
             ),

@@ -142,14 +142,15 @@ void main() {
       }, TestHttpOverrides());
     });
 
-    testWidgets('deep link outside /home sets InitialLoadingScreen.avoidLoadingScreen', (
-      WidgetTester tester,
-    ) async {
-      await HttpOverrides.runWithHttpOverrides(() async {
-        await _pumpRouterApp(tester, initialLocation: '/home/projects');
-        expect(InitialLoadingScreen.avoidLoadingScreen, isTrue);
-        expect(find.byType(ProjectListScreen), findsOneWidget);
-      }, TestHttpOverrides());
-    });
+    testWidgets(
+      'deep link outside /home sets InitialLoadingScreen.avoidLoadingScreen',
+      (WidgetTester tester) async {
+        await HttpOverrides.runWithHttpOverrides(() async {
+          await _pumpRouterApp(tester, initialLocation: '/home/projects');
+          expect(InitialLoadingScreen.avoidLoadingScreen, isTrue);
+          expect(find.byType(ProjectListScreen), findsOneWidget);
+        }, TestHttpOverrides());
+      },
+    );
   });
 }

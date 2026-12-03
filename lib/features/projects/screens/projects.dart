@@ -159,14 +159,12 @@ class _ProjectsState extends State<Projects> {
   }
 
   Widget _buildCardsContainer(BuildContext context) {
-    final Widget content =
-        widget.forcedWidth != null
-            ? _buildCardsRow(context, widget.forcedWidth!)
-            : LayoutBuilder(
-              builder:
-                  (context, constraints) =>
-                      _buildCardsRow(context, constraints.maxWidth),
-            );
+    final Widget content = widget.forcedWidth != null
+        ? _buildCardsRow(context, widget.forcedWidth!)
+        : LayoutBuilder(
+            builder: (context, constraints) =>
+                _buildCardsRow(context, constraints.maxWidth),
+          );
 
     return Stack(
       fit: StackFit.passthrough,
@@ -246,10 +244,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color:
-              _isHovered
-                  ? context.colorScheme.primaryContainer
-                  : context.colorScheme.surface.withValues(alpha: 0.8),
+          color: _isHovered
+              ? context.colorScheme.primaryContainer
+              : context.colorScheme.surface.withValues(alpha: 0.8),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -263,10 +260,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
           onPressed: widget.onPressed,
           icon: Icon(
             widget.icon,
-            color:
-                _isHovered
-                    ? context.colorScheme.onPrimaryContainer
-                    : context.colorScheme.onSurface,
+            color: _isHovered
+                ? context.colorScheme.onPrimaryContainer
+                : context.colorScheme.onSurface,
           ),
           iconSize: 24,
         ),
@@ -347,53 +343,47 @@ class _ProjectCard extends StatelessWidget {
                     topLeft: Radius.circular(11),
                     topRight: Radius.circular(11),
                   ),
-                  child:
-                      kIsWeb
-                          ? Image.network(
-                            app.bannerPath,
-                            cacheWidth: 500,
-                            fit: BoxFit.cover,
-                            alignment: Alignment.topCenter,
-                            frameBuilder: (
-                              context,
-                              child,
-                              frame,
-                              wasSynchronouslyLoaded,
-                            ) {
-                              if (wasSynchronouslyLoaded) return child;
-                              return frame != null
-                                  ? child
-                                  : const ShimmerPlaceholder();
-                            },
-                            errorBuilder:
-                                (context, error, stackTrace) => Container(
-                                  color: Colors.grey.shade200,
-                                  alignment: Alignment.center,
-                                  child: const Icon(
-                                    Symbols.phone_iphone,
-                                    color: Colors.grey,
-                                    size: 24,
-                                  ),
+                  child: kIsWeb
+                      ? Image.network(
+                          app.bannerPath,
+                          cacheWidth: 500,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          frameBuilder:
+                              (context, child, frame, wasSynchronouslyLoaded) {
+                                if (wasSynchronouslyLoaded) return child;
+                                return frame != null
+                                    ? child
+                                    : const ShimmerPlaceholder();
+                              },
+                          errorBuilder: (context, error, stackTrace) =>
+                              Container(
+                                color: Colors.grey.shade200,
+                                alignment: Alignment.center,
+                                child: const Icon(
+                                  Symbols.phone_iphone,
+                                  color: Colors.grey,
+                                  size: 24,
                                 ),
-                          )
-                          : CachedNetworkImage(
-                            imageUrl: app.bannerPath,
-                            memCacheWidth: 500,
-                            fit: BoxFit.cover,
-                            alignment: Alignment.topCenter,
-                            placeholder:
-                                (context, url) => const ShimmerPlaceholder(),
-                            errorWidget:
-                                (context, url, error) => Container(
-                                  color: Colors.grey.shade200,
-                                  alignment: Alignment.center,
-                                  child: const Icon(
-                                    Symbols.phone_iphone,
-                                    color: Colors.grey,
-                                    size: 24,
-                                  ),
-                                ),
+                              ),
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: app.bannerPath,
+                          memCacheWidth: 500,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          placeholder: (context, url) =>
+                              const ShimmerPlaceholder(),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.grey.shade200,
+                            alignment: Alignment.center,
+                            child: const Icon(
+                              Symbols.phone_iphone,
+                              color: Colors.grey,
+                              size: 24,
+                            ),
                           ),
+                        ),
                 ),
               ),
               // 2. Padding wrapper for text and arrow

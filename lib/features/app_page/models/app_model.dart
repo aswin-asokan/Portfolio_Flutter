@@ -26,7 +26,7 @@ class AppModel {
   final List<String> techStack;
   final String mainTech;
   final List<ProjectType> projectTypes;
-  
+
   // Link management params
   final String githubUrl;
   final String liveUrl;

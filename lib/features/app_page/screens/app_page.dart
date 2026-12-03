@@ -149,8 +149,8 @@ class _AppPageState extends State<AppPage> {
     padding = Responsive.padding(context);
     final double topSpacer =
         Responsive.isMobile(context) || Responsive.isSmallTablet(context)
-            ? 85
-            : 70;
+        ? 85
+        : 70;
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -163,14 +163,16 @@ class _AppPageState extends State<AppPage> {
             scrollCacheExtent: const ScrollCacheExtent.pixels(300.0),
             slivers: [
               SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: padding, vertical: 15),
+                padding: EdgeInsets.symmetric(
+                  horizontal: padding,
+                  vertical: 15,
+                ),
                 sliver: SliverList.builder(
                   addAutomaticKeepAlives: false,
                   addRepaintBoundaries: false,
                   itemCount: 11,
-                  itemBuilder:
-                      (context, index) =>
-                          _buildSection(context, index, topSpacer),
+                  itemBuilder: (context, index) =>
+                      _buildSection(context, index, topSpacer),
                 ),
               ),
             ],

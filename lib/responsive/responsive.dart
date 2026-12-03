@@ -35,6 +35,7 @@ class Responsive extends StatelessWidget {
       return 10;
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);

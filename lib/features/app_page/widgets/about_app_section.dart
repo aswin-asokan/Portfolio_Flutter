@@ -4,8 +4,8 @@ import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/app_page/models/info_model.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/responsive/responsive.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:simple_icons/simple_icons.dart';
 
 class AboutAppSection extends StatelessWidget {
@@ -210,34 +210,33 @@ class _BulletList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children:
-          items.map((item) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "• ",
-                    style: context.textTheme.displaySmall!.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: context.colorScheme.primary,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: context.textTheme.displaySmall!.copyWith(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ),
-                ],
+      children: items.map((item) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "• ",
+                style: context.textTheme.displaySmall!.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: context.colorScheme.primary,
+                ),
               ),
-            );
-          }).toList(),
+              Expanded(
+                child: Text(
+                  item,
+                  style: context.textTheme.displaySmall!.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }
@@ -258,88 +257,79 @@ class _AppInfoTable extends StatelessWidget {
     return SimpleIcons.googlechrome;
   }
 
-  void _launch(String urlString) async {
-    final uri = Uri.parse(urlString);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
+  void _launch(BuildContext context, String urlString) {
+    launchExternalUrl(context, urlString);
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      children:
-          items.map((item) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3.0),
-              child: Column(
+      children: items.map((item) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3.0),
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 4,
-                        child: Text(
-                          item.title,
-                          style: context.textTheme.displaySmall!.copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.getSubtitleText(context),
-                          ),
-                        ),
+                  Expanded(
+                    flex: 4,
+                    child: Text(
+                      item.title,
+                      style: context.textTheme.displaySmall!.copyWith(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.getSubtitleText(context),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        flex: 6,
-                        child:
-                            item.isLink
-                                ? Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  spacing: 12,
-                                  children:
-                                      (item.iconLabels ?? []).map((iconLabel) {
-                                        return MouseRegion(
-                                          cursor: SystemMouseCursors.click,
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              if (iconLabel.link != null) {
-                                                _launch(iconLabel.link!);
-                                              }
-                                            },
-                                            child: Icon(
-                                              iconLabel.icon ??
-                                                  _getLinkIcon(
-                                                    iconLabel.link ?? '',
-                                                  ),
-                                              size: 20,
-                                              color:
-                                                  iconLabel.color ??
-                                                  context.colorScheme.primary,
-                                            ),
-                                          ),
-                                        );
-                                      }).toList(),
-                                )
-                                : Text(
-                                  item.content ?? '',
-                                  style: context.textTheme.displaySmall!
-                                      .copyWith(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.normal,
-                                      ),
-                                ),
-                      ),
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: 4),
-                  Divider(
-                    color: AppColors.getDividerColor(context).withAlpha(60),
-                    thickness: 0.5,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    flex: 6,
+                    child: item.isLink
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 12,
+                            children: (item.iconLabels ?? []).map((iconLabel) {
+                              return MouseRegion(
+                                cursor: SystemMouseCursors.click,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    if (iconLabel.link != null) {
+                                      _launch(context, iconLabel.link!);
+                                    }
+                                  },
+                                  child: Icon(
+                                    iconLabel.icon ??
+                                        _getLinkIcon(iconLabel.link ?? ''),
+                                    size: 20,
+                                    color:
+                                        iconLabel.color ??
+                                        context.colorScheme.primary,
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                          )
+                        : Text(
+                            item.content ?? '',
+                            style: context.textTheme.displaySmall!.copyWith(
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
                   ),
                 ],
               ),
-            );
-          }).toList(),
+              const SizedBox(height: 4),
+              Divider(
+                color: AppColors.getDividerColor(context).withAlpha(60),
+                thickness: 0.5,
+              ),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }

@@ -53,9 +53,9 @@ class AppPageHeader extends StatelessWidget {
                   constraints: BoxConstraints(
                     maxWidth:
                         Responsive.isMobile(context) ||
-                                Responsive.isSmallTablet(context)
-                            ? MediaQuery.sizeOf(context).width - 150
-                            : 500,
+                            Responsive.isSmallTablet(context)
+                        ? MediaQuery.sizeOf(context).width - 150
+                        : 500,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

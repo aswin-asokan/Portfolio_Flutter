@@ -110,8 +110,9 @@ class AboutSplashCard extends StatelessWidget {
                     children: [
                       CornerHighlight(
                         corner: SparkleCorner.topLeft,
-                        color:
-                            isDark ? AppColors.lightGreen : AppColors.darkGreen,
+                        color: isDark
+                            ? AppColors.lightGreen
+                            : AppColors.darkGreen,
                         child: Text(
                           title,
                           style: context.textTheme.labelLarge!.copyWith(
@@ -234,15 +235,15 @@ class AboutSplashCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize:
-                            isMobile ? MainAxisSize.min : MainAxisSize.max,
+                        mainAxisSize: isMobile
+                            ? MainAxisSize.min
+                            : MainAxisSize.max,
                         children: [
                           CornerHighlight(
                             corner: SparkleCorner.topLeft,
-                            color:
-                                isDark
-                                    ? AppColors.lightGreen
-                                    : AppColors.darkGreen,
+                            color: isDark
+                                ? AppColors.lightGreen
+                                : AppColors.darkGreen,
                             lengthFactor: 0.7,
                             child: Text(
                               title,
@@ -419,10 +420,9 @@ class _SplashItemWidgetState extends State<SplashItemWidget> {
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutBack,
-            transform:
-                _isHovered
-                    ? Matrix4.translationValues(0, -6, 0)
-                    : Matrix4.identity(),
+            transform: _isHovered
+                ? Matrix4.translationValues(0, -6, 0)
+                : Matrix4.identity(),
             child: AnimatedScale(
               scale: _isHovered ? 1.12 : 1.0,
               duration: const Duration(milliseconds: 150),

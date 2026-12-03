@@ -538,8 +538,9 @@ class _TechItemCardState extends State<TechItemCard> {
               bottom: showBelow ? null : screenHeight - position.dy + 6.0,
               width: AppConstants.techTooltipWidth,
               child: Align(
-                alignment:
-                    showBelow ? Alignment.topCenter : Alignment.bottomCenter,
+                alignment: showBelow
+                    ? Alignment.topCenter
+                    : Alignment.bottomCenter,
                 child: Material(
                   color: Colors.transparent,
                   child: PixelTooltipBubble(
@@ -568,21 +569,19 @@ class _TechItemCardState extends State<TechItemCard> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseBg = AppColors.getTechCardBg(context);
 
-    final resolvedColor =
-        (widget.name == "Next.js" || widget.name == "GitHub")
-            ? (isDark ? AppColors.white : AppColors.black)
-            : widget.brandColor;
+    final resolvedColor = (widget.name == "Next.js" || widget.name == "GitHub")
+        ? (isDark ? AppColors.white : AppColors.black)
+        : widget.brandColor;
 
-    final borderSide =
-        _isHovered
-            ? BorderSide(
-              color: resolvedColor.withAlpha((0.8 * 255).round()),
-              width: AppConstants.techCardBorderWidthHovered,
-            )
-            : BorderSide(
-              color: AppColors.getBorder(context),
-              width: AppConstants.techCardBorderWidthDefault,
-            );
+    final borderSide = _isHovered
+        ? BorderSide(
+            color: resolvedColor.withAlpha((0.8 * 255).round()),
+            width: AppConstants.techCardBorderWidthHovered,
+          )
+        : BorderSide(
+            color: AppColors.getBorder(context),
+            width: AppConstants.techCardBorderWidthDefault,
+          );
 
     return MouseRegion(
       onEnter: (_) {
@@ -602,26 +601,24 @@ class _TechItemCardState extends State<TechItemCard> {
           color: baseBg,
           borderRadius: BorderRadius.circular(AppConstants.radiusM),
           border: Border.fromBorderSide(borderSide),
-          boxShadow:
-              _isHovered
-                  ? [
-                    BoxShadow(
-                      color: resolvedColor.withAlpha((0.25 * 255).round()),
-                      blurRadius: 10,
-                      spreadRadius: 1,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                  : [],
+          boxShadow: _isHovered
+              ? [
+                  BoxShadow(
+                    color: resolvedColor.withAlpha((0.25 * 255).round()),
+                    blurRadius: 10,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : [],
         ),
-        transform:
-            _isHovered
-                ? Matrix4.translationValues(
-                  0,
-                  AppConstants.techCardHoverTranslateY,
-                  0,
-                )
-                : Matrix4.identity(),
+        transform: _isHovered
+            ? Matrix4.translationValues(
+                0,
+                AppConstants.techCardHoverTranslateY,
+                0,
+              )
+            : Matrix4.identity(),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -672,16 +669,15 @@ class _ToggleExpandCardState extends State<ToggleExpandCard> {
     final baseBg = AppColors.getTechCardBg(context);
     final accentColor = Theme.of(context).colorScheme.primary;
 
-    final borderSide =
-        _isHovered
-            ? BorderSide(
-              color: accentColor.withAlpha((0.8 * 255).round()),
-              width: AppConstants.techCardBorderWidthHovered,
-            )
-            : BorderSide(
-              color: AppColors.getBorder(context),
-              width: AppConstants.techCardBorderWidthDefault,
-            );
+    final borderSide = _isHovered
+        ? BorderSide(
+            color: accentColor.withAlpha((0.8 * 255).round()),
+            width: AppConstants.techCardBorderWidthHovered,
+          )
+        : BorderSide(
+            color: AppColors.getBorder(context),
+            width: AppConstants.techCardBorderWidthDefault,
+          );
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -697,35 +693,32 @@ class _ToggleExpandCardState extends State<ToggleExpandCard> {
             color: baseBg,
             borderRadius: BorderRadius.circular(AppConstants.radiusM),
             border: Border.fromBorderSide(borderSide),
-            boxShadow:
-                _isHovered
-                    ? [
-                      BoxShadow(
-                        color: accentColor.withAlpha((0.25 * 255).round()),
-                        blurRadius: 10,
-                        spreadRadius: 1,
-                        offset: const Offset(0, 4),
-                      ),
-                    ]
-                    : [],
+            boxShadow: _isHovered
+                ? [
+                    BoxShadow(
+                      color: accentColor.withAlpha((0.25 * 255).round()),
+                      blurRadius: 10,
+                      spreadRadius: 1,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : [],
           ),
-          transform:
-              _isHovered
-                  ? Matrix4.translationValues(
-                    0,
-                    AppConstants.techCardHoverTranslateY,
-                    0,
-                  )
-                  : Matrix4.identity(),
+          transform: _isHovered
+              ? Matrix4.translationValues(
+                  0,
+                  AppConstants.techCardHoverTranslateY,
+                  0,
+                )
+              : Matrix4.identity(),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 widget.isExpandButton ? Icons.more_horiz : Icons.expand_less,
-                color:
-                    isDark
-                        ? AppColors.white.withValues(alpha: 0.6)
-                        : AppColors.black.withValues(alpha: 0.54),
+                color: isDark
+                    ? AppColors.white.withValues(alpha: 0.6)
+                    : AppColors.black.withValues(alpha: 0.54),
                 size: AppConstants.techIconSize,
               ),
               const SizedBox(height: 6),

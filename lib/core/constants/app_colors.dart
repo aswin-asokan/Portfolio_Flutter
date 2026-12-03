@@ -38,35 +38,35 @@ class AppColors {
   // Theme-aware helpers
   static Color getMintBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? mintBgDark
-          : mintBgLight;
+      ? mintBgDark
+      : mintBgLight;
 
   static Color getLavenderBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? lavenderBgDark
-          : lavenderBgLight;
+      ? lavenderBgDark
+      : lavenderBgLight;
 
   static Color getOhHeyBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? ohHeyBgDark
-          : ohHeyBgLight;
+      ? ohHeyBgDark
+      : ohHeyBgLight;
 
   static Color getOhHeyText(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? ohHeyTextDark
-          : ohHeyTextLight;
+      ? ohHeyTextDark
+      : ohHeyTextLight;
 
   static Color getBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? borderDark
-          : borderLight;
+      ? borderDark
+      : borderLight;
 
   static Color aboutAppColor(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? lightGreen : darkGreen;
   static Color aboutProjectColor(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? lavenderBadgeBgLight
-          : lavenderBorderDark;
+      ? lavenderBadgeBgLight
+      : lavenderBorderDark;
 
   // Green border and splash colors for About section
   static const Color greenBorderLight = Color(0xFFCEEBDC);
@@ -76,13 +76,13 @@ class AppColors {
 
   static Color getGreenBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? greenBorderDark
-          : greenBorderLight;
+      ? greenBorderDark
+      : greenBorderLight;
 
   static Color getGreenSplash(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? greenSplashDark
-          : greenSplashLight;
+      ? greenSplashDark
+      : greenSplashLight;
   static const Color educationHat = Color(0xFFF46868);
   // Constant grays and basic colors to avoid runtime Material Color swatch lookup
   static const Color white = Color(0xFFFFFFFF);
@@ -129,22 +129,22 @@ class AppColors {
   static const Color mockupButtonLight = Color(0xFF424242);
   static Color getMockupButton(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? mockupButtonDark
-          : mockupButtonLight;
+      ? mockupButtonDark
+      : mockupButtonLight;
 
   // Mockup Device frame colors
   static const Color mockupDeviceBgDark = Color(0xFF101018);
   static Color getMockupDeviceBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? mockupDeviceBgDark
-          : white;
+      ? mockupDeviceBgDark
+      : white;
 
   static const Color mockupDeviceBorderDark = Color(0x3DFFFFFF);
   static const Color mockupDeviceBorderLight = Color(0xDD000000);
   static Color getMockupDeviceBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? mockupDeviceBorderDark
-          : mockupDeviceBorderLight;
+      ? mockupDeviceBorderDark
+      : mockupDeviceBorderLight;
 
   // Thought Bubble colors
   static const Color bubbleBgDark = Color(0xFF2E2E3A);
@@ -155,8 +155,8 @@ class AppColors {
   static const Color bubbleBorderLight = Color(0xDD000000);
   static Color getBubbleBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? bubbleBorderDark
-          : bubbleBorderLight;
+      ? bubbleBorderDark
+      : bubbleBorderLight;
 
   // Brand colors for Tech I Use section
   static const Color brandFlutter = Color(0xFF02569B);
@@ -203,12 +203,12 @@ class AppColors {
 
   static Color getShimmerBase(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? shimmerBaseDark
-          : shimmerBaseLight;
+      ? shimmerBaseDark
+      : shimmerBaseLight;
   static Color getShimmerHighlight(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? shimmerHighlightDark
-          : shimmerHighlightLight;
+      ? shimmerHighlightDark
+      : shimmerHighlightLight;
 
   // Theme Switch Indicator Colors
   static const Color themeSwitchBgDark = Color(0xFF120B2B);
@@ -299,24 +299,24 @@ class AppColors {
 
   static Color getLavenderBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? lavenderBorderDark
-          : lavenderBorderLight;
+      ? lavenderBorderDark
+      : lavenderBorderLight;
   static Color getOrangeBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? orangeBgDark
-          : orangeBgLight;
+      ? orangeBgDark
+      : orangeBgLight;
   static Color getOrangeBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? orangeBorderDark
-          : orangeBorderLight;
+      ? orangeBorderDark
+      : orangeBorderLight;
   static Color getPinkBg(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? pinkBgDark
-          : pinkBgLight;
+      ? pinkBgDark
+      : pinkBgLight;
   static Color getPinkBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? pinkBorderDark
-          : pinkBorderLight;
+      ? pinkBorderDark
+      : pinkBorderLight;
   static Color getBlackBorder(BuildContext context) =>
       Theme.of(context).brightness == Brightness.light ? black : white;
 }

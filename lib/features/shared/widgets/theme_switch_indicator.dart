@@ -20,8 +20,9 @@ class ThemeSwitchIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLightToDark = mode == ThemeSwitchMode.lightToDark;
 
-    final selectedBg =
-        isLightToDark ? AppColors.themeSwitchBgDark : AppColors.themeSwitchBgLight;
+    final selectedBg = isLightToDark
+        ? AppColors.themeSwitchBgDark
+        : AppColors.themeSwitchBgLight;
 
     const borderColor = AppColors.themeSwitchBorder;
     const purple = AppColors.themeSwitchPurple;

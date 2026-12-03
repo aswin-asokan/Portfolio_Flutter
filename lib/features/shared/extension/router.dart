@@ -26,10 +26,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/',
-        redirect: (context, state) => '/home',
-      ),
+      GoRoute(path: '/', redirect: (context, state) => '/home'),
       GoRoute(
         path: '/home',
         pageBuilder: (context, state) =>
@@ -59,9 +56,7 @@ GoRouter createAppRouter({String initialLocation = '/home'}) {
                 return _buildRoutePage(
                   state,
                   const Scaffold(
-                    body: Center(
-                      child: Text('Project not found'),
-                    ),
+                    body: Center(child: Text('Project not found')),
                   ),
                 );
               }

@@ -118,11 +118,7 @@ class CustomButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         spacing: 8,
-        children: [
-          ?prefixIcon,
-          textWidget,
-          ?suffixIcon,
-        ],
+        children: [?prefixIcon, textWidget, ?suffixIcon],
       );
     } else {
       content = textWidget;
@@ -143,10 +139,9 @@ class CustomButton extends StatelessWidget {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
-            side:
-                resolvedSide != Colors.transparent
-                    ? BorderSide(color: resolvedSide, width: 1.5)
-                    : BorderSide.none,
+            side: resolvedSide != Colors.transparent
+                ? BorderSide(color: resolvedSide, width: 1.5)
+                : BorderSide.none,
           ),
         ).copyWith(elevation: const WidgetStatePropertyAll(0)),
         child: content,
