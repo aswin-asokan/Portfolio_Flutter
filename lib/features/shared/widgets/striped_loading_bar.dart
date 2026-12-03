@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 
 /// A progress bar with animated diagonal stripes.
@@ -88,10 +88,9 @@ class _StripedProgressPainter extends CustomPainter {
     canvas.clipRRect(rrect);
 
     // Diagonal stripes
-    final stripePaint =
-        Paint()
-          ..color = Colors.white.withValues(alpha: 0.30)
-          ..strokeWidth = 4;
+    final stripePaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.30)
+      ..strokeWidth = 4;
 
     const spacing = 10.0;
 

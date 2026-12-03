@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/features/app_page/widgets/app_screenshot_card.dart';
 import 'package:portfolio/features/shared/widgets/corner_highlight.dart';
-import 'package:portfolio/features/shared/widgets/keep_alive_wrapper.dart';
 import 'package:portfolio/features/shared/widgets/shimmer_placeholder.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 import 'package:portfolio/responsive/responsive.dart';
@@ -12,30 +13,83 @@ import 'package:portfolio/responsive/responsive.dart';
 class AppSsList extends StatefulWidget {
   const AppSsList({super.key, required this.images});
   final List<String> images;
+
+  @visibleForTesting
+  static void clearCacheForTest() {
+    _AppSsListState._aspectRatioCache.clear();
+  }
+
   @override
   State<AppSsList> createState() => _AppSsListState();
 }
 
 class _AppSsListState extends State<AppSsList> {
+  static final Map<String, double> _aspectRatioCache = {};
+
   final ScrollController _scrollController = ScrollController();
+  final List<(ImageStream, ImageStreamListener)> _imageListeners = [];
+  Timer? _fallbackTimer;
   bool _isImagesLoading = true;
   int _currentIndex = 0;
   late List<double> _aspectRatios;
+  late List<double> _itemOffsets;
+  double? _lastOffsetCardHeight;
 
   @override
   void initState() {
     super.initState();
-    // Default aspect ratio set to portrait (9:16)
-    _aspectRatios = List.filled(widget.images.length, 9.0 / 16.0);
+    // Default aspect ratio set to portrait (9:16), or restore cached aspect ratios.
+    int cachedCount = 0;
+    _aspectRatios = widget.images.map((url) {
+      final cached = _aspectRatioCache[url];
+      if (cached != null) {
+        cachedCount++;
+        return cached;
+      }
+      return 9.0 / 16.0;
+    }).toList();
+    _itemOffsets = List.filled(widget.images.length, 0.0);
+
+    if (widget.images.isEmpty ||
+        cachedCount >= widget.images.length ||
+        cachedCount >= 2) {
+      _isImagesLoading = false;
+    }
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _precacheImages();
+      if (mounted) {
+        _recomputeOffsets();
+        if (_isImagesLoading || cachedCount < widget.images.length) {
+          _precacheImages();
+        }
+      }
     });
     _scrollController.addListener(_onScroll);
   }
 
-  void _onScroll() {
+  void _recomputeOffsets() {
     if (!mounted) return;
-    if (!_scrollController.hasClients) return;
+    final double cardHeight = Responsive.isMobile(context) ? 350.0 : 450.0;
+    _lastOffsetCardHeight = cardHeight;
+    double cumulative = 0.0;
+    for (int i = 0; i < widget.images.length; i++) {
+      _itemOffsets[i] = cumulative;
+      cumulative += (cardHeight * _aspectRatios[i]) + 15.0;
+    }
+  }
+
+  void _ensureOffsetsCurrent() {
+    final double cardHeight = Responsive.isMobile(context) ? 350.0 : 450.0;
+    if (_lastOffsetCardHeight != cardHeight) {
+      _recomputeOffsets();
+    }
+  }
+
+  void _onScroll() {
+    if (!mounted || !_scrollController.hasClients || widget.images.isEmpty) {
+      return;
+    }
+    _ensureOffsetsCurrent();
     final double currentOffset = _scrollController.offset;
     final double maxScroll = _scrollController.position.maxScrollExtent;
 
@@ -44,11 +98,9 @@ class _AppSsListState extends State<AppSsList> {
     if (maxScroll > 0 && currentOffset >= maxScroll - 15) {
       closestIndex = widget.images.length - 1;
     } else {
-      // Find the index whose starting offset is closest to the current scroll offset
       double minDiff = double.infinity;
-      for (int i = 0; i < widget.images.length; i++) {
-        final double itemOffset = _getScrollOffset(i);
-        final double diff = (currentOffset - itemOffset).abs();
+      for (int i = 0; i < _itemOffsets.length; i++) {
+        final double diff = (currentOffset - _itemOffsets[i]).abs();
         if (diff < minDiff) {
           minDiff = diff;
           closestIndex = i;
@@ -65,65 +117,55 @@ class _AppSsListState extends State<AppSsList> {
     }
   }
 
-  double _getItemWidth(int index) {
-    final double cardHeight = Responsive.isMobile(context) ? 350.0 : 450.0;
-    final double aspect = _aspectRatios[index];
-    final double imageWidth = cardHeight * aspect;
-    return imageWidth + 15.0; // width + right padding (15.0)
-  }
-
-  double _getScrollOffset(int index) {
-    double offset = 0.0;
-    for (int i = 0; i < index; i++) {
-      offset += _getItemWidth(i);
-    }
-    return offset;
-  }
-
   Future<void> _precacheImages() async {
     int resolvedCount = 0;
     for (int i = 0; i < widget.images.length; i++) {
+      if (!mounted) return;
       final url = widget.images[i];
       try {
-        final ImageProvider provider =
-            kIsWeb
-                ? NetworkImage(url)
-                : CachedNetworkImageProvider(url, maxWidth: 800);
+        final ImageProvider provider = kIsWeb
+            ? ResizeImage(NetworkImage(url), width: 800)
+            : CachedNetworkImageProvider(url, maxWidth: 800);
         if (!kIsWeb) {
           await precacheImage(provider, context);
+          if (!mounted) return;
         }
         final ImageStream stream = provider.resolve(const ImageConfiguration());
-        stream.addListener(
-          ImageStreamListener(
-            (ImageInfo info, bool _) {
-              resolvedCount++;
-              if (mounted) {
-                setState(() {
-                  _aspectRatios[i] = info.image.width / info.image.height;
-                  // Transition to content view once at least the first few are resolved, or all resolved
-                  if (resolvedCount >= widget.images.length ||
-                      resolvedCount >= 2) {
-                    _isImagesLoading = false;
-                  }
-                });
-              }
-            },
-            onError: (dynamic exception, StackTrace? stackTrace) {
-              resolvedCount++;
-              if (resolvedCount >= widget.images.length && mounted) {
-                setState(() {
+        final listener = ImageStreamListener(
+          (ImageInfo info, bool _) {
+            resolvedCount++;
+            final double ratio = info.image.width / info.image.height;
+            _aspectRatioCache[url] = ratio;
+            if (mounted) {
+              setState(() {
+                _aspectRatios[i] = ratio;
+                _recomputeOffsets();
+                // Transition to content view once at least the first few are resolved, or all resolved
+                if (resolvedCount >= widget.images.length ||
+                    resolvedCount >= 2) {
                   _isImagesLoading = false;
-                });
-              }
-            },
-          ),
+                }
+              });
+            }
+          },
+          onError: (dynamic exception, StackTrace? stackTrace) {
+            resolvedCount++;
+            if (resolvedCount >= widget.images.length && mounted) {
+              setState(() {
+                _isImagesLoading = false;
+              });
+            }
+          },
         );
+        _imageListeners.add((stream, listener));
+        stream.addListener(listener);
       } catch (e) {
         resolvedCount++;
       }
     }
     // Fallback timer just in case image loading hangs
-    Future.delayed(const Duration(seconds: 3), () {
+    _fallbackTimer?.cancel();
+    _fallbackTimer = Timer(const Duration(seconds: 3), () {
       if (mounted && _isImagesLoading) {
         setState(() {
           _isImagesLoading = false;
@@ -133,9 +175,14 @@ class _AppSsListState extends State<AppSsList> {
   }
 
   void _scrollToIndex(int index) {
-    if (index < 0 || index >= widget.images.length) return;
+    if (!_scrollController.hasClients ||
+        index < 0 ||
+        index >= widget.images.length) {
+      return;
+    }
+    _ensureOffsetsCurrent();
     _scrollController.animateTo(
-      _getScrollOffset(index),
+      _itemOffsets[index],
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeInOut,
     );
@@ -143,6 +190,11 @@ class _AppSsListState extends State<AppSsList> {
 
   @override
   void dispose() {
+    _fallbackTimer?.cancel();
+    for (final (stream, listener) in _imageListeners) {
+      stream.removeListener(listener);
+    }
+    _imageListeners.clear();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
@@ -159,10 +211,9 @@ class _AppSsListState extends State<AppSsList> {
           width: isActive ? 8 : 6,
           height: isActive ? 8 : 6,
           decoration: BoxDecoration(
-            color:
-                isActive
-                    ? context.colorScheme.primary
-                    : context.colorScheme.primary.withAlpha(80),
+            color: isActive
+                ? context.colorScheme.primary
+                : context.colorScheme.primary.withAlpha(80),
             shape: BoxShape.circle,
           ),
         );
@@ -191,10 +242,9 @@ class _AppSsListState extends State<AppSsList> {
             corner: SparkleCorner.topLeft,
             lengthFactor: 0.6,
             strokeWidth: 3,
-            color:
-                Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.white
-                    : AppColors.black,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? AppColors.white
+                : AppColors.black,
             child: Text(
               "Screenshots",
               style: context.textTheme.titleMedium!.copyWith(
@@ -212,6 +262,7 @@ class _AppSsListState extends State<AppSsList> {
                     controller: _scrollController,
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
+                    addAutomaticKeepAlives: false,
                     itemCount: widget.images.length,
                     itemBuilder: (context, index) {
                       if (_isImagesLoading) {
@@ -223,15 +274,13 @@ class _AppSsListState extends State<AppSsList> {
                           ),
                         );
                       }
-                      return KeepAliveWrapper(
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 15.0),
-                          child: AppScreenshotCard(
-                            imagePath: widget.images[index],
-                            height: cardHeight,
-                            images: widget.images,
-                            index: index,
-                          ),
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 15.0),
+                        child: AppScreenshotCard(
+                          imagePath: widget.images[index],
+                          height: cardHeight,
+                          images: widget.images,
+                          index: index,
                         ),
                       );
                     },
@@ -291,10 +340,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color:
-              _isHovered
-                  ? context.colorScheme.primaryContainer
-                  : context.colorScheme.surface.withValues(alpha: 0.8),
+          color: _isHovered
+              ? context.colorScheme.primaryContainer
+              : context.colorScheme.surface.withValues(alpha: 0.8),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -308,10 +356,9 @@ class _ScrollButtonState extends State<_ScrollButton> {
           onPressed: widget.onPressed,
           icon: Icon(
             widget.icon,
-            color:
-                _isHovered
-                    ? context.colorScheme.onPrimaryContainer
-                    : context.colorScheme.onSurface,
+            color: _isHovered
+                ? context.colorScheme.onPrimaryContainer
+                : context.colorScheme.onSurface,
           ),
           iconSize: 20,
           constraints: const BoxConstraints(),

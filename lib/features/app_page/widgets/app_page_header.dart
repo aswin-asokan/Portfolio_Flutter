@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/features/app_page/models/app_button_type.dart';
 import 'package:portfolio/features/app_page/widgets/app_button.dart';
 import 'package:portfolio/features/app_page/widgets/app_icon.dart';
@@ -53,9 +53,9 @@ class AppPageHeader extends StatelessWidget {
                   constraints: BoxConstraints(
                     maxWidth:
                         Responsive.isMobile(context) ||
-                                Responsive.isSmallTablet(context)
-                            ? MediaQuery.sizeOf(context).width - 150
-                            : 500,
+                            Responsive.isSmallTablet(context)
+                        ? MediaQuery.sizeOf(context).width - 150
+                        : 500,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,10 +123,7 @@ class _AppIconWithShadow extends StatelessWidget {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
-        child: AppIcon(path: path, radius: radius, height: size),
-      ),
+      child: AppIcon(path: path, radius: radius, height: size),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 
@@ -118,11 +118,7 @@ class CustomButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         spacing: 8,
-        children: [
-          if (prefixIcon != null) prefixIcon!,
-          textWidget,
-          if (suffixIcon != null) suffixIcon!,
-        ],
+        children: [?prefixIcon, textWidget, ?suffixIcon],
       );
     } else {
       content = textWidget;
@@ -143,10 +139,9 @@ class CustomButton extends StatelessWidget {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
-            side:
-                resolvedSide != Colors.transparent
-                    ? BorderSide(color: resolvedSide, width: 1.5)
-                    : BorderSide.none,
+            side: resolvedSide != Colors.transparent
+                ? BorderSide(color: resolvedSide, width: 1.5)
+                : BorderSide.none,
           ),
         ).copyWith(elevation: const WidgetStatePropertyAll(0)),
         child: content,

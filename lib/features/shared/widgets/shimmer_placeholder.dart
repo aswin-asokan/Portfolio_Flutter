@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 
 class ShimmerPlaceholder extends StatefulWidget {
@@ -57,17 +57,11 @@ class _ShimmerPlaceholderState extends State<ShimmerPlaceholder>
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                baseColor,
-                highlightColor,
-                baseColor,
-              ],
-              stops: const [
-                0.1,
-                0.5,
-                0.9,
-              ],
-              transform: _SlidingGradientTransform(slidePercent: _animation.value),
+              colors: [baseColor, highlightColor, baseColor],
+              stops: const [0.1, 0.5, 0.9],
+              transform: _SlidingGradientTransform(
+                slidePercent: _animation.value,
+              ),
             ),
           ),
         );

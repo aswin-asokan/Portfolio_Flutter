@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 
@@ -8,13 +10,12 @@ void showToast(BuildContext context, String message) {
 
   // Toast widget with animation
   overlayEntry = OverlayEntry(
-    builder:
-        (context) => ToastAnimationWidget(
-          message: message,
-          onDismiss: () {
-            overlayEntry.remove();
-          },
-        ),
+    builder: (context) => ToastAnimationWidget(
+      message: message,
+      onDismiss: () {
+        overlayEntry.remove();
+      },
+    ),
   );
 
   overlay.insert(overlayEntry);
@@ -39,6 +40,7 @@ class _ToastAnimationWidgetState extends State<ToastAnimationWidget>
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _slideAnimation;
+  Timer? _dismissTimer;
 
   @override
   void initState() {
@@ -49,20 +51,29 @@ class _ToastAnimationWidgetState extends State<ToastAnimationWidget>
       vsync: this,
     )..forward();
 
-    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _fadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOut,
+    );
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.5),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     // Automatically dismiss the toast after 2 seconds
-    Future.delayed(const Duration(seconds: 2), () {
-      _controller.reverse().then((_) => widget.onDismiss());
+    _dismissTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      _controller.reverse().then((_) {
+        if (mounted) {
+          widget.onDismiss();
+        }
+      });
     });
   }
 
   @override
   void dispose() {
+    _dismissTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -81,20 +92,23 @@ class _ToastAnimationWidgetState extends State<ToastAnimationWidget>
           child: SlideTransition(
             position: _slideAnimation,
             child: Material(
-            color: Colors.transparent,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.black87,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(
-                widget.message,
-                style: context.textTheme.displayMedium!.copyWith(
-                  color: AppColors.white,
+              color: Colors.transparent,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
                 ),
-                textAlign: TextAlign.center,
-              ),
+                decoration: BoxDecoration(
+                  color: Colors.black87,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  widget.message,
+                  style: context.textTheme.displayMedium!.copyWith(
+                    color: AppColors.white,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),

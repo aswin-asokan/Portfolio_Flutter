@@ -1,39 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
 import 'package:portfolio/responsive/responsive.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HeroLeft extends StatelessWidget {
   final VoidCallback? onViewWorkPressed;
 
   const HeroLeft({super.key, this.onViewWorkPressed});
 
-  void _downloadCV() async {
-    final Uri url = Uri.parse(
-      "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2FAswin_Asokan_FlowCV_Resume_2026-07-05.pdf?alt=media",
-    );
-    try {
-      await launchUrl(url);
-    } catch (e) {
-      debugPrint("Could not launch resume link: $e");
-    }
-  }
+  static const String _resumeUrl =
+      "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2FAswin_Asokan_FlowCV_Resume_2026-07-05.pdf?alt=media";
 
   @override
   Widget build(BuildContext context) {
-    final double baseFontSize =
-        Responsive.isDesktopLarge(context)
-            ? 80
-            : Responsive.isDesktop(context)
-            ? 70
-            : Responsive.isTablet(context)
-            ? 55
-            : 45;
+    final double baseFontSize = Responsive.isDesktopLarge(context)
+        ? 80
+        : Responsive.isDesktop(context)
+        ? 70
+        : Responsive.isTablet(context)
+        ? 55
+        : 45;
 
     final double nameFontSize = baseFontSize + 10;
 
@@ -69,10 +60,9 @@ class HeroLeft extends StatelessWidget {
                       TextSpan(
                         text: "Asokan",
                         style: TextStyle(
-                          color:
-                              Theme.of(context).brightness == Brightness.dark
-                                  ? Colors.white
-                                  : const Color(0xFF1F2937),
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : const Color(0xFF1F2937),
                         ),
                       ),
                     ],
@@ -144,10 +134,9 @@ class HeroLeft extends StatelessWidget {
               CustomButton.filled(
                 label: "View My Work",
                 onPress: onViewWorkPressed ?? () {},
-                color:
-                    Theme.of(context).brightness == Brightness.dark
-                        ? Theme.of(context).colorScheme.primary
-                        : AppColors.darkButton,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Theme.of(context).colorScheme.primary
+                    : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.arrow_downward,
                   size: AppConstants.iconSizeS,
@@ -155,11 +144,10 @@ class HeroLeft extends StatelessWidget {
               ),
               CustomButton.text(
                 label: "Download CV",
-                onPress: _downloadCV,
-                textColor:
-                    Theme.of(context).brightness == Brightness.dark
-                        ? AppColors.lightButton
-                        : AppColors.darkButton,
+                onPress: () => launchExternalUrl(context, _resumeUrl),
+                textColor: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.lightButton
+                    : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.download,
                   size: AppConstants.iconSizeS,
@@ -174,10 +162,9 @@ class HeroLeft extends StatelessWidget {
               CustomButton.filled(
                 label: "View My Work",
                 onPress: onViewWorkPressed ?? () {},
-                color:
-                    Theme.of(context).brightness == Brightness.dark
-                        ? Theme.of(context).colorScheme.primary
-                        : AppColors.darkButton,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Theme.of(context).colorScheme.primary
+                    : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.arrow_downward,
                   size: AppConstants.iconSizeS,
@@ -185,11 +172,10 @@ class HeroLeft extends StatelessWidget {
               ),
               CustomButton.text(
                 label: "Download CV",
-                onPress: _downloadCV,
-                textColor:
-                    Theme.of(context).brightness == Brightness.dark
-                        ? AppColors.lightButton
-                        : AppColors.darkButton,
+                onPress: () => launchExternalUrl(context, _resumeUrl),
+                textColor: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.lightButton
+                    : AppColors.darkButton,
                 suffixIcon: const Icon(
                   Symbols.download,
                   size: AppConstants.iconSizeS,

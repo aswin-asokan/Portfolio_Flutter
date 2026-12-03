@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Responsive extends StatelessWidget {
   final Widget mobile;
@@ -35,6 +35,7 @@ class Responsive extends StatelessWidget {
       return 10;
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);

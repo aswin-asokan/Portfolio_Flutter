@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/corner_highlight.dart';
 import 'package:portfolio/responsive/responsive.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -34,16 +35,14 @@ class _ExperienceState extends State<Experience> {
       "role": "Jr Flutter Developer",
       "org": "Flysoft Systems",
       "period": "Dec 2025 - Present",
-      "summary":
-          "Currently working as a Junior Flutter Developer, developing POS systems and related applications, contributing to application development, release management, technical documentation, and collaborating with cross-functional teams to deliver reliable software solutions.",
+      "summary": "Currently working as a Junior Flutter Developer, developing POS systems and related applications, contributing to application development, release management, technical documentation, and collaborating with cross-functional teams to deliver reliable software solutions.",
       "position": Position.dev,
     },
     {
       "role": "Bootcamp Instructor",
       "org": "ISTE MACE Chapter",
       "period": "Apr 2025 - Apr 2025",
-      "summary":
-          "Guided 30+ students through a Flutter app development bootcamp, covering multi-page application development, online database integration, and providing structured documentation to support their learning.",
+      "summary": "Guided 30+ students through a Flutter app development bootcamp, covering multi-page application development, online database integration, and providing structured documentation to support their learning.",
       "url": "https://aswin-asokan.github.io/iste_bootcamp/",
       "hasLink": true,
       "position": Position.instructor,
@@ -52,11 +51,9 @@ class _ExperienceState extends State<Experience> {
       "role": "Flutter Dev Intern",
       'org': "Flysoft Systems",
       "period": "Oct 2024 - Dec 2024",
-      "summary":
-          "Contributed to the development of a Flutter application for restaurants, enabling users to create customized multi-floor layouts with interactive tools for arranging tables and optimizing floor plans through an intuitive user experience.",
+      "summary": "Contributed to the development of a Flutter application for restaurants, enabling users to create customized multi-floor layouts with interactive tools for arranging tables and optimizing floor plans through an intuitive user experience.",
       "hasFile": true,
-      "file":
-          "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2Fflysoft.pdf?alt=media",
+      "file": "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2Fflysoft.pdf?alt=media",
       "filename": "Flysoft_internship_report.pdf",
       "position": Position.intern,
     },
@@ -64,19 +61,16 @@ class _ExperienceState extends State<Experience> {
       "role": "Technology Lead",
       'org': "IEDC Kalamassery",
       'period': "Aug 2021 - Mar 2023",
-      "summary":
-          "Successfully contributed to organizing Yanthrika 2K22, coordinating the Idea Fest by managing the evaluation of 25+ innovative project ideas, while also organizing a 3D Printing workshop for 50+ participants and conducting an IoT workshop that engaged 30+ students in hands-on learning.",
+      "summary": "Successfully contributed to organizing Yanthrika 2K22, coordinating the Idea Fest by managing the evaluation of 25+ innovative project ideas, while also organizing a 3D Printing workshop for 50+ participants and conducting an IoT workshop that engaged 30+ students in hands-on learning.",
       "position": Position.lead,
     },
     {
       "role": "Flutter Dev Intern",
       "org": "Laxmiinfotek",
       "period": "Sep 2022",
-      "summary":
-          "Successfully completed an internship program where I developed a Flutter-based To-Do application, applying core UI design and state management concepts while implementing Firebase integration for backend connectivity.",
+      "summary": "Successfully completed an internship program where I developed a Flutter-based To-Do application, applying core UI design and state management concepts while implementing Firebase integration for backend connectivity.",
       "hasFile": true,
-      "file":
-          "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2Flaxmiinfotek.jpeg?alt=media",
+      "file": "https://firebasestorage.googleapis.com/v0/b/portfolio-assets-337f2.firebasestorage.app/o/files%2Flaxmiinfotek.jpeg?alt=media",
       "filename": "Laxmiinfotek_internship_certificate.jpeg",
       "position": Position.intern,
     },
@@ -102,20 +96,12 @@ class _ExperienceState extends State<Experience> {
     }
   }
 
-  void downloadAssetFile(String assetPath, String downloadFileName) async {
-    final url = Uri.parse(assetPath);
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    }
+  void downloadAssetFile(String assetPath, String downloadFileName) {
+    launchExternalUrl(context, assetPath, mode: LaunchMode.externalApplication);
   }
 
-  void _launch(String urlString) async {
-    final url = Uri.parse(urlString);
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url);
-    } else {
-      throw Exception('Could not launch $urlString');
-    }
+  void _launch(String urlString) {
+    launchExternalUrl(context, urlString);
   }
 
   Widget _buildTimelineItem(
@@ -399,32 +385,142 @@ class _ExperienceState extends State<Experience> {
         color: context.colorScheme.surface,
         border: Border.all(color: AppColors.getBorder(context), width: 1.5),
       ),
-      clipBehavior:
-          Clip.antiAlias, // Cleanly clip rounded corners and prevent bottom bleed
-      child:
-          isDesktopLayout
-              ? AnimatedCrossFade(
-                duration: const Duration(milliseconds: 500),
-                firstCurve: Curves.easeInOut,
-                secondCurve: Curves.easeInOut,
-                sizeCurve: Curves.easeInOut,
-                crossFadeState:
-                    widget.isExpanded
-                        ? CrossFadeState.showSecond
-                        : CrossFadeState.showFirst,
-                firstChild: ScrollConfiguration(
-                  behavior: ScrollConfiguration.of(
-                    context,
-                  ).copyWith(scrollbars: false),
+      clipBehavior: Clip
+          .antiAlias, // Cleanly clip rounded corners and prevent bottom bleed
+      child: isDesktopLayout
+          ? AnimatedCrossFade(
+              duration: const Duration(milliseconds: 500),
+              firstCurve: Curves.easeInOut,
+              secondCurve: Curves.easeInOut,
+              sizeCurve: Curves.easeInOut,
+              crossFadeState: widget.isExpanded
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
+              firstChild: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(context)
+                    .copyWith(scrollbars: false),
+                child: SingleChildScrollView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: 24,
+                      left: 24,
+                      right: 24,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Header Row
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "Experience",
+                                  style: context.textTheme.labelLarge!.copyWith(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    color: context.colorScheme.onSurface,
+                                  ),
+                                ),
+                                CornerHighlight(
+                                  corner: SparkleCorner.rightCenter,
+                                  child: const SizedBox(width: 4),
+                                ),
+                              ],
+                            ),
+                            TextButton(
+                              onPressed: widget.onToggleExpand,
+                              child: Text(
+                                "View All →",
+                                style: context.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.getSubtitleText(context),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 24),
+                        // Collapsed content Stack
+                        SizedBox(
+                          height: 411.0, // 520 - 48 (vertical padding) - 34 (header) - 24 (spacing) - 3 (border) = 411
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: ScrollConfiguration(
+                                  behavior: ScrollConfiguration.of(context)
+                                      .copyWith(scrollbars: false),
+                                  child: SingleChildScrollView(
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        for (
+                                          int i = 0;
+                                          i < experiences.length;
+                                          i++
+                                        )
+                                          _buildTimelineItem(
+                                            context,
+                                            experiences[i],
+                                            i,
+                                            i == experiences.length - 1,
+                                          ),
+                                        const SizedBox(height: 24),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              // Foggy Overlay at bottom
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: 100,
+                                child: IgnorePointer(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          context.colorScheme.surface
+                                              .withValues(alpha: 0.0),
+                                          context.colorScheme.surface
+                                              .withValues(alpha: 0.85),
+                                          context.colorScheme.surface,
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              secondChild: SizedBox(
+                width: widget.forcedWidth,
+                child: ScrollConfiguration(
+                  behavior: ScrollConfiguration.of(context)
+                      .copyWith(scrollbars: false),
                   child: SingleChildScrollView(
                     physics: const NeverScrollableScrollPhysics(),
                     child: Padding(
-                      padding: const EdgeInsets.only(
-                        top: 24,
-                        left: 24,
-                        right: 24,
-                      ),
+                      padding: const EdgeInsets.all(24),
                       child: Column(
+                        key: _contentKey,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Header Row
@@ -453,7 +549,7 @@ class _ExperienceState extends State<Experience> {
                               TextButton(
                                 onPressed: widget.onToggleExpand,
                                 child: Text(
-                                  "View All →",
+                                  "view less ←",
                                   style: context.textTheme.bodySmall?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.getSubtitleText(context),
@@ -463,196 +559,74 @@ class _ExperienceState extends State<Experience> {
                             ],
                           ),
                           const SizedBox(height: 24),
-                          // Collapsed content Stack
-                          SizedBox(
-                            height:
-                                411.0, // 520 - 48 (vertical padding) - 34 (header) - 24 (spacing) - 3 (border) = 411
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: ScrollConfiguration(
-                                    behavior: ScrollConfiguration.of(
-                                      context,
-                                    ).copyWith(scrollbars: false),
-                                    child: SingleChildScrollView(
-                                      physics:
-                                          const NeverScrollableScrollPhysics(),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          for (
-                                            int i = 0;
-                                            i < experiences.length;
-                                            i++
-                                          )
-                                            _buildTimelineItem(
-                                              context,
-                                              experiences[i],
-                                              i,
-                                              i == experiences.length - 1,
-                                            ),
-                                          const SizedBox(height: 24),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                // Foggy Overlay at bottom
-                                Positioned(
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  height: 100,
-                                  child: IgnorePointer(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            context.colorScheme.surface
-                                                .withValues(alpha: 0.0),
-                                            context.colorScheme.surface
-                                                .withValues(alpha: 0.85),
-                                            context.colorScheme.surface,
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          _buildExpandedDesktopTimeline(context, experiences),
                         ],
                       ),
                     ),
                   ),
                 ),
-                secondChild: SizedBox(
-                  width: widget.forcedWidth,
-                  child: ScrollConfiguration(
-                    behavior: ScrollConfiguration.of(
-                      context,
-                    ).copyWith(scrollbars: false),
-                    child: SingleChildScrollView(
-                      physics: const NeverScrollableScrollPhysics(),
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          key: _contentKey,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Header Row
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      "Experience",
-                                      style: context.textTheme.labelLarge!
-                                          .copyWith(
-                                            fontSize: 28,
-                                            fontWeight: FontWeight.bold,
-                                            color:
-                                                context.colorScheme.onSurface,
-                                          ),
-                                    ),
-                                    CornerHighlight(
-                                      corner: SparkleCorner.rightCenter,
-                                      child: const SizedBox(width: 4),
-                                    ),
-                                  ],
-                                ),
-                                TextButton(
-                                  onPressed: widget.onToggleExpand,
-                                  child: Text(
-                                    "view less ←",
-                                    style: context.textTheme.bodySmall
-                                        ?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.getSubtitleText(
-                                            context,
-                                          ),
-                                        ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 24),
-                            _buildExpandedDesktopTimeline(context, experiences),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-              : Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Header Row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Experience",
-                              style: context.textTheme.labelLarge!.copyWith(
-                                fontSize: 28,
-                                fontWeight: FontWeight.bold,
-                                color: context.colorScheme.onSurface,
-                              ),
-                            ),
-                            CornerHighlight(
-                              corner: SparkleCorner.rightCenter,
-                              child: const SizedBox(width: 4),
-                            ),
-                          ],
-                        ),
-                        TextButton(
-                          onPressed: widget.onToggleExpand,
-                          child: Text(
-                            widget.isExpanded ? "view less ←" : "View All →",
-                            style: context.textTheme.bodySmall?.copyWith(
+              ),
+            )
+          : Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header Row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Experience",
+                            style: context.textTheme.labelLarge!.copyWith(
+                              fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.getSubtitleText(context),
+                              color: context.colorScheme.onSurface,
                             ),
                           ),
+                          CornerHighlight(
+                            corner: SparkleCorner.rightCenter,
+                            child: const SizedBox(width: 4),
+                          ),
+                        ],
+                      ),
+                      TextButton(
+                        onPressed: widget.onToggleExpand,
+                        child: Text(
+                          widget.isExpanded ? "view less ←" : "View All →",
+                          style: context.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.getSubtitleText(context),
+                          ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    AnimatedCrossFade(
-                      duration: const Duration(milliseconds: 500),
-                      firstCurve: Curves.easeInOut,
-                      secondCurve: Curves.easeInOut,
-                      sizeCurve: Curves.easeInOut,
-                      crossFadeState:
-                          widget.isExpanded
-                              ? CrossFadeState.showSecond
-                              : CrossFadeState.showFirst,
-                      firstChild: _buildSingleColumnTimeline(
-                        context,
-                        experiences.take(2).toList(),
                       ),
-                      secondChild: _buildSingleColumnTimeline(
-                        context,
-                        experiences,
-                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  AnimatedCrossFade(
+                    duration: const Duration(milliseconds: 500),
+                    firstCurve: Curves.easeInOut,
+                    secondCurve: Curves.easeInOut,
+                    sizeCurve: Curves.easeInOut,
+                    crossFadeState: widget.isExpanded
+                        ? CrossFadeState.showSecond
+                        : CrossFadeState.showFirst,
+                    firstChild: _buildSingleColumnTimeline(
+                      context,
+                      experiences.take(2).toList(),
                     ),
-                  ],
-                ),
+                    secondChild: _buildSingleColumnTimeline(
+                      context,
+                      experiences,
+                    ),
+                  ),
+                ],
               ),
+            ),
     );
   }
 }

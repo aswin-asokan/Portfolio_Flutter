@@ -1,15 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/responsive/responsive.dart';
 
 class HeroImage extends StatelessWidget {
   final String? lightImagePath;
   final String? darkImagePath;
 
-  const HeroImage({
-    super.key,
-    this.lightImagePath,
-    this.darkImagePath,
-  });
+  const HeroImage({super.key, this.lightImagePath, this.darkImagePath});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +22,7 @@ class HeroImage extends StatelessWidget {
         width: isMobileLayout ? double.infinity : null,
         cacheWidth: 800,
         fit: BoxFit.contain,
-        filterQuality: FilterQuality.high,
+        filterQuality: FilterQuality.medium,
         gaplessPlayback: true,
       ),
     );

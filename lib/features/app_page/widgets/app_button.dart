@@ -1,20 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/features/app_page/widgets/share_builder.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:portfolio/features/app_page/models/app_button_type.dart';
-
-void _launch(String urlString) async {
-  final url = Uri.parse(urlString);
-  if (await canLaunchUrl(url)) {
-    await launchUrl(url);
-  } else {
-    throw Exception('Could not launch $urlString');
-  }
-}
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -44,7 +35,7 @@ class AppButton extends StatelessWidget {
         CustomButton.outline(
           label: buttonType.text,
           onPress: () {
-            _launch(liveUrl.isEmpty ? githubUrl : liveUrl);
+            launchExternalUrl(context, liveUrl.isEmpty ? githubUrl : liveUrl);
           },
           prefixIcon: Icon(buttonType.icon),
         ),

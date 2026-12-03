@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class IconLabelModel {
   final IconData? icon;
@@ -6,12 +6,7 @@ class IconLabelModel {
   final String? link;
   final Color? color;
 
-  const IconLabelModel({
-    this.icon,
-    required this.label,
-    this.link,
-    this.color,
-  });
+  const IconLabelModel({this.icon, required this.label, this.link, this.color});
 }
 
 class InfoModel {

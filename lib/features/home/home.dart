@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/about/screens/about_me.dart';
 import 'package:portfolio/features/about/widgets/tech_i_use.dart';
@@ -11,6 +11,7 @@ import 'package:portfolio/features/hero/screens/hero_container.dart';
 import 'package:portfolio/features/navbar/navbar.dart';
 import 'package:portfolio/features/pinterest/screens/pinterest_section.dart';
 import 'package:portfolio/features/projects/screens/projects.dart';
+import 'package:portfolio/features/shared/utils/sliver_section_scroller.dart';
 import 'package:portfolio/responsive/responsive.dart';
 
 class Home extends StatefulWidget {
@@ -25,10 +26,20 @@ class _HomeState extends State<Home> {
 
   bool _isExperienceExpanded = false;
   double? _experienceExpandedHeight;
+  late final SliverSectionScroller _sectionScroller;
 
   @override
   void initState() {
     super.initState();
+    _sectionScroller = SliverSectionScroller(
+      scrollController: scrollController,
+      sectionKeys: sectionKeys,
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PinterestSection.prefetch(context).catchError((_) {});
+      }
+    });
   }
 
   @override
@@ -37,209 +48,208 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
-  void scrollTo(GlobalKey key) {
-    final context = key.currentContext;
-    if (context != null) {
-      final box = context.findRenderObject() as RenderBox?;
-      if (box != null && scrollController.hasClients) {
-        final position = box.localToGlobal(Offset.zero);
-        const double navbarOffset = 100.0; // Navbar height + margin padding
-        final targetOffset = (scrollController.offset +
-                position.dy -
-                navbarOffset)
-            .clamp(0.0, scrollController.position.maxScrollExtent);
-        scrollController.animateTo(
-          targetOffset,
-          duration: const Duration(seconds: 1),
-          curve: Curves.easeInOut,
-        );
-      } else {
-        Scrollable.ensureVisible(
-          context,
-          duration: const Duration(seconds: 1),
-          curve: Curves.easeInOut,
-        );
-      }
+  Future<void> _scrollToSectionIndex(int index) =>
+      _sectionScroller.scrollToIndex(index);
+
+  Future<void> scrollTo(GlobalKey key) =>
+      _sectionScroller.scrollToKey(key, isMounted: () => mounted);
+
+  Widget _buildDesktopExperienceAndProjects(double contentWidth) {
+    final double normalProjectsWidth = (contentWidth - 20) / 2 - 48;
+    final double expandedProjectsWidth = contentWidth - 48;
+
+    const double expLeft = 0;
+    const double expTop = 0;
+    final double expWidth = _isExperienceExpanded
+        ? contentWidth
+        : (contentWidth - 20) / 2;
+
+    final double expHeight;
+    if (!_isExperienceExpanded) {
+      expHeight = 520.0;
+    } else {
+      expHeight =
+          _experienceExpandedHeight ??
+          (contentWidth < 1100
+              ? 560.0
+              : contentWidth < 1300
+              ? 500.0
+              : 460.0);
     }
+
+    final double projLeft = _isExperienceExpanded
+        ? 0
+        : (contentWidth - 20) / 2 + 20;
+    final double projTop = _isExperienceExpanded ? expHeight + 20 : 0;
+    final double projWidth = _isExperienceExpanded
+        ? contentWidth
+        : (contentWidth - 20) / 2;
+    const double projHeight = 520.0;
+
+    final double totalHeight = _isExperienceExpanded
+        ? expHeight + projHeight + 20
+        : 520.0;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+      height: totalHeight,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+            left: expLeft,
+            top: expTop,
+            width: expWidth,
+            height: expHeight,
+            child: ClipRect(
+              child: RepaintBoundary(
+                child: Experience(
+                  key: sectionKeys[2],
+                  isExpanded: _isExperienceExpanded,
+                  forcedWidth: _isExperienceExpanded ? contentWidth : null,
+                  onToggleExpand: () {
+                    setState(() {
+                      _isExperienceExpanded = !_isExperienceExpanded;
+                      if (!_isExperienceExpanded) {
+                        _experienceExpandedHeight = null;
+                      }
+                    });
+                  },
+                  onHeightMeasured: (height) {
+                    if (_experienceExpandedHeight != height) {
+                      setState(() {
+                        _experienceExpandedHeight = height;
+                      });
+                    }
+                  },
+                ),
+              ),
+            ),
+          ),
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+            left: projLeft,
+            top: projTop,
+            width: projWidth,
+            height: projHeight,
+            child: ClipRect(
+              child: RepaintBoundary(
+                child: Projects(
+                  key: sectionKeys[3],
+                  forcedWidth: _isExperienceExpanded
+                      ? expandedProjectsWidth
+                      : normalProjectsWidth,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHomeSection(
+    BuildContext context,
+    int index, {
+    required bool isDesktopRow,
+    required double contentWidth,
+  }) {
+    if (isDesktopRow) {
+      return switch (index) {
+        0 => SizedBox(height: 90, key: sectionKeys[0]), // Space for navbar
+        1 => HeroSection(onViewWorkPressed: () => scrollTo(sectionKeys[3])),
+        2 => SizedBox(height: AppConstants.spaceM, key: sectionKeys[1]),
+        3 => AboutMe(onNavigate: scrollTo, contactKey: sectionKeys[4]),
+        4 => const TechIUse(),
+        5 => _buildDesktopExperienceAndProjects(contentWidth),
+        6 => const Education(),
+        7 => const PinterestSection(),
+        8 => ContactMe(key: sectionKeys[4]),
+        _ => const Footer(),
+      };
+    }
+
+    return switch (index) {
+      0 => SizedBox(height: 90, key: sectionKeys[0]), // Space for navbar
+      1 => HeroSection(onViewWorkPressed: () => scrollTo(sectionKeys[3])),
+      2 => SizedBox(height: AppConstants.spaceM, key: sectionKeys[1]),
+      3 => AboutMe(onNavigate: scrollTo, contactKey: sectionKeys[4]),
+      4 => const TechIUse(),
+      5 => RepaintBoundary(
+        child: AnimatedSize(
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: Experience(
+            key: sectionKeys[2],
+            isExpanded: _isExperienceExpanded,
+            onToggleExpand: () {
+              setState(() {
+                _isExperienceExpanded = !_isExperienceExpanded;
+              });
+            },
+          ),
+        ),
+      ),
+      6 => RepaintBoundary(child: Projects(key: sectionKeys[3])),
+      7 => const Education(),
+      8 => const PinterestSection(),
+      9 => ContactMe(key: sectionKeys[4]),
+      _ => const Footer(),
+    };
   }
 
   double padding = 60;
 
   @override
   Widget build(BuildContext context) {
+    final double screenWidth = MediaQuery.sizeOf(context).width;
     padding = Responsive.padding(context);
+    final bool isDesktopRow = screenWidth >= 1024;
+    final double contentWidth = screenWidth - 2 * padding;
+    final int sectionCount = isDesktopRow ? 10 : 11;
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
-          // Scrollable content
-          SingleChildScrollView(
+          // Lazily built scrollable content
+          CustomScrollView(
             controller: scrollController,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: padding, vertical: 20),
-              child: Column(
-                spacing: 30,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 90, key: sectionKeys[0]), // Space for navbar
-                  RepaintBoundary(
-                    child: HeroSection(
-                      onViewWorkPressed: () => scrollTo(sectionKeys[3]),
-                    ),
-                  ),
-                  SizedBox(height: AppConstants.spaceM, key: sectionKeys[1]),
-                  RepaintBoundary(
-                    child: AboutMe(
-                      onNavigate: scrollTo,
-                      contactKey: sectionKeys[4],
-                    ),
-                  ),
-                  const RepaintBoundary(child: TechIUse()),
-                  if (MediaQuery.sizeOf(context).width >= 1024) ...[
-                    Builder(
-                      builder: (context) {
-                        final double contentWidth =
-                            MediaQuery.sizeOf(context).width - 2 * padding;
-                        final double normalProjectsWidth =
-                            (contentWidth - 20) / 2 - 48;
-                        final double expandedProjectsWidth = contentWidth - 48;
-
-                        final double expLeft = 0;
-                        final double expTop = 0;
-                        final double expWidth =
-                            _isExperienceExpanded
-                                ? contentWidth
-                                : (contentWidth - 20) / 2;
-
-                        final double expHeight;
-                        if (!_isExperienceExpanded) {
-                          expHeight = 520.0;
-                        } else {
-                          expHeight =
-                              _experienceExpandedHeight ??
-                              (contentWidth < 1100
-                                  ? 560.0
-                                  : contentWidth < 1300
-                                  ? 500.0
-                                  : 460.0);
-                        }
-
-                        final double projLeft =
-                            _isExperienceExpanded
-                                ? 0
-                                : (contentWidth - 20) / 2 + 20;
-                        final double projTop =
-                            _isExperienceExpanded ? expHeight + 20 : 0;
-                        final double projWidth =
-                            _isExperienceExpanded
-                                ? contentWidth
-                                : (contentWidth - 20) / 2;
-                        final double projHeight =
-                            _isExperienceExpanded ? 520.0 : 520.0;
-
-                        final double totalHeight =
-                            _isExperienceExpanded
-                                ? expHeight + projHeight + 20
-                                : 520.0;
-
-                        return AnimatedContainer(
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.easeInOut,
-                          height: totalHeight,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              AnimatedPositioned(
-                                duration: const Duration(milliseconds: 500),
-                                curve: Curves.easeInOut,
-                                left: expLeft,
-                                top: expTop,
-                                width: expWidth,
-                                height: expHeight,
-                                child: ClipRect(
-                                  child: RepaintBoundary(
-                                    child: Experience(
-                                      key: sectionKeys[2],
-                                      isExpanded: _isExperienceExpanded,
-                                      forcedWidth:
-                                          _isExperienceExpanded
-                                              ? contentWidth
-                                              : null,
-                                      onToggleExpand: () {
-                                        setState(() {
-                                          _isExperienceExpanded =
-                                              !_isExperienceExpanded;
-                                          if (!_isExperienceExpanded) {
-                                            _experienceExpandedHeight = null;
-                                          }
-                                        });
-                                      },
-                                      onHeightMeasured: (height) {
-                                        if (_experienceExpandedHeight !=
-                                            height) {
-                                          setState(() {
-                                            _experienceExpandedHeight = height;
-                                          });
-                                        }
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              AnimatedPositioned(
-                                duration: const Duration(milliseconds: 500),
-                                curve: Curves.easeInOut,
-                                left: projLeft,
-                                top: projTop,
-                                width: projWidth,
-                                height: projHeight,
-                                child: ClipRect(
-                                  child: RepaintBoundary(
-                                    child: Projects(
-                                      key: sectionKeys[3],
-                                      forcedWidth:
-                                          _isExperienceExpanded
-                                              ? expandedProjectsWidth
-                                              : normalProjectsWidth,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const RepaintBoundary(child: Education()),
-                  ] else ...[
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 500),
-                      curve: Curves.easeInOut,
-                      alignment: Alignment.topCenter,
-                      child: RepaintBoundary(
-                        child: Experience(
-                          key: sectionKeys[2],
-                          isExpanded: _isExperienceExpanded,
-                          onToggleExpand: () {
-                            setState(() {
-                              _isExperienceExpanded = !_isExperienceExpanded;
-                            });
-                          },
-                        ),
-                      ),
-                    ),
-                    RepaintBoundary(child: Projects(key: sectionKeys[3])),
-                    const RepaintBoundary(child: Education()),
-                  ],
-                  const RepaintBoundary(
-                    child: PinterestSection(),
-                  ),
-                  RepaintBoundary(child: ContactMe(key: sectionKeys[4])),
-                  const RepaintBoundary(child: Footer()),
-                ],
+            scrollCacheExtent: const ScrollCacheExtent.pixels(300.0),
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: padding,
+                  vertical: 20,
+                ),
+                sliver: SliverList.builder(
+                  addAutomaticKeepAlives: false,
+                  addRepaintBoundaries: false,
+                  itemCount: sectionCount,
+                  itemBuilder: (context, index) {
+                    final Widget section = _buildHomeSection(
+                      context,
+                      index,
+                      isDesktopRow: isDesktopRow,
+                      contentWidth: contentWidth,
+                    );
+                    if (index == sectionCount - 1) {
+                      return section;
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 30),
+                      child: section,
+                    );
+                  },
+                ),
               ),
-            ),
+            ],
           ),
           // Fixed Navbar
           Positioned(
@@ -250,6 +260,7 @@ class _HomeState extends State<Home> {
               child: Navbar(
                 sectionKeys: sectionKeys,
                 scrollController: scrollController,
+                onSectionSelected: _scrollToSectionIndex,
                 sections: [
                   "Home",
                   "About",

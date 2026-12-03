@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/features/app_page/widgets/share_app.dart';
 import 'package:simple_icons/simple_icons.dart';
@@ -46,27 +46,26 @@ class ShareButtonsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children:
-          shareItems.map((item) {
-            return Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Container(
-                height: 50,
-                width: 50,
-                decoration: BoxDecoration(
-                  color: item.color,
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: Center(
-                  child: IconButton(
-                    iconSize: 25,
-                    icon: Icon(item.icon, color: Colors.white),
-                    onPressed: () => shareLink(item.platform, link),
-                  ),
-                ),
+      children: shareItems.map((item) {
+        return Padding(
+          padding: const EdgeInsets.only(right: 10),
+          child: Container(
+            height: 50,
+            width: 50,
+            decoration: BoxDecoration(
+              color: item.color,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Center(
+              child: IconButton(
+                iconSize: 25,
+                icon: Icon(item.icon, color: Colors.white),
+                onPressed: () => shareLink(context, item.platform, link),
               ),
-            );
-          }).toList(),
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }

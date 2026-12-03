@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
@@ -33,7 +33,10 @@ class Education extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppConstants.radius15),
         color: context.colorScheme.surface,
-        border: Border.all(color: AppColors.getBorder(context), width: AppConstants.borderWidth),
+        border: Border.all(
+          color: AppColors.getBorder(context),
+          width: AppConstants.borderWidth,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +72,8 @@ class Education extends StatelessWidget {
           LayoutBuilder(
             builder: (context, constraints) {
               const double spacing = AppConstants.spaceM;
-              const double minWidthPerItem = AppConstants.educationMinWidthPerItem;
+              const double minWidthPerItem =
+                  AppConstants.educationMinWidthPerItem;
               final int itemCount = educationItems.length;
 
               // Check if all items fit in a single row

@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 
 class PixelTooltipBubble extends StatelessWidget {
   final String message;
@@ -48,10 +47,7 @@ class PixelBubblePainter extends CustomPainter {
   final bool tailOnTop;
   final double tailXOffset;
 
-  PixelBubblePainter({
-    required this.tailOnTop,
-    this.tailXOffset = 0.5,
-  });
+  PixelBubblePainter({required this.tailOnTop, this.tailXOffset = 0.5});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -66,7 +62,8 @@ class PixelBubblePainter extends CustomPainter {
       ..strokeCap = StrokeCap.square;
 
     final double w = size.width;
-    final double hBox = size.height - 12; // box height excluding 12px tail space
+    final double hBox =
+        size.height - 12; // box height excluding 12px tail space
 
     final double yMin = tailOnTop ? 12.0 : 0.0;
     final double yMax = tailOnTop ? size.height : hBox;

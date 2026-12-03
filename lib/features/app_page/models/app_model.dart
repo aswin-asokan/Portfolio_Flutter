@@ -26,7 +26,7 @@ class AppModel {
   final List<String> techStack;
   final String mainTech;
   final List<ProjectType> projectTypes;
-  
+
   // Link management params
   final String githubUrl;
   final String liveUrl;
@@ -49,15 +49,15 @@ class AppModel {
     required this.techStack,
     required this.mainTech,
     required this.projectTypes,
-    required String bannerPath,
-    required String iconPath,
+    required this._bannerPath,
+    required this._iconPath,
     required this.githubUrl,
     required this.liveUrl,
     required this.buttonType,
     required this.subtitle,
     required this.homeSummary,
     required this.devices,
-    required List<String> screenshots,
+    required this._screenshots,
     required this.aboutApp,
     required this.features,
     required this.futurePlan,
@@ -66,9 +66,7 @@ class AppModel {
     required this.challeges,
     required this.outcomes,
     required this.projectInfo,
-  })  : _bannerPath = bannerPath,
-        _iconPath = iconPath,
-        _screenshots = screenshots;
+  });
 
   String get shareLink => "https://aswinasokan.vercel.app/home/projects/$id";
 
@@ -78,7 +76,9 @@ class AppModel {
 
   static String _resolvePath(String path) {
     if (path.startsWith('http')) return path;
-    const String baseUrl = "https://raw.githubusercontent.com/aswin-asokan/Portfolio_Flutter/dev";
+    // Pin fallback asset URLs to an immutable commit SHA rather than a mutable branch.
+    const String baseUrl =
+        "https://raw.githubusercontent.com/aswin-asokan/Portfolio_Flutter/ab6bfc5a276ab943abd107177973d5e27f352d47";
     final cleanPath = path.startsWith('/') ? path.substring(1) : path;
     return "$baseUrl/$cleanPath";
   }

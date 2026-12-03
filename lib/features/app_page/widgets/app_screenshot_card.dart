@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:portfolio/features/shared/widgets/shimmer_placeholder.dart';
@@ -66,12 +66,16 @@ class _AppScreenshotCardState extends State<AppScreenshotCard> {
             child: kIsWeb
                 ? Image.network(
                     widget.imagePath,
+                    cacheWidth: 800,
                     height: widget.height,
                     fit: BoxFit.fitHeight,
-                    frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                      if (wasSynchronouslyLoaded) return child;
-                      return frame != null ? child : const ShimmerPlaceholder();
-                    },
+                    frameBuilder:
+                        (context, child, frame, wasSynchronouslyLoaded) {
+                          if (wasSynchronouslyLoaded) return child;
+                          return frame != null
+                              ? child
+                              : const ShimmerPlaceholder();
+                        },
                     errorBuilder: (context, error, stackTrace) => Container(
                       color: Colors.grey.shade300,
                       alignment: Alignment.center,
@@ -111,10 +115,7 @@ class _LightboxDialog extends StatefulWidget {
   final List<String> images;
   final int initialIndex;
 
-  const _LightboxDialog({
-    required this.images,
-    required this.initialIndex,
-  });
+  const _LightboxDialog({required this.images, required this.initialIndex});
 
   @override
   State<_LightboxDialog> createState() => _LightboxDialogState();
@@ -162,8 +163,16 @@ class _LightboxDialogState extends State<_LightboxDialog> {
         // The image itself
         Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: Responsive.isMobile(context) || Responsive.isSmallTablet(context) ? 16 : 80,
-            vertical: Responsive.isMobile(context) || Responsive.isSmallTablet(context) ? 20 : 40,
+            horizontal:
+                Responsive.isMobile(context) ||
+                    Responsive.isSmallTablet(context)
+                ? 16
+                : 80,
+            vertical:
+                Responsive.isMobile(context) ||
+                    Responsive.isSmallTablet(context)
+                ? 20
+                : 40,
           ),
           child: InteractiveViewer(
             key: ValueKey(_currentIndex),
@@ -174,15 +183,19 @@ class _LightboxDialogState extends State<_LightboxDialog> {
               child: kIsWeb
                   ? Image.network(
                       widget.images[_currentIndex],
+                      cacheWidth: 1200,
                       fit: BoxFit.contain,
-                      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                        if (wasSynchronouslyLoaded) return child;
-                        return frame != null
-                            ? child
-                            : const Center(
-                                child: CircularProgressIndicator(color: Colors.white),
-                              );
-                      },
+                      frameBuilder:
+                          (context, child, frame, wasSynchronouslyLoaded) {
+                            if (wasSynchronouslyLoaded) return child;
+                            return frame != null
+                                ? child
+                                : const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                    ),
+                                  );
+                          },
                     )
                   : CachedNetworkImage(
                       imageUrl: widget.images[_currentIndex],
@@ -272,10 +285,7 @@ class _LightboxButtonState extends State<_LightboxButton> {
           color: Colors.transparent,
           child: IconButton(
             onPressed: widget.onPressed,
-            icon: Icon(
-              widget.icon,
-              color: Colors.white,
-            ),
+            icon: Icon(widget.icon, color: Colors.white),
             iconSize: widget.iconSize,
             constraints: const BoxConstraints(),
             padding: const EdgeInsets.all(8),

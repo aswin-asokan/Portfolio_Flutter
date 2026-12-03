@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
@@ -7,7 +7,7 @@ import 'package:portfolio/features/app_page/widgets/tech_icon_helper.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 import 'package:portfolio/responsive/responsive.dart';
 
-class AboutProjectSection extends StatelessWidget {
+class AboutProjectSection extends StatefulWidget {
   const AboutProjectSection({
     super.key,
     required this.about,
@@ -22,27 +22,51 @@ class AboutProjectSection extends StatelessWidget {
   final List<InfoModel> infoItems;
 
   @override
-  Widget build(BuildContext context) {
-    final bool isMobile = Responsive.isMobile(context);
-    final bool isTablet =
-        Responsive.isTablet(context) || Responsive.isSmallTablet(context);
-    final bool isDesktop = !isMobile && !isTablet;
+  State<AboutProjectSection> createState() => _AboutProjectSectionState();
+}
 
-    // Find the items dynamically by title to ensure robust mapping
-    final techStackItem = infoItems.firstWhere(
+class _AboutProjectSectionState extends State<AboutProjectSection> {
+  late InfoModel _techStackItem;
+  late InfoModel _toolsItem;
+  late InfoModel _skillsItem;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolveInfoItems();
+  }
+
+  @override
+  void didUpdateWidget(covariant AboutProjectSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(widget.infoItems, oldWidget.infoItems)) {
+      _resolveInfoItems();
+    }
+  }
+
+  void _resolveInfoItems() {
+    _techStackItem = widget.infoItems.firstWhere(
       (e) => e.title.toLowerCase().contains('stack'),
       orElse: () => InfoModel(title: "Tech Stack", content: ""),
     );
-    final toolsItem = infoItems.firstWhere(
+    _toolsItem = widget.infoItems.firstWhere(
       (e) =>
           e.title.toLowerCase().contains('tool') ||
           e.title.toLowerCase().contains('services'),
       orElse: () => InfoModel(title: "Tools & Services", content: ""),
     );
-    final skillsItem = infoItems.firstWhere(
+    _skillsItem = widget.infoItems.firstWhere(
       (e) => e.title.toLowerCase().contains('skill'),
       orElse: () => InfoModel(title: "Skills", content: ""),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isMobile = Responsive.isMobile(context);
+    final bool isTablet =
+        Responsive.isTablet(context) || Responsive.isSmallTablet(context);
+    final bool isDesktop = !isMobile && !isTablet;
 
     return Container(
       width: double.infinity,
@@ -101,14 +125,17 @@ class AboutProjectSection extends StatelessWidget {
                       Expanded(
                         child: _buildTechStackCard(
                           context,
-                          techStackItem.iconLabels,
+                          _techStackItem.iconLabels,
                         ),
                       ),
                       Expanded(
-                        child: _buildToolsCard(context, toolsItem.iconLabels),
+                        child: _buildToolsCard(context, _toolsItem.iconLabels),
                       ),
                       Expanded(
-                        child: _buildSkillsCard(context, skillsItem.iconLabels),
+                        child: _buildSkillsCard(
+                          context,
+                          _skillsItem.iconLabels,
+                        ),
                       ),
                     ],
                   ),
@@ -132,9 +159,7 @@ class AboutProjectSection extends StatelessWidget {
                           spacing: 20,
                           children: [
                             _buildChallengesCard(context),
-                            Expanded(
-                              child: _buildLearningCard(context),
-                            ), // Expanded to fill remaining intrinsic height if needed
+                            Expanded(child: _buildLearningCard(context)), // Expanded to fill remaining intrinsic height if needed
                           ],
                         ),
                       ),
@@ -150,7 +175,7 @@ class AboutProjectSection extends StatelessWidget {
                       Expanded(
                         child: _buildTechStackCard(
                           context,
-                          techStackItem.iconLabels,
+                          _techStackItem.iconLabels,
                         ),
                       ),
                       Expanded(
@@ -158,11 +183,11 @@ class AboutProjectSection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: 20,
                           children: [
-                            _buildToolsCard(context, toolsItem.iconLabels),
+                            _buildToolsCard(context, _toolsItem.iconLabels),
                             Expanded(
                               child: _buildSkillsCard(
                                 context,
-                                skillsItem.iconLabels,
+                                _skillsItem.iconLabels,
                               ),
                             ),
                           ],
@@ -180,9 +205,9 @@ class AboutProjectSection extends StatelessWidget {
                 _buildWhyIBuiltCard(context),
                 _buildChallengesCard(context),
                 _buildLearningCard(context),
-                _buildTechStackCard(context, techStackItem.iconLabels),
-                _buildToolsCard(context, toolsItem.iconLabels),
-                _buildSkillsCard(context, skillsItem.iconLabels),
+                _buildTechStackCard(context, _techStackItem.iconLabels),
+                _buildToolsCard(context, _toolsItem.iconLabels),
+                _buildSkillsCard(context, _skillsItem.iconLabels),
               ],
             ),
         ],
@@ -195,7 +220,7 @@ class AboutProjectSection extends StatelessWidget {
       title: "Why I built this",
       icon: Symbols.lightbulb,
       child: Text(
-        about,
+        widget.about,
         style: context.textTheme.displaySmall!.copyWith(
           fontSize: 15,
           fontWeight: FontWeight.w300,
@@ -209,7 +234,7 @@ class AboutProjectSection extends StatelessWidget {
     return _ProjectDetailsCard(
       title: "Challenges faced",
       icon: Symbols.mountain_flag,
-      child: _BulletList(items: challenges),
+      child: _BulletList(items: widget.challenges),
     );
   }
 
@@ -217,7 +242,7 @@ class AboutProjectSection extends StatelessWidget {
     return _ProjectDetailsCard(
       title: "Learning / Outcome",
       icon: Symbols.school,
-      child: _BulletList(items: outcomes),
+      child: _BulletList(items: widget.outcomes),
     );
   }
 
@@ -317,34 +342,33 @@ class _BulletList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children:
-          items.map((item) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "• ",
-                    style: context.textTheme.displaySmall!.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: context.colorScheme.primary,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: context.textTheme.displaySmall!.copyWith(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ),
-                ],
+      children: items.map((item) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "• ",
+                style: context.textTheme.displaySmall!.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: context.colorScheme.primary,
+                ),
               ),
-            );
-          }).toList(),
+              Expanded(
+                child: Text(
+                  item,
+                  style: context.textTheme.displaySmall!.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }
@@ -363,37 +387,36 @@ class _TechIconGrid extends StatelessWidget {
       spacing: 16,
       runSpacing: 16,
       alignment: WrapAlignment.start,
-      children:
-          iconLabels!.map((item) {
-            final icon = item.icon ?? getTechIcon(item.label);
-            final color =
-                item.color ??
-                getTechColor(item.label) ??
-                context.colorScheme.primary;
-            return SizedBox(
-              width: 70,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null)
-                    Icon(icon, size: 24, color: color)
-                  else
-                    Icon(Symbols.code, size: 24, color: color),
-                  const SizedBox(height: 6),
-                  Text(
-                    item.label,
-                    style: context.textTheme.displaySmall!.copyWith(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                    ),
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+      children: iconLabels!.map((item) {
+        final icon = item.icon ?? getTechIcon(item.label);
+        final color =
+            item.color ??
+            getTechColor(item.label) ??
+            context.colorScheme.primary;
+        return SizedBox(
+          width: 70,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null)
+                Icon(icon, size: 24, color: color)
+              else
+                Icon(Symbols.code, size: 24, color: color),
+              const SizedBox(height: 6),
+              Text(
+                item.label,
+                style: context.textTheme.displaySmall!.copyWith(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-            );
-          }).toList(),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }

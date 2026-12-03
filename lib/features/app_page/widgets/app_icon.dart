@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:portfolio/features/shared/widgets/shimmer_placeholder.dart';
@@ -20,6 +20,7 @@ class AppIcon extends StatelessWidget {
       child: kIsWeb
           ? Image.network(
               path,
+              cacheWidth: 250,
               height: height,
               width: height,
               fit: BoxFit.cover,

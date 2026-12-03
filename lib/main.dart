@@ -1,5 +1,6 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:portfolio/core/themes/darkmode.dart';
 import 'package:portfolio/core/themes/lightmode.dart';
@@ -11,7 +12,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 void main() {
   // Resize the lifecycle channel buffer to prevent "message discarded" warnings on startup
   channelBuffers.resize('flutter/lifecycle', 100);
-  
+
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
   // Limit image cache to prevent high memory usage on Web

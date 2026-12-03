@@ -1,14 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
+import 'package:portfolio/features/shared/utils/url_launcher_helper.dart';
 import 'package:portfolio/features/shared/widgets/corner_highlight.dart';
 import 'package:portfolio/features/shared/widgets/custom_button.dart';
 import 'package:portfolio/responsive/responsive.dart';
 import 'package:simple_icons/simple_icons.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class ContactMe extends StatelessWidget {
   const ContactMe({super.key});
@@ -48,28 +47,25 @@ class ContactMe extends StatelessWidget {
       spacing: 20,
       children: [
         _ConnectMapCard(
-          layout:
-              isMobile ? _ConnectMapLayout.mobile : _ConnectMapLayout.tablet,
+          layout: isMobile
+              ? _ConnectMapLayout.mobile
+              : _ConnectMapLayout.tablet,
         ),
         const _SocialsCard(forceVertical: false),
       ],
     );
   }
 
-  static Future<void> _launchUrl(String urlString) async {
-    final Uri url = Uri.parse(urlString);
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url);
-    }
-  }
+  static Future<void> _launchUrl(BuildContext context, String urlString) =>
+      launchExternalUrl(context, urlString);
 
-  static Future<void> _launchMailClient() async {
-    try {
-      await launchUrlString("mailto:$_email");
-    } catch (_) {
-      // Intentionally quiet: this section should never interrupt scrolling.
-    }
-  }
+  static Future<void> _launchMailClient(BuildContext context) =>
+      launchExternalUrl(
+        context,
+        "mailto:$_email",
+        allowMailto: true,
+        failureMessage: "Could not open email client",
+      );
 }
 
 enum _ConnectMapLayout { desktop, tablet, mobile }
@@ -84,8 +80,8 @@ class _ConnectMapCard extends StatelessWidget {
     final double screenWidth = MediaQuery.sizeOf(context).width;
     final double leftPadding =
         screenWidth < AppConstants.pinterestResponsiveTitleBreakpoint
-            ? AppConstants.pinterestPaddingLeftSmall
-            : AppConstants.pinterestPaddingLeftLarge;
+        ? AppConstants.pinterestPaddingLeftSmall
+        : AppConstants.pinterestPaddingLeftLarge;
     final EdgeInsets contentPadding = EdgeInsets.fromLTRB(
       leftPadding,
       26,
@@ -178,7 +174,7 @@ class _ConnectContent extends StatelessWidget {
             label: "Send me a message",
             color: context.colorScheme.primary,
             suffixIcon: const Icon(Symbols.mail, fill: 1, size: 20),
-            onPress: ContactMe._launchMailClient,
+            onPress: () => ContactMe._launchMailClient(context),
           ),
         ),
       ],
@@ -195,7 +191,7 @@ class _MapPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => ContactMe._launchUrl(ContactMe._mapUrl),
+      onTap: () => ContactMe._launchUrl(context, ContactMe._mapUrl),
       child: ClipRRect(
         borderRadius: borderRadius,
         child: Image.asset(
@@ -223,27 +219,26 @@ class _SocialsCard extends StatelessWidget {
         icon: const Icon(SimpleIcons.maildotru),
         label: ContactMe._email,
         iconColor: AppColors.brandMail,
-        onTap: ContactMe._launchMailClient,
+        onTap: () => ContactMe._launchMailClient(context),
       ),
       _SocialLink(
         icon: const _LinkedInMark(),
         label: "linkedin.com/in/aswin-asokan",
-        onTap: () => ContactMe._launchUrl(ContactMe._linkedinUrl),
+        onTap: () => ContactMe._launchUrl(context, ContactMe._linkedinUrl),
       ),
       _SocialLink(
         icon: const Icon(SimpleIcons.pinterest),
         label: "pin.it/416Oj6Tmc",
         iconColor: AppColors.brandpinterest,
-        onTap: () => ContactMe._launchUrl(ContactMe._pinterestUrl),
+        onTap: () => ContactMe._launchUrl(context, ContactMe._pinterestUrl),
       ),
       _SocialLink(
         icon: const Icon(SimpleIcons.github),
         label: "github.com/aswin-asokan",
-        iconColor:
-            Theme.of(context).brightness == Brightness.light
-                ? AppColors.brandGithub
-                : AppColors.white,
-        onTap: () => ContactMe._launchUrl(ContactMe._gitHub),
+        iconColor: Theme.of(context).brightness == Brightness.light
+            ? AppColors.brandGithub
+            : AppColors.white,
+        onTap: () => ContactMe._launchUrl(context, ContactMe._gitHub),
       ),
     ];
 
@@ -261,10 +256,9 @@ class _SocialsCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 18,
-              children:
-                  links
-                      .map((link) => Flexible(child: _SocialLinkTile(link)))
-                      .toList(),
+              children: links
+                  .map((link) => Flexible(child: _SocialLinkTile(link)))
+                  .toList(),
             );
           }
 

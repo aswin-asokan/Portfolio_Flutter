@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/about/widgets/about_splash_card.dart';
 
@@ -16,11 +16,10 @@ class AboutMe extends StatelessWidget {
   Widget build(BuildContext context) {
     return AboutSplashCard(
       title: "About Me",
-      description:
-          "I'm a Flutter developer who loves turning ideas into apps people enjoy using. When I'm not arguing with pixels or chasing the perfect animation, you'll probably find me drawing, crafting, or vibing to a good playlist.",
+      description: "I'm a Flutter developer who loves turning ideas into apps people enjoy using. When I'm not arguing with pixels or chasing the perfect animation, you'll probably find me drawing, crafting, or vibing to a good playlist.",
       image: Image.asset(
         "assets/images/about/about_image.webp",
-        cacheWidth: 600,
+        cacheWidth: 400,
         fit: BoxFit.contain,
         gaplessPlayback: true,
       ),
@@ -30,9 +29,8 @@ class AboutMe extends StatelessWidget {
             "assets/images/about/focus.webp",
             width: AppConstants.iconSizeAbout,
             height: AppConstants.iconSizeAbout,
-            cacheWidth: 400,
             fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
+            filterQuality: FilterQuality.medium,
             gaplessPlayback: true,
           ),
           title: "Focus",
@@ -43,9 +41,8 @@ class AboutMe extends StatelessWidget {
             "assets/images/about/hobbies.webp",
             width: AppConstants.iconSizeAbout,
             height: AppConstants.iconSizeAbout,
-            cacheWidth: 400,
             fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
+            filterQuality: FilterQuality.medium,
             gaplessPlayback: true,
           ),
           title: "Hobbies",
@@ -56,9 +53,8 @@ class AboutMe extends StatelessWidget {
             "assets/images/about/fuel.webp",
             width: AppConstants.iconSizeAbout,
             height: AppConstants.iconSizeAbout,
-            cacheWidth: 400,
             fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
+            filterQuality: FilterQuality.medium,
             gaplessPlayback: true,
           ),
           title: "Fuel",
@@ -69,9 +65,8 @@ class AboutMe extends StatelessWidget {
             "assets/images/about/personality.webp",
             width: AppConstants.iconSizeAbout,
             height: AppConstants.iconSizeAbout,
-            cacheWidth: 400,
             fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
+            filterQuality: FilterQuality.medium,
             gaplessPlayback: true,
           ),
           title: "Personality",
