@@ -300,7 +300,7 @@ class _PinterestSectionState extends State<PinterestSection> {
                           cacheWidth: 600,
                           fit: BoxFit.contain,
                           alignment: Alignment.bottomRight,
-                          filterQuality: FilterQuality.high,
+                          filterQuality: FilterQuality.medium,
                           gaplessPlayback: true,
                         ),
                       ),
@@ -465,7 +465,6 @@ class _PinterestSectionState extends State<PinterestSection> {
                 ),
             ],
           ),
-          clipBehavior: Clip.antiAlias,
           child: Padding(
             padding: const EdgeInsets.only(top: AppConstants.spaceS),
             child: ClipRRect(
@@ -779,39 +778,38 @@ class _PinterestSectionState extends State<PinterestSection> {
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: () => _launchPin(pin.link),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 6.0),
-          decoration: BoxDecoration(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 6.0),
+          child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
+            child:
+                validImageUri == null
+                    ? brokenImageFallback
+                    : kIsWeb
+                    ? Image.network(
+                      "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(validImageUri.toString())}",
+                      cacheWidth: 300,
+                      fit: BoxFit.cover,
+                      frameBuilder: (
+                        context,
+                        child,
+                        frame,
+                        wasSynchronouslyLoaded,
+                      ) {
+                        if (wasSynchronouslyLoaded) return child;
+                        return frame != null ? child : _skeletonCard(height: 80);
+                      },
+                      errorBuilder:
+                          (context, error, stackTrace) => brokenImageFallback,
+                    )
+                    : CachedNetworkImage(
+                      imageUrl: validImageUri.toString(),
+                      memCacheWidth: 300,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => _skeletonCard(height: 80),
+                      errorWidget: (context, url, error) => brokenImageFallback,
+                    ),
           ),
-          clipBehavior: Clip.antiAlias,
-          child:
-              validImageUri == null
-                  ? brokenImageFallback
-                  : kIsWeb
-                  ? Image.network(
-                    "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(validImageUri.toString())}",
-                    cacheWidth: 300,
-                    fit: BoxFit.cover,
-                    frameBuilder: (
-                      context,
-                      child,
-                      frame,
-                      wasSynchronouslyLoaded,
-                    ) {
-                      if (wasSynchronouslyLoaded) return child;
-                      return frame != null ? child : _skeletonCard(height: 80);
-                    },
-                    errorBuilder:
-                        (context, error, stackTrace) => brokenImageFallback,
-                  )
-                  : CachedNetworkImage(
-                    imageUrl: validImageUri.toString(),
-                    memCacheWidth: 300,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => _skeletonCard(height: 80),
-                    errorWidget: (context, url, error) => brokenImageFallback,
-                  ),
         ),
       ),
     );

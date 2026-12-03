@@ -26,7 +26,7 @@ class HeroImage extends StatelessWidget {
         width: isMobileLayout ? double.infinity : null,
         cacheWidth: 800,
         fit: BoxFit.contain,
-        filterQuality: FilterQuality.high,
+        filterQuality: FilterQuality.medium,
         gaplessPlayback: true,
       ),
     );

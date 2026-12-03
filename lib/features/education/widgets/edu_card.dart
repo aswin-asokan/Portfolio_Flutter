@@ -43,10 +43,8 @@ class _EduCardState extends State<EduCard> {
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: _launchUrl,
-          child: Container(
-            width: fullWidth ? double.infinity : null,
+          child: Padding(
             padding: const EdgeInsets.all(AppConstants.spaceS),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppConstants.radiusS)),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppConstants.spaceXS),
               child: Image.asset(
@@ -56,7 +54,7 @@ class _EduCardState extends State<EduCard> {
                     : AppConstants.educationImageHeightDesktop,
                 width: fullWidth ? double.infinity : null,
                 fit: fullWidth ? BoxFit.cover : BoxFit.contain,
-                filterQuality: FilterQuality.high,
+                filterQuality: FilterQuality.medium,
                 gaplessPlayback: true,
               ),
             ),
