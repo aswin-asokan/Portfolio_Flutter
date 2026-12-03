@@ -19,6 +19,7 @@ class Navbar extends StatefulWidget {
     this.isBackEnabled = false,
     this.backUrl,
     this.showLetsTalk = true,
+    this.onSectionSelected,
   });
 
   final List<GlobalKey> sectionKeys;
@@ -27,6 +28,7 @@ class Navbar extends StatefulWidget {
   final bool isBackEnabled;
   final String? backUrl;
   final bool showLetsTalk;
+  final ValueChanged<int>? onSectionSelected;
   @override
   State<Navbar> createState() => _NavbarState();
 }
@@ -35,7 +37,9 @@ class _NavbarState extends State<Navbar> {
   int? selectedIndex;
 
   void _scrollToSection(int index, {bool updateSelection = true}) {
-    if (index == 0) {
+    if (widget.onSectionSelected != null) {
+      widget.onSectionSelected!(index);
+    } else if (index == 0) {
       widget.scrollController.animateTo(
         0.0,
         duration: const Duration(milliseconds: 500),

@@ -42,6 +42,8 @@ class PinterestSection extends StatefulWidget {
 }
 
 class _PinterestSectionState extends State<PinterestSection> {
+  static List<PinterestPin>? _cachedPins;
+
   final String _pinterestUrl = "https://pin.it/416Oj6Tmc";
   final Dio _dio = Dio();
   List<PinterestPin> _pins = [];
@@ -51,7 +53,12 @@ class _PinterestSectionState extends State<PinterestSection> {
   @override
   void initState() {
     super.initState();
-    _fetchPins();
+    if (_cachedPins != null) {
+      _pins = _cachedPins!;
+      _isLoading = false;
+    } else {
+      _fetchPins();
+    }
   }
 
   Future<void> _fetchPins() async {
@@ -63,9 +70,12 @@ class _PinterestSectionState extends State<PinterestSection> {
       final response = await _dio.get('https://cors-anywhere-azure.vercel.app/api/pinterest');
       if (response.statusCode == 200) {
         final List<dynamic> data = response.data;
+        final parsedPins =
+            data.map((json) => PinterestPin.fromJson(json)).toList();
+        _cachedPins = parsedPins;
         if (mounted) {
           setState(() {
-            _pins = data.map((json) => PinterestPin.fromJson(json)).toList();
+            _pins = parsedPins;
             _isLoading = false;
           });
         }
