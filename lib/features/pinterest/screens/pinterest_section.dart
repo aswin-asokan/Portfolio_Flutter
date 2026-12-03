@@ -45,7 +45,12 @@ class _PinterestSectionState extends State<PinterestSection> {
   static List<PinterestPin>? _cachedPins;
 
   final String _pinterestUrl = "https://pin.it/416Oj6Tmc";
-  final Dio _dio = Dio();
+  final Dio _dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 15),
+    ),
+  );
   List<PinterestPin> _pins = [];
   bool _isLoading = true;
   String? _errorMessage;
@@ -61,17 +66,39 @@ class _PinterestSectionState extends State<PinterestSection> {
     }
   }
 
+  @override
+  void dispose() {
+    _dio.close();
+    super.dispose();
+  }
+
+  Uri? _parseHttpUri(String urlString) {
+    if (urlString.isEmpty) return null;
+    final uri = Uri.tryParse(urlString.trim());
+    if (uri == null || !uri.hasAuthority) return null;
+    if (uri.scheme != 'https' && uri.scheme != 'http') return null;
+    return uri;
+  }
+
   Future<void> _fetchPins() async {
     try {
       setState(() {
         _isLoading = true;
         _errorMessage = null;
       });
-      final response = await _dio.get('https://cors-anywhere-azure.vercel.app/api/pinterest');
-      if (response.statusCode == 200) {
-        final List<dynamic> data = response.data;
+      final response = await _dio.get(
+        'https://cors-anywhere-azure.vercel.app/api/pinterest',
+      );
+      if (response.statusCode == 200 && response.data is List) {
+        final List<dynamic> data = response.data as List<dynamic>;
         final parsedPins =
-            data.map((json) => PinterestPin.fromJson(json)).toList();
+            data
+                .whereType<Map>()
+                .map(
+                  (json) =>
+                      PinterestPin.fromJson(Map<String, dynamic>.from(json)),
+                )
+                .toList();
         _cachedPins = parsedPins;
         if (mounted) {
           setState(() {
@@ -100,8 +127,8 @@ class _PinterestSectionState extends State<PinterestSection> {
   }
 
   Future<void> _launchPin(String urlString) async {
-    if (urlString.isEmpty) return;
-    final url = Uri.parse(urlString);
+    final url = _parseHttpUri(urlString);
+    if (url == null) return;
     if (await canLaunchUrl(url)) {
       await launchUrl(url, mode: LaunchMode.externalApplication);
     }
@@ -741,6 +768,13 @@ class _PinterestSectionState extends State<PinterestSection> {
   }
 
   Widget _buildPinCard(BuildContext context, PinterestPin pin, bool isDark) {
+    final Uri? validImageUri = _parseHttpUri(pin.imageUrl);
+    final Widget brokenImageFallback = Container(
+      height: 80,
+      color: isDark ? const Color(0xFF22222E) : const Color(0xFFEEEEEE),
+      child: const Icon(Icons.broken_image, size: 16, color: Colors.grey),
+    );
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
@@ -751,34 +785,33 @@ class _PinterestSectionState extends State<PinterestSection> {
             borderRadius: BorderRadius.circular(8),
           ),
           clipBehavior: Clip.antiAlias,
-          child: kIsWeb
-              ? Image.network(
-                  pin.imageUrl.isNotEmpty
-                      ? "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(pin.imageUrl)}"
-                      : "",
-                  cacheWidth: 300,
-                  fit: BoxFit.cover,
-                  frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                    if (wasSynchronouslyLoaded) return child;
-                    return frame != null ? child : _skeletonCard(height: 80);
-                  },
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 80,
-                    color: isDark ? const Color(0xFF22222E) : const Color(0xFFEEEEEE),
-                    child: const Icon(Icons.broken_image, size: 16, color: Colors.grey),
+          child:
+              validImageUri == null
+                  ? brokenImageFallback
+                  : kIsWeb
+                  ? Image.network(
+                    "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(validImageUri.toString())}",
+                    cacheWidth: 300,
+                    fit: BoxFit.cover,
+                    frameBuilder: (
+                      context,
+                      child,
+                      frame,
+                      wasSynchronouslyLoaded,
+                    ) {
+                      if (wasSynchronouslyLoaded) return child;
+                      return frame != null ? child : _skeletonCard(height: 80);
+                    },
+                    errorBuilder:
+                        (context, error, stackTrace) => brokenImageFallback,
+                  )
+                  : CachedNetworkImage(
+                    imageUrl: validImageUri.toString(),
+                    memCacheWidth: 300,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => _skeletonCard(height: 80),
+                    errorWidget: (context, url, error) => brokenImageFallback,
                   ),
-                )
-              : CachedNetworkImage(
-                  imageUrl: pin.imageUrl,
-                  memCacheWidth: 300,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => _skeletonCard(height: 80),
-                  errorWidget: (context, url, error) => Container(
-                    height: 80,
-                    color: isDark ? const Color(0xFF22222E) : const Color(0xFFEEEEEE),
-                    child: const Icon(Icons.broken_image, size: 16, color: Colors.grey),
-                  ),
-                ),
         ),
       ),
     );
