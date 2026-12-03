@@ -293,7 +293,7 @@ class _HomeState extends State<Home> {
           // Lazily built scrollable content
           CustomScrollView(
             controller: scrollController,
-            cacheExtent: 300.0,
+            scrollCacheExtent: const ScrollCacheExtent.pixels(300.0),
             slivers: [
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: padding, vertical: 20),
