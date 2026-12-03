@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,6 +56,20 @@ Future<void> loadAppFontsForTest() async {
 
 /// Resets global static caches and SharedPreferences between tests.
 void resetAppTestState({Map<String, Object> initialPrefs = const {}}) {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const MethodChannel pathProviderChannel = MethodChannel(
+    'plugins.flutter.io/path_provider',
+  );
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(pathProviderChannel, (MethodCall call) async {
+        if (call.method == 'getTemporaryDirectory' ||
+            call.method == 'getApplicationSupportDirectory' ||
+            call.method == 'getApplicationDocumentsDirectory') {
+          return Directory.systemTemp.path;
+        }
+        return null;
+      });
+
   SharedPreferences.setMockInitialValues(initialPrefs);
   InitialLoadingScreen.avoidLoadingScreen = false;
   PinterestSection.resetCacheForTest();
