@@ -11,6 +11,7 @@ import 'package:portfolio/features/hero/screens/hero_container.dart';
 import 'package:portfolio/features/navbar/navbar.dart';
 import 'package:portfolio/features/pinterest/screens/pinterest_section.dart';
 import 'package:portfolio/features/projects/screens/projects.dart';
+import 'package:portfolio/features/shared/utils/sliver_section_scroller.dart';
 import 'package:portfolio/responsive/responsive.dart';
 
 class Home extends StatefulWidget {
@@ -25,11 +26,15 @@ class _HomeState extends State<Home> {
 
   bool _isExperienceExpanded = false;
   double? _experienceExpandedHeight;
-  int _scrollRequestId = 0;
+  late final SliverSectionScroller _sectionScroller;
 
   @override
   void initState() {
     super.initState();
+    _sectionScroller = SliverSectionScroller(
+      scrollController: scrollController,
+      sectionKeys: sectionKeys,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         PinterestSection.prefetch(context).catchError((_) {});
@@ -43,96 +48,11 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
-  double? _computeTargetOffset(GlobalKey key) {
-    final keyContext = key.currentContext;
-    if (keyContext == null || !scrollController.hasClients) return null;
-    final box = keyContext.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize) return null;
+  Future<void> _scrollToSectionIndex(int index) =>
+      _sectionScroller.scrollToIndex(index);
 
-    final position = box.localToGlobal(Offset.zero);
-    const double navbarOffset = 100.0; // Navbar height + margin padding
-    return (scrollController.offset + position.dy - navbarOffset).clamp(
-      0.0,
-      scrollController.position.maxScrollExtent,
-    );
-  }
-
-  Future<void> _scrollToSectionIndex(int index) async {
-    if (index == 0) {
-      _scrollRequestId++;
-      if (!scrollController.hasClients) return;
-      await scrollController.animateTo(
-        0.0,
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOut,
-      );
-      return;
-    }
-    if (index >= 0 && index < sectionKeys.length) {
-      await scrollTo(sectionKeys[index]);
-    }
-  }
-
-  Future<void> scrollTo(GlobalKey key) async {
-    if (!scrollController.hasClients) return;
-    final int requestId = ++_scrollRequestId;
-
-    final double? immediateOffset = _computeTargetOffset(key);
-    if (immediateOffset != null) {
-      await scrollController.animateTo(
-        immediateOffset,
-        duration: const Duration(milliseconds: 700),
-        curve: Curves.easeInOut,
-      );
-      return;
-    }
-
-    // Target section is outside the current sliver cacheExtent; scroll toward
-    // it in smooth viewport-sized steps until it mounts, then settle cleanly.
-    final int targetIndex = sectionKeys.indexOf(key);
-    bool scrollDown = true;
-    for (int i = 0; i < sectionKeys.length; i++) {
-      if (sectionKeys[i].currentContext != null) {
-        scrollDown = targetIndex > i;
-        break;
-      }
-    }
-
-    for (int attempt = 0; attempt < 20; attempt++) {
-      if (!mounted ||
-          requestId != _scrollRequestId ||
-          !scrollController.hasClients) {
-        return;
-      }
-
-      final double? targetOffset = _computeTargetOffset(key);
-      if (targetOffset != null) {
-        await scrollController.animateTo(
-          targetOffset,
-          duration: const Duration(milliseconds: 450),
-          curve: Curves.easeOutCubic,
-        );
-        return;
-      }
-
-      final position = scrollController.position;
-      final double step = position.viewportDimension * 0.8;
-      final double nextOffset = (scrollDown
-              ? position.pixels + step
-              : position.pixels - step)
-          .clamp(0.0, position.maxScrollExtent);
-
-      if ((nextOffset - position.pixels).abs() < 1.0) {
-        return;
-      }
-
-      await scrollController.animateTo(
-        nextOffset,
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.linear,
-      );
-    }
-  }
+  Future<void> scrollTo(GlobalKey key) =>
+      _sectionScroller.scrollToKey(key, isMounted: () => mounted);
 
   Widget _buildDesktopExperienceAndProjects(double contentWidth) {
     final double normalProjectsWidth = (contentWidth - 20) / 2 - 48;
