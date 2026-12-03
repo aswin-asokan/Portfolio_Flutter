@@ -30,6 +30,11 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PinterestSection.prefetch(context).catchError((_) {});
+      }
+    });
   }
 
   @override
