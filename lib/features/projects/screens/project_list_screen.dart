@@ -588,12 +588,16 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                       crossAxisSpacing: 16.0,
                       childAspectRatio: childAspectRatio,
                     ),
-                    delegate: SliverChildBuilderDelegate((context, cardIndex) {
-                      return ProjectGridCard(
-                        app: filteredProjects[cardIndex],
-                        index: cardIndex,
-                      );
-                    }, childCount: filteredProjects.length),
+                    delegate: SliverChildBuilderDelegate(
+                      (context, cardIndex) {
+                        return ProjectGridCard(
+                          app: filteredProjects[cardIndex],
+                          index: cardIndex,
+                        );
+                      },
+                      childCount: filteredProjects.length,
+                      addRepaintBoundaries: false,
+                    ),
                   ),
                 ),
               SliverFillRemaining(
@@ -735,41 +739,35 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
 
     // Tech stack chip background color (theme-aware)
     final chipBg = isDark ? context.colorScheme.surface : Colors.white;
+    final bool isTouchDevice =
+        Responsive.isMobile(context) ||
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.android;
+    final bool showHover = !isTouchDevice && _isHovered;
 
-    return RepaintBoundary(
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _isHovered = true),
-        onExit: (_) => setState(() => _isHovered = false),
-        child: GestureDetector(
-          onTap: () {
-            context.go('/home/projects/${widget.app.id}');
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 255),
-            curve: Curves.easeOutCubic,
-            decoration: BoxDecoration(
-              color: theme.bgColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color:
-                    _isHovered
-                        ? theme.textColor.withValues(alpha: 0.8)
-                        : theme.borderColor,
-                width: 1.5,
-              ),
-              boxShadow:
-                  _isHovered
-                      ? [
-                        BoxShadow(
-                          color: theme.textColor.withValues(alpha: 0.15),
-                          blurRadius: 16,
-                          offset: const Offset(0, 8),
-                        ),
-                      ]
-                      : [],
-            ),
-            child: Column(
+    final BoxDecoration cardDecoration = BoxDecoration(
+      color: theme.bgColor,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color:
+            showHover
+                ? theme.textColor.withValues(alpha: 0.8)
+                : theme.borderColor,
+        width: 1.5,
+      ),
+      boxShadow:
+          showHover
+              ? [
+                BoxShadow(
+                  color: theme.textColor.withValues(alpha: 0.15),
+                  blurRadius: 16,
+                  offset: const Offset(0, 8),
+                ),
+              ]
+              : const [],
+    );
+
+    final Widget cardBody = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Banner Image not meeting edges and having rounded corners
@@ -898,14 +896,12 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                         const Spacer(),
 
                         // Tech Tags
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          physics: const BouncingScrollPhysics(),
-                          child: Row(
-                            spacing: 4,
-                            children:
-                                tags.take(3).map((tag) {
-                                  return Container(
+                        Row(
+                          spacing: 4,
+                          children:
+                              tags.take(3).map((tag) {
+                                return Flexible(
+                                  child: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 6,
                                       vertical: 3,
@@ -920,15 +916,17 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                                     ),
                                     child: Text(
                                       tag.trim(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: context.textTheme.bodySmall
                                           ?.copyWith(
                                             fontSize: 9.5,
                                             color: theme.textColor,
                                           ),
                                     ),
-                                  );
-                                }).toList(),
-                          ),
+                                  ),
+                                );
+                              }).toList(),
                         ),
                         const SizedBox(height: 8),
                         // View link
@@ -955,10 +953,34 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
+            );
+
+    final Widget decoratedCard =
+        isTouchDevice
+            ? Container(decoration: cardDecoration, child: cardBody)
+            : AnimatedContainer(
+              duration: const Duration(milliseconds: 255),
+              curve: Curves.easeOutCubic,
+              decoration: cardDecoration,
+              child: cardBody,
+            );
+
+    final Widget interactiveCard = GestureDetector(
+      onTap: () {
+        context.go('/home/projects/${widget.app.id}');
+      },
+      child: decoratedCard,
+    );
+
+    if (isTouchDevice) {
+      return interactiveCard;
+    }
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: interactiveCard,
     );
   }
 }
