@@ -18,6 +18,7 @@ class AppSsList extends StatefulWidget {
 
 class _AppSsListState extends State<AppSsList> {
   final ScrollController _scrollController = ScrollController();
+  final List<(ImageStream, ImageStreamListener)> _imageListeners = [];
   bool _isImagesLoading = true;
   int _currentIndex = 0;
   late List<double> _aspectRatios;
@@ -83,41 +84,43 @@ class _AppSsListState extends State<AppSsList> {
   Future<void> _precacheImages() async {
     int resolvedCount = 0;
     for (int i = 0; i < widget.images.length; i++) {
+      if (!mounted) return;
       final url = widget.images[i];
       try {
         final ImageProvider provider =
             kIsWeb
-                ? NetworkImage(url)
+                ? ResizeImage(NetworkImage(url), width: 800)
                 : CachedNetworkImageProvider(url, maxWidth: 800);
         if (!kIsWeb) {
           await precacheImage(provider, context);
+          if (!mounted) return;
         }
         final ImageStream stream = provider.resolve(const ImageConfiguration());
-        stream.addListener(
-          ImageStreamListener(
-            (ImageInfo info, bool _) {
-              resolvedCount++;
-              if (mounted) {
-                setState(() {
-                  _aspectRatios[i] = info.image.width / info.image.height;
-                  // Transition to content view once at least the first few are resolved, or all resolved
-                  if (resolvedCount >= widget.images.length ||
-                      resolvedCount >= 2) {
-                    _isImagesLoading = false;
-                  }
-                });
-              }
-            },
-            onError: (dynamic exception, StackTrace? stackTrace) {
-              resolvedCount++;
-              if (resolvedCount >= widget.images.length && mounted) {
-                setState(() {
+        final listener = ImageStreamListener(
+          (ImageInfo info, bool _) {
+            resolvedCount++;
+            if (mounted) {
+              setState(() {
+                _aspectRatios[i] = info.image.width / info.image.height;
+                // Transition to content view once at least the first few are resolved, or all resolved
+                if (resolvedCount >= widget.images.length ||
+                    resolvedCount >= 2) {
                   _isImagesLoading = false;
-                });
-              }
-            },
-          ),
+                }
+              });
+            }
+          },
+          onError: (dynamic exception, StackTrace? stackTrace) {
+            resolvedCount++;
+            if (resolvedCount >= widget.images.length && mounted) {
+              setState(() {
+                _isImagesLoading = false;
+              });
+            }
+          },
         );
+        _imageListeners.add((stream, listener));
+        stream.addListener(listener);
       } catch (e) {
         resolvedCount++;
       }
@@ -143,6 +146,10 @@ class _AppSsListState extends State<AppSsList> {
 
   @override
   void dispose() {
+    for (final (stream, listener) in _imageListeners) {
+      stream.removeListener(listener);
+    }
+    _imageListeners.clear();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
