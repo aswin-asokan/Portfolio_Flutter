@@ -26,16 +26,21 @@ void main() {
       expect(parseSafeExternalUri('mailto:test@example.com'), isNull);
     });
 
-    test(
-      'allows mailto only when allowMailto is true and address is non-empty',
-      () {
-        expect(
-          parseSafeExternalUri('mailto:test@example.com', allowMailto: true),
-          isNotNull,
-        );
-        expect(parseSafeExternalUri('mailto:', allowMailto: true), isNull);
-      },
-    );
+    test('allows mailto only when allowMailto is true and address or query is non-empty', () {
+      expect(
+        parseSafeExternalUri('mailto:test@example.com', allowMailto: true),
+        isNotNull,
+      );
+      expect(
+        parseSafeExternalUri(
+          'mailto:?subject=Hello&body=https%3A%2F%2Fexample.com',
+          allowMailto: true,
+        ),
+        isNotNull,
+      );
+      expect(parseSafeExternalUri('mailto:', allowMailto: true), isNull);
+      expect(parseSafeExternalUri('mailto:?', allowMailto: true), isNull);
+    });
   });
 
   group('launchExternalUrl', () {

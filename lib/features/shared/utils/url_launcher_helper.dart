@@ -16,7 +16,7 @@ Uri? parseSafeExternalUri(String urlString, {bool allowMailto = false}) {
   }
 
   if (allowMailto && uri.scheme == 'mailto') {
-    return uri.path.isNotEmpty ? uri : null;
+    return (uri.path.isNotEmpty || uri.query.isNotEmpty) ? uri : null;
   }
 
   return null;
