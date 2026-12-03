@@ -15,7 +15,6 @@ class AppAssets {
     AssetPreload(logoLight, cacheWidth: 200),
     AssetPreload('assets/images/hero/hero_img_dark.webp', cacheWidth: 800),
     AssetPreload('assets/images/hero/hero_img_light.webp', cacheWidth: 800),
-    AssetPreload('assets/images/others/projects_hero.webp', cacheWidth: 800),
     AssetPreload('assets/images/about/about_image.webp', cacheWidth: 400),
     AssetPreload('assets/images/about/focus.webp'),
     AssetPreload('assets/images/about/fuel.webp'),

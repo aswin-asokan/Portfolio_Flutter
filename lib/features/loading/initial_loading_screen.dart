@@ -43,17 +43,35 @@ class _InitialLoadingScreenState extends State<InitialLoadingScreen> {
     }
   }
 
+  ImageProvider _providerFor(AssetPreload asset) {
+    return asset.cacheWidth != null
+        ? ResizeImage(AssetImage(asset.path), width: asset.cacheWidth)
+        : AssetImage(asset.path);
+  }
+
+  Future<void> _precacheInBatches(
+    List<AssetPreload> assets, {
+    VoidCallback? onItemDone,
+  }) async {
+    const int batchSize = 4;
+    for (int i = 0; i < assets.length; i += batchSize) {
+      if (!mounted) return;
+      final int end =
+          (i + batchSize < assets.length) ? i + batchSize : assets.length;
+      final batch = assets.sublist(i, end);
+      await Future.wait(
+        batch.map((asset) async {
+          if (!mounted) return;
+          await precacheImage(_providerFor(asset), context);
+          onItemDone?.call();
+        }),
+      );
+    }
+  }
+
   Future<void> _loadAssetsInBackground() async {
     try {
-      for (final asset in AppAssets.criticalImages) {
-        if (!mounted) return;
-        final ImageProvider provider =
-            asset.cacheWidth != null
-                ? ResizeImage(AssetImage(asset.path), width: asset.cacheWidth)
-                : AssetImage(asset.path);
-
-        await precacheImage(provider, context);
-      }
+      await _precacheInBatches(AppAssets.criticalImages);
       InitialLoadingScreen.avoidLoadingScreen = true;
       _loadSecondaryAssets();
     } catch (error, stackTrace) {
@@ -79,15 +97,10 @@ class _InitialLoadingScreenState extends State<InitialLoadingScreen> {
     }
 
     try {
-      for (final asset in AppAssets.criticalImages) {
-        final ImageProvider provider =
-            asset.cacheWidth != null
-                ? ResizeImage(AssetImage(asset.path), width: asset.cacheWidth)
-                : AssetImage(asset.path);
-
-        await precacheImage(provider, context);
-        updateProgress();
-      }
+      await _precacheInBatches(
+        AppAssets.criticalImages,
+        onItemDone: updateProgress,
+      );
 
       // Allow time for the striped loading bar to animate to 100% (animation is 250ms)
       await Future.delayed(const Duration(milliseconds: 400));
@@ -120,12 +133,7 @@ class _InitialLoadingScreenState extends State<InitialLoadingScreen> {
   Future<void> _loadSecondaryAssets() async {
     for (final asset in AppAssets.secondaryImages) {
       if (!mounted) return;
-      final ImageProvider provider =
-          asset.cacheWidth != null
-              ? ResizeImage(AssetImage(asset.path), width: asset.cacheWidth)
-              : AssetImage(asset.path);
-
-      precacheImage(provider, context).catchError((_) {});
+      precacheImage(_providerFor(asset), context).catchError((_) {});
     }
   }
 
