@@ -44,6 +44,16 @@ class PinterestSection extends StatefulWidget {
     return _PinterestSectionState.prefetch(context);
   }
 
+  @visibleForTesting
+  static void resetCacheForTest() {
+    _PinterestSectionState.resetCacheForTest();
+  }
+
+  @visibleForTesting
+  static Uri? parseHttpUriForTest(String urlString) {
+    return _PinterestSectionState._parseHttpUri(urlString);
+  }
+
   @override
   State<PinterestSection> createState() => _PinterestSectionState();
 }
@@ -52,6 +62,12 @@ class _PinterestSectionState extends State<PinterestSection> {
   static List<PinterestPin>? _cachedPins;
   static bool _imagesPreloaded = false;
   static Future<void>? _inFlightPrefetch;
+
+  static void resetCacheForTest() {
+    _cachedPins = null;
+    _imagesPreloaded = false;
+    _inFlightPrefetch = null;
+  }
 
   final String _pinterestUrl = "https://pin.it/416Oj6Tmc";
   List<PinterestPin> _pins = [];

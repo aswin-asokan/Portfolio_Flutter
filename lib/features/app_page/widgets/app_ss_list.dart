@@ -13,6 +13,12 @@ import 'package:portfolio/responsive/responsive.dart';
 class AppSsList extends StatefulWidget {
   const AppSsList({super.key, required this.images});
   final List<String> images;
+
+  @visibleForTesting
+  static void clearCacheForTest() {
+    _AppSsListState._aspectRatioCache.clear();
+  }
+
   @override
   State<AppSsList> createState() => _AppSsListState();
 }
