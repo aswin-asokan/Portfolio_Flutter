@@ -76,7 +76,9 @@ class AppModel {
 
   static String _resolvePath(String path) {
     if (path.startsWith('http')) return path;
-    const String baseUrl = "https://raw.githubusercontent.com/aswin-asokan/Portfolio_Flutter/dev";
+    // Pin fallback asset URLs to an immutable commit SHA rather than a mutable branch.
+    const String baseUrl =
+        "https://raw.githubusercontent.com/aswin-asokan/Portfolio_Flutter/ab6bfc5a276ab943abd107177973d5e27f352d47";
     final cleanPath = path.startsWith('/') ? path.substring(1) : path;
     return "$baseUrl/$cleanPath";
   }
