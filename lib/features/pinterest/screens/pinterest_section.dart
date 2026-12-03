@@ -77,7 +77,7 @@ class _PinterestSectionState extends State<PinterestSection> {
   static Uri? _parseHttpUri(String urlString) {
     if (urlString.isEmpty) return null;
     final uri = Uri.tryParse(urlString.trim());
-    if (uri == null || !uri.hasAuthority) return null;
+    if (uri == null || uri.host.isEmpty) return null;
     if (uri.scheme != 'https' && uri.scheme != 'http') return null;
     return uri;
   }
