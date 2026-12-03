@@ -5,7 +5,7 @@ import 'package:portfolio/features/home/home.dart';
 import 'package:portfolio/features/loading/initial_loading_screen.dart';
 import 'package:portfolio/features/shared/project_list/project_list.dart';
 import 'package:portfolio/features/projects/screens/project_list_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final GoRouter goRouter = GoRouter(
   initialLocation: '/home',

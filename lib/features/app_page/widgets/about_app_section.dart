@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:portfolio/core/constants/app_colors.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
@@ -249,10 +249,12 @@ class _AppInfoTable extends StatelessWidget {
   IconData _getLinkIcon(String url) {
     final lower = url.toLowerCase();
     if (lower.contains('github.com')) return SimpleIcons.github;
-    if (lower.contains('play.google.com') || lower.contains('play.google'))
+    if (lower.contains('play.google.com') || lower.contains('play.google')) {
       return SimpleIcons.googleplay;
-    if (lower.contains('apps.apple.com') || lower.contains('appstore'))
+    }
+    if (lower.contains('apps.apple.com') || lower.contains('appstore')) {
       return SimpleIcons.appstore;
+    }
     return SimpleIcons.googlechrome;
   }
 

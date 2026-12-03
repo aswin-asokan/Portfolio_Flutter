@@ -49,15 +49,15 @@ class AppModel {
     required this.techStack,
     required this.mainTech,
     required this.projectTypes,
-    required String bannerPath,
-    required String iconPath,
+    required this._bannerPath,
+    required this._iconPath,
     required this.githubUrl,
     required this.liveUrl,
     required this.buttonType,
     required this.subtitle,
     required this.homeSummary,
     required this.devices,
-    required List<String> screenshots,
+    required this._screenshots,
     required this.aboutApp,
     required this.features,
     required this.futurePlan,
@@ -66,9 +66,7 @@ class AppModel {
     required this.challeges,
     required this.outcomes,
     required this.projectInfo,
-  })  : _bannerPath = bannerPath,
-        _iconPath = iconPath,
-        _screenshots = screenshots;
+  });
 
   String get shareLink => "https://aswinasokan.vercel.app/home/projects/$id";
 

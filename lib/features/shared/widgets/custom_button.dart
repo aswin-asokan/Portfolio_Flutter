@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/core/constants/app_constants.dart';
 import 'package:portfolio/features/shared/extension/theme_extension.dart';
 
@@ -119,9 +119,9 @@ class CustomButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         spacing: 8,
         children: [
-          if (prefixIcon != null) prefixIcon!,
+          ?prefixIcon,
           textWidget,
-          if (suffixIcon != null) suffixIcon!,
+          ?suffixIcon,
         ],
       );
     } else {

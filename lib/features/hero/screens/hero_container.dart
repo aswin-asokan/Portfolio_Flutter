@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:portfolio/features/hero/widgets/hero_right.dart';
 import 'package:portfolio/features/hero/widgets/hero_left.dart';
 import 'package:portfolio/responsive/responsive.dart';
