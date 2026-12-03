@@ -39,57 +39,55 @@ final GoRouter goRouter = GoRouter(
           path: 'projects',
           pageBuilder: (context, state) =>
               _buildRoutePage(state, const ProjectListScreen()),
-          routes: [
-            GoRoute(
-              name: "app",
-              path: ':id',
-              pageBuilder: (context, state) {
-                final id = state.pathParameters['id']!;
+        ),
+        GoRoute(
+          name: "app",
+          path: 'projects/:id',
+          pageBuilder: (context, state) {
+            final id = state.pathParameters['id']!;
 
-                AppModel? app;
-                for (var p in projects) {
-                  if (p.id == id) {
-                    app = p;
-                    break;
-                  }
-                }
+            AppModel? app;
+            for (var p in projects) {
+              if (p.id == id) {
+                app = p;
+                break;
+              }
+            }
 
-                if (app == null) {
-                  return _buildRoutePage(
-                    state,
-                    const Scaffold(
-                      body: Center(
-                        child: Text('Project not found'),
-                      ),
-                    ),
-                  );
-                }
-
-                return _buildRoutePage(
-                  state,
-                  AppPage(
-                    title: app.title,
-                    subtitle: app.subtitle,
-                    iconPath: app.iconPath,
-                    githubUrl: app.githubUrl,
-                    liveUrl: app.liveUrl,
-                    shareLink: app.shareLink,
-                    buttonType: app.buttonType,
-                    devices: app.devices,
-                    screenshots: app.screenshots,
-                    aboutApp: app.aboutApp,
-                    features: app.features,
-                    futurePlan: app.futurePlan,
-                    appInfo: app.appInfo,
-                    aboutProject: app.aboutProject,
-                    challeges: app.challeges,
-                    outcomes: app.outcomes,
-                    projectInfo: app.projectInfo,
+            if (app == null) {
+              return _buildRoutePage(
+                state,
+                const Scaffold(
+                  body: Center(
+                    child: Text('Project not found'),
                   ),
-                );
-              },
-            ),
-          ],
+                ),
+              );
+            }
+
+            return _buildRoutePage(
+              state,
+              AppPage(
+                title: app.title,
+                subtitle: app.subtitle,
+                iconPath: app.iconPath,
+                githubUrl: app.githubUrl,
+                liveUrl: app.liveUrl,
+                shareLink: app.shareLink,
+                buttonType: app.buttonType,
+                devices: app.devices,
+                screenshots: app.screenshots,
+                aboutApp: app.aboutApp,
+                features: app.features,
+                futurePlan: app.futurePlan,
+                appInfo: app.appInfo,
+                aboutProject: app.aboutProject,
+                challeges: app.challeges,
+                outcomes: app.outcomes,
+                projectInfo: app.projectInfo,
+              ),
+            );
+          },
         ),
       ],
     ),

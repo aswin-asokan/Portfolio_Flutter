@@ -903,7 +903,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
 
     final Widget interactiveCard = GestureDetector(
       onTap: () {
-        context.go('/home/projects/${widget.app.id}');
+        context.push('/home/projects/${widget.app.id}');
       },
       child: decoratedCard,
     );
