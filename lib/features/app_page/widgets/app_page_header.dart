@@ -123,10 +123,7 @@ class _AppIconWithShadow extends StatelessWidget {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(radius),
-        child: AppIcon(path: path, radius: radius, height: size),
-      ),
+      child: AppIcon(path: path, radius: radius, height: size),
     );
   }
 }

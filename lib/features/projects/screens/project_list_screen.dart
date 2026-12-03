@@ -17,15 +17,17 @@ import 'package:portfolio/responsive/responsive.dart';
 
 class FilterCategory {
   final String name;
-  final Widget icon;
+  final IconData iconData;
   final Color selectedBg;
   final Color selectedText;
+  final Color selectedTextDark;
 
   const FilterCategory({
     required this.name,
-    required this.icon,
+    required this.iconData,
     required this.selectedBg,
     required this.selectedText,
+    required this.selectedTextDark,
   });
 }
 
@@ -37,6 +39,51 @@ class ProjectListScreen extends StatefulWidget {
 }
 
 class _ProjectListScreenState extends State<ProjectListScreen> {
+  static const List<FilterCategory> _categories = [
+    FilterCategory(
+      name: "All",
+      iconData: Symbols.grid_view,
+      selectedBg: AppColors.lavenderBadgeBgLight,
+      selectedText: AppColors.primaryPurple,
+      selectedTextDark: AppColors.primaryPurpleDark,
+    ),
+    FilterCategory(
+      name: "Flutter",
+      iconData: SimpleIcons.flutter,
+      selectedBg: AppColors.filterBlueBgLight,
+      selectedText: AppColors.filterBlueLight,
+      selectedTextDark: AppColors.filterBlueDark,
+    ),
+    FilterCategory(
+      name: "Web",
+      iconData: Symbols.language,
+      selectedBg: AppColors.filterTealBgLight,
+      selectedText: AppColors.filterTealLight,
+      selectedTextDark: AppColors.filterTealDark,
+    ),
+    FilterCategory(
+      name: "Tools",
+      iconData: Symbols.construction,
+      selectedBg: AppColors.filterOrangeBgLight,
+      selectedText: AppColors.filterOrangeLight,
+      selectedTextDark: AppColors.filterOrangeDark,
+    ),
+    FilterCategory(
+      name: "AI / ML",
+      iconData: Symbols.psychology,
+      selectedBg: AppColors.filterAiBgLight,
+      selectedText: AppColors.filterAiLight,
+      selectedTextDark: AppColors.filterAiDark,
+    ),
+    FilterCategory(
+      name: "Other",
+      iconData: Symbols.more_horiz,
+      selectedBg: AppColors.filterGreyBgLight,
+      selectedText: AppColors.filterGreyLight,
+      selectedTextDark: AppColors.filterGreyDark,
+    ),
+  ];
+
   String _selectedCategory = "All";
   final ScrollController _scrollController = ScrollController();
   final List<GlobalKey> _sectionKeys = List.generate(2, (_) => GlobalKey());
@@ -95,34 +142,9 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     if (isSelected) {
-      return _getSelectedTextColor(cat.selectedText, isDark);
+      return isDark ? cat.selectedTextDark : cat.selectedText;
     }
     return isDark ? Colors.white70 : Colors.black87;
-  }
-
-  Color _getSelectedTextColor(Color lightColor, bool isDark) {
-    if (!isDark) {
-      return lightColor;
-    }
-    if (lightColor == AppColors.primaryPurple) {
-      return AppColors.primaryPurpleDark; // Purple
-    }
-    if (lightColor == AppColors.filterBlueLight) {
-      return AppColors.filterBlueDark; // Blue
-    }
-    if (lightColor == AppColors.filterTealLight) {
-      return AppColors.filterTealDark; // Teal
-    }
-    if (lightColor == AppColors.filterOrangeLight) {
-      return AppColors.filterOrangeDark; // Orange
-    }
-    if (lightColor == AppColors.filterAiLight) {
-      return AppColors.filterAiDark; // Purple/Pink
-    }
-    if (lightColor == AppColors.filterGreyLight) {
-      return AppColors.filterGreyDark; // Grey
-    }
-    return lightColor;
   }
 
   Widget _buildHeaderLeft(BuildContext context, double baseFontSize) {
@@ -216,7 +238,6 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
     final bool isMobile = Responsive.isMobile(context);
     final bool isSmallTablet = Responsive.isSmallTablet(context);
     final double screenWidth = MediaQuery.sizeOf(context).width;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Font size scaling matching home page exactly
     final double baseFontSize =
@@ -252,99 +273,6 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
     final double cardHeight = ((cardWidth - 20) / 2.1) + detailsHeight + 34.0;
     final double childAspectRatio = cardWidth / cardHeight;
 
-    // Note: To add more filter options from code, simply add a new FilterCategory to this list!
-    // Increased Icon Size to 22 for filter chips
-    final List<FilterCategory> categories = [
-      FilterCategory(
-        name: "All",
-        icon: Icon(
-          Symbols.grid_view,
-          size: 22,
-          color:
-              _selectedCategory == "All"
-                  ? AppColors.primaryPurple
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark
-                ? AppColors.lavenderBadgeBgDark
-                : AppColors.lavenderBadgeBgLight,
-        selectedText: AppColors.primaryPurple,
-      ),
-      FilterCategory(
-        name: "Flutter",
-        icon: Icon(
-          SimpleIcons.flutter,
-          size: 22,
-          color:
-              _selectedCategory == "Flutter"
-                  ? AppColors.filterBlueLight
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark ? AppColors.filterBlueBgDark : AppColors.filterBlueBgLight,
-        selectedText: AppColors.filterBlueLight,
-      ),
-      FilterCategory(
-        name: "Web",
-        icon: Icon(
-          Symbols.language,
-          size: 22,
-          color:
-              _selectedCategory == "Web"
-                  ? AppColors.filterTealLight
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark ? AppColors.filterTealBgDark : AppColors.filterTealBgLight,
-        selectedText: AppColors.filterTealLight,
-      ),
-      FilterCategory(
-        name: "Tools",
-        icon: Icon(
-          Symbols.construction,
-          size: 22,
-          color:
-              _selectedCategory == "Tools"
-                  ? AppColors.filterOrangeLight
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark
-                ? AppColors.filterOrangeBgDark
-                : AppColors.filterOrangeBgLight,
-        selectedText: AppColors.filterOrangeLight,
-      ),
-      FilterCategory(
-        name: "AI / ML",
-        icon: Icon(
-          Symbols.psychology,
-          size: 22,
-          color:
-              _selectedCategory == "AI / ML"
-                  ? AppColors.filterAiLight
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark ? AppColors.filterAiBgDark : AppColors.filterAiBgLight,
-        selectedText: AppColors.filterAiLight,
-      ),
-      FilterCategory(
-        name: "Other",
-        icon: Icon(
-          Symbols.more_horiz,
-          size: 22,
-          color:
-              _selectedCategory == "Other"
-                  ? AppColors.filterGreyLight
-                  : (isDark ? Colors.white70 : Colors.black87),
-        ),
-        selectedBg:
-            isDark ? AppColors.filterGreyBgDark : AppColors.filterGreyBgLight,
-        selectedText: AppColors.filterGreyLight,
-      ),
-    ];
-
     // Determine filter bar columns based on screen width (for full row stretching)
     final int filterCols =
         screenWidth < 500
@@ -354,12 +282,12 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
             : 6; // 1 row of 6
 
     final List<List<FilterCategory>> chunkedCats = [];
-    for (int i = 0; i < categories.length; i += filterCols) {
+    for (int i = 0; i < _categories.length; i += filterCols) {
       final end =
-          (i + filterCols < categories.length)
+          (i + filterCols < _categories.length)
               ? i + filterCols
-              : categories.length;
-      chunkedCats.add(categories.sublist(i, end));
+              : _categories.length;
+      chunkedCats.add(_categories.sublist(i, end));
     }
 
     return Scaffold(
@@ -520,7 +448,15 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                                                   MainAxisAlignment.center,
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                cat.icon,
+                                                Icon(
+                                                  cat.iconData,
+                                                  size: 22,
+                                                  color: _getTextColor(
+                                                    context,
+                                                    cat,
+                                                    isSelected,
+                                                  ),
+                                                ),
                                                 const SizedBox(width: 8),
                                                 Text(
                                                   cat.name,
