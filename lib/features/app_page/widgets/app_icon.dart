@@ -20,6 +20,7 @@ class AppIcon extends StatelessWidget {
       child: kIsWeb
           ? Image.network(
               path,
+              cacheWidth: 250,
               height: height,
               width: height,
               fit: BoxFit.cover,

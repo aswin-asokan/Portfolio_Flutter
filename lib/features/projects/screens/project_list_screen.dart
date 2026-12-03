@@ -786,6 +786,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                                 kIsWeb
                                     ? Image.network(
                                       widget.app.bannerPath,
+                                      cacheWidth: 500,
                                       fit: BoxFit.cover,
                                       alignment: Alignment.topCenter,
                                       frameBuilder: (
@@ -814,7 +815,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                                     )
                                     : CachedNetworkImage(
                                       imageUrl: widget.app.bannerPath,
-                                      memCacheWidth: kIsWeb ? null : 400,
+                                      memCacheWidth: 500,
                                       fit: BoxFit.cover,
                                       alignment: Alignment.topCenter,
                                       placeholder:

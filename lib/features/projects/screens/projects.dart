@@ -351,6 +351,7 @@ class _ProjectCard extends StatelessWidget {
                       kIsWeb
                           ? Image.network(
                             app.bannerPath,
+                            cacheWidth: 500,
                             fit: BoxFit.cover,
                             alignment: Alignment.topCenter,
                             frameBuilder: (
@@ -377,7 +378,7 @@ class _ProjectCard extends StatelessWidget {
                           )
                           : CachedNetworkImage(
                             imageUrl: app.bannerPath,
-                            memCacheWidth: kIsWeb ? null : 800,
+                            memCacheWidth: 500,
                             fit: BoxFit.cover,
                             alignment: Alignment.topCenter,
                             placeholder:

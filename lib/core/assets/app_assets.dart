@@ -12,25 +12,25 @@ class AppAssets {
   // We block the initial loading screen until these are ready.
   static const List<AssetPreload> criticalImages = [
     AssetPreload(loadingImage, cacheWidth: 800),
-    AssetPreload(logoLight),
+    AssetPreload(logoLight, cacheWidth: 200),
     AssetPreload('assets/images/hero/hero_img_dark.webp', cacheWidth: 800),
     AssetPreload('assets/images/hero/hero_img_light.webp', cacheWidth: 800),
     AssetPreload('assets/images/others/projects_hero.webp', cacheWidth: 800),
-    AssetPreload('assets/images/about/about_image.webp', cacheWidth: 600),
+    AssetPreload('assets/images/about/about_image.webp', cacheWidth: 400),
     AssetPreload('assets/images/about/focus.webp'),
     AssetPreload('assets/images/about/fuel.webp'),
     AssetPreload('assets/images/about/hobbies.webp'),
     AssetPreload('assets/images/about/personality.webp'),
     AssetPreload('assets/images/others/theme_loading_light.webp', cacheWidth: 800),
     AssetPreload('assets/images/others/theme_loading_dark.webp', cacheWidth: 800),
-    AssetPreload('assets/images/logo/dark_logo.png'),
+    AssetPreload('assets/images/logo/dark_logo.png', cacheWidth: 200),
   ];
 
   // These images can be loaded asynchronously in the background.
   static const List<AssetPreload> secondaryImages = [
     AssetPreload('assets/images/others/mace.webp'),
     AssetPreload('assets/images/others/gpc.webp'),
-    AssetPreload('assets/images/pinterest/pin_img.webp', cacheWidth: 800),
+    AssetPreload('assets/images/pinterest/pin_img.webp', cacheWidth: 600),
     AssetPreload('assets/images/maps/map.webp', cacheWidth: 800),
     AssetPreload('assets/images/others/projects_hero.webp', cacheWidth: 800),
     AssetPreload('assets/icons/char_icon.webp'),

@@ -67,10 +67,7 @@ class Footer extends StatelessWidget {
               children: [
                 const CircleAvatar(
                   radius: 25,
-                  backgroundImage: ResizeImage(
-                    AssetImage("assets/icons/char_icon.webp"),
-                    width: 100,
-                  ),
+                  backgroundImage: AssetImage("assets/icons/char_icon.webp"),
                   backgroundColor: Colors.transparent,
                 ),
                 Column(
@@ -139,10 +136,7 @@ class Footer extends StatelessWidget {
                 children: [
                   const CircleAvatar(
                     radius: 25,
-                    backgroundImage: ResizeImage(
-                      AssetImage("assets/icons/char_icon.webp"),
-                      width: 100,
-                    ),
+                    backgroundImage: AssetImage("assets/icons/char_icon.webp"),
                     backgroundColor: Colors.transparent,
                   ),
                   Column(
@@ -214,10 +208,7 @@ class Footer extends StatelessWidget {
                 children: [
                   const CircleAvatar(
                     radius: 25,
-                    backgroundImage: ResizeImage(
-                      AssetImage("assets/icons/char_icon.webp"),
-                      width: 100,
-                    ),
+                    backgroundImage: AssetImage("assets/icons/char_icon.webp"),
                     backgroundColor: Colors.transparent,
                   ),
                   Expanded(

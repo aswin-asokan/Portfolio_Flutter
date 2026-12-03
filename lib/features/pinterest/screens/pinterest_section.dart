@@ -270,7 +270,7 @@ class _PinterestSectionState extends State<PinterestSection> {
                         height: 270,
                         child: Image.asset(
                           "assets/images/pinterest/pin_img.webp",
-                          cacheWidth: kIsWeb ? null : 800,
+                          cacheWidth: 600,
                           fit: BoxFit.contain,
                           alignment: Alignment.bottomRight,
                           filterQuality: FilterQuality.high,
@@ -756,6 +756,7 @@ class _PinterestSectionState extends State<PinterestSection> {
                   pin.imageUrl.isNotEmpty
                       ? "https://cors-anywhere-azure.vercel.app/api/image?url=${Uri.encodeComponent(pin.imageUrl)}"
                       : "",
+                  cacheWidth: 300,
                   fit: BoxFit.cover,
                   frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
                     if (wasSynchronouslyLoaded) return child;
@@ -769,6 +770,7 @@ class _PinterestSectionState extends State<PinterestSection> {
                 )
               : CachedNetworkImage(
                   imageUrl: pin.imageUrl,
+                  memCacheWidth: 300,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => _skeletonCard(height: 80),
                   errorWidget: (context, url, error) => Container(

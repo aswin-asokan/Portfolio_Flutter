@@ -66,6 +66,7 @@ class _AppScreenshotCardState extends State<AppScreenshotCard> {
             child: kIsWeb
                 ? Image.network(
                     widget.imagePath,
+                    cacheWidth: 800,
                     height: widget.height,
                     fit: BoxFit.fitHeight,
                     frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
@@ -174,6 +175,7 @@ class _LightboxDialogState extends State<_LightboxDialog> {
               child: kIsWeb
                   ? Image.network(
                       widget.images[_currentIndex],
+                      cacheWidth: 1200,
                       fit: BoxFit.contain,
                       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
                         if (wasSynchronouslyLoaded) return child;
