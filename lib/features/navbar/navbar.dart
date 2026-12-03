@@ -119,22 +119,10 @@ class _NavbarState extends State<Navbar> {
         widget.isBackEnabled
             ? IconButton(
               onPressed: () {
-                // Use pop to return to the previous route, preserving history order.
-                if (widget.backUrl != null) {
-                  // If a specific backUrl is provided, attempt to pop to it.
-                  // GoRouter's pop will navigate back; if it cannot, fallback to go.
-                  if (GoRouter.of(context).canPop()) {
-                    GoRouter.of(context).pop();
-                  } else {
-                    context.go(widget.backUrl!);
-                  }
+                if (GoRouter.of(context).canPop()) {
+                  GoRouter.of(context).pop();
                 } else {
-                  // Default back to home.
-                  if (GoRouter.of(context).canPop()) {
-                    GoRouter.of(context).pop();
-                  } else {
-                    context.go('/');
-                  }
+                  context.go(widget.backUrl ?? '/home');
                 }
               },
               icon: Icon(

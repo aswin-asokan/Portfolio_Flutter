@@ -190,6 +190,8 @@ class _AppPageState extends State<AppPage> {
                   "About App",
                   "About Project",
                 ],
+                isBackEnabled: true,
+                backUrl: '/home',
                 showLetsTalk: false,
               ),
             ),
